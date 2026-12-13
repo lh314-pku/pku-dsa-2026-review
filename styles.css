@@ -386,7 +386,24 @@ pre code { background: transparent; padding: 0; font-size: 13px; }
 .redline-timer strong { font-family: var(--font-mono); font-size: 15px; }
 
 .drawer-body { padding: 18px 22px 40px; overflow-y: auto; flex: 1; }
-.meta-strip { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
+.meta-strip { display: flex; gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: var(--muted); margin-bottom: 12px; }
+.submit-box {
+  background: var(--surface-alt); border: 1px solid var(--border); border-radius: 11px;
+  padding: 11px 13px; margin-bottom: 16px; display: grid; gap: 8px;
+}
+.submit-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 12.5px; }
+.submit-label { font-weight: 700; color: var(--text); white-space: nowrap; }
+.submit-links { display: flex; gap: 6px; flex-wrap: wrap; }
+.oj-link-pill {
+  display: inline-flex; align-items: center; padding: 3px 9px; border-radius: 7px;
+  font-size: 12px; font-weight: 600; border: 1px solid var(--border); background: var(--surface); color: var(--text);
+}
+.oj-link-pill:hover { text-decoration: none; border-color: var(--pku); color: var(--pku); }
+.oj-link-pill.kind-open { background: var(--pku); color: #fff; border-color: var(--pku); }
+.oj-link-pill.kind-open:hover { background: var(--pku-hover); color: #fff; }
+.oj-link-pill.kind-permanent { background: var(--ac-soft); color: var(--ac); border-color: rgba(5,150,105,0.3); }
+.judge-cmd { font-size: 12px; padding: 3px 8px; background: var(--surface); border: 1px solid var(--border); }
+.submit-tip { font-size: 11.5px; color: var(--muted); line-height: 1.5; }
 .drawer-sec { margin-bottom: 16px; }
 .drawer-sec h4 { margin: 0 0 6px; font-size: 14.5px; color: var(--pku); }
 .md-text { font-size: 14px; white-space: pre-wrap; word-break: break-word; }

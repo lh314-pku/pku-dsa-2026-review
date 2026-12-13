@@ -7,7 +7,29 @@ window.DSA_PROBLEMS = [
     "chapter": "第四章 字符串",
     "localCode": "B",
     "contests": "2026数据结构与算法A-作业：第四章 字符串；2026普通班上机练习（作业）；2026普通班上机练习题",
-    "url": "http://dsa.openjudge.cn/2026dsachapter4/B/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/4B/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/4B/",
+        "kind": "open"
+      },
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/25A/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/string/0404/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter4/B/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "3000ms",
     "memLimit": "65536kB",
     "stats": "679 / 403 / 402",
@@ -37,7 +59,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第三章 栈与队列",
     "localCode": "A",
     "contests": "2026数据结构与算法A-作业：第三章 栈与队列；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026chapter3/A/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/3A/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/3A/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/stack/0301/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026chapter3/A/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "12000ms",
     "memLimit": "65536kB",
     "stats": "762 / 408 / 406",
@@ -67,7 +106,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第三章 栈与队列",
     "localCode": "C",
     "contests": "2026数据结构与算法A-作业：第三章 栈与队列；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026chapter3/C/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/3C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/3C/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/stack/0302/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026chapter3/C/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "200ms",
     "memLimit": "1024kB",
     "stats": "1026 / 404 / 399",
@@ -97,7 +153,29 @@ window.DSA_PROBLEMS = [
     "chapter": "第三章 栈与队列",
     "localCode": "B",
     "contests": "2026数据结构与算法A-作业：第三章 栈与队列；2026普通班上机练习（作业）；2026普通班上机练习题",
-    "url": "http://dsa.openjudge.cn/2026chapter3/B/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/3B/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/3B/",
+        "kind": "open"
+      },
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/23D/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/stack/0306/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026chapter3/B/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65535kB",
     "stats": "695 / 405 / 405",
@@ -126,7 +204,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第二章 线性表",
     "localCode": "B",
     "contests": "2026数据结构与算法A-作业：第二章 线性表；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026dsachapter2/B/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/2B/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/2B/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/linearlist/0205/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter2/B/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "5000kB",
     "stats": "1362 / 416 / 416",
@@ -156,7 +251,29 @@ window.DSA_PROBLEMS = [
     "chapter": "第八章 内排序",
     "localCode": "A",
     "contests": "2026数据结构与算法A-作业：第八章 内排序；2026普通班上机练习（作业）；2026普通班上机练习题",
-    "url": "http://dsa.openjudge.cn/2026dsachapter8/A/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/8A/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/8A/",
+        "kind": "open"
+      },
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/22B/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/sort/0809/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter8/A/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "500ms",
     "memLimit": "65536kB",
     "stats": "510 / 267 / 267",
@@ -188,6 +305,13 @@ window.DSA_PROBLEMS = [
     "localCode": "23C",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/23C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/23C/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "10000ms",
     "memLimit": "131072kB",
     "stats": "143 / 68 / 67",
@@ -218,7 +342,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第十～十二章",
     "localCode": "A",
     "contests": "2026数据结构与算法A-作业：第十～十二章；2026普通班上机练习题",
-    "url": "http://dsa.openjudge.cn/2026dsachapter101112/A/",
+    "url": "http://dsa.openjudge.cn/2026practicer/21B/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/21B/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/linearlist/0201/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter101112/A/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "2000ms",
     "memLimit": "65536kB",
     "stats": "230 / 148 / 147",
@@ -248,7 +389,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第六章 树",
     "localCode": "B",
     "contests": "2026数据结构与算法A-作业：第六章 树；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026dsachapter6/B/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/6B/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/6B/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/tree/0603/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter6/B/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65536kB",
     "stats": "546 / 371 / 371",
@@ -277,7 +435,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第七章 图",
     "localCode": "C",
     "contests": "2026数据结构与算法A-作业：第七章 图；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026dsachapter7/C/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/7C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/7C/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/graph/0719/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter7/C/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "10000ms",
     "memLimit": "1000kB",
     "stats": "417 / 356 / 356",
@@ -307,7 +482,29 @@ window.DSA_PROBLEMS = [
     "chapter": "第五章 二叉树",
     "localCode": "A",
     "contests": "2026数据结构与算法A-作业：第五章 二叉树；2026普通班上机练习（作业）；2026普通班上机练习题",
-    "url": "http://dsa.openjudge.cn/2026dsachapter5/A/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/5A/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/5A/",
+        "kind": "open"
+      },
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/24A/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/binarytree/0510/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter5/A/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "500ms",
     "memLimit": "65535kB",
     "stats": "487 / 392 / 392",
@@ -337,7 +534,29 @@ window.DSA_PROBLEMS = [
     "chapter": "第七章 图",
     "localCode": "A",
     "contests": "2026数据结构与算法A-作业：第七章 图；2026普通班上机练习（作业）；2026普通班上机练习题",
-    "url": "http://dsa.openjudge.cn/2026dsachapter7/A/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/7A/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/7A/",
+        "kind": "open"
+      },
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/20D/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/graph/0714/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter7/A/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "10000kB",
     "stats": "410 / 360 / 360",
@@ -368,7 +587,29 @@ window.DSA_PROBLEMS = [
     "chapter": "第七章 图",
     "localCode": "B",
     "contests": "2026数据结构与算法A-作业：第七章 图；2026普通班上机练习（作业）；2026普通班上机练习题",
-    "url": "http://dsa.openjudge.cn/2026dsachapter7/B/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/7B/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/7B/",
+        "kind": "open"
+      },
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/23A/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/graph/0713/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter7/B/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65535kB",
     "stats": "428 / 360 / 359",
@@ -399,6 +640,13 @@ window.DSA_PROBLEMS = [
     "localCode": "20C",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/20C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/20C/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "131072kB",
     "stats": "344 / 140 / 136",
@@ -428,7 +676,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第四章 字符串",
     "localCode": "A",
     "contests": "2026数据结构与算法A-作业：第四章 字符串；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026dsachapter4/A/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/4A/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/4A/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/string/0403/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter4/A/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65536kB",
     "stats": "582 / 408 / 408",
@@ -459,6 +724,13 @@ window.DSA_PROBLEMS = [
     "localCode": "22D",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/22D/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/22D/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "3000ms",
     "memLimit": "65536kB",
     "stats": "113 / 85 / 85",
@@ -488,7 +760,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第二章 线性表",
     "localCode": "A",
     "contests": "2026数据结构与算法A-作业：第二章 线性表；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026dsachapter2/A/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/2A/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/2A/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/linearlist/0203/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter2/A/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65536kB",
     "stats": "718 / 417 / 417",
@@ -518,7 +807,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第二章 线性表",
     "localCode": "C",
     "contests": "2026数据结构与算法A-作业：第二章 线性表；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026dsachapter2/C/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/2C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/2C/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/linearlist/0217/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter2/C/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65535kB",
     "stats": "574 / 414 / 414",
@@ -549,6 +855,13 @@ window.DSA_PROBLEMS = [
     "localCode": "20A",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/20A/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/20A/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "10000ms",
     "memLimit": "131072kB",
     "stats": "370 / 162 / 161",
@@ -579,6 +892,13 @@ window.DSA_PROBLEMS = [
     "localCode": "23B",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/23B/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/23B/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "10000ms",
     "memLimit": "131072kB",
     "stats": "201 / 77 / 76",
@@ -608,7 +928,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第八章 内排序",
     "localCode": "C",
     "contests": "2026数据结构与算法A-作业：第八章 内排序；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026dsachapter8/C/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/8C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/8C/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/sort/0802/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter8/C/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "2000ms",
     "memLimit": "65536kB",
     "stats": "429 / 261 / 261",
@@ -640,6 +977,18 @@ window.DSA_PROBLEMS = [
     "localCode": "24B",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/24B/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/24B/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/linearlist/0204/",
+        "kind": "permanent"
+      }
+    ],
     "timeLimit": "3000ms",
     "memLimit": "65536kB",
     "stats": "145 / 74 / 74",
@@ -669,7 +1018,29 @@ window.DSA_PROBLEMS = [
     "chapter": "第八章 内排序",
     "localCode": "B",
     "contests": "2026数据结构与算法A-作业：第八章 内排序；2026普通班上机练习（作业）；2026普通班上机练习题",
-    "url": "http://dsa.openjudge.cn/2026dsachapter8/B/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/8B/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/8B/",
+        "kind": "open"
+      },
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/20B/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/sort/0810/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter8/B/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65536kB",
     "stats": "407 / 265 / 264",
@@ -700,7 +1071,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第四章 字符串",
     "localCode": "C",
     "contests": "2026数据结构与算法A-作业：第四章 字符串；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026dsachapter4/C/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/4C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/4C/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/string/0406/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter4/C/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65535kB",
     "stats": "530 / 400 / 400",
@@ -731,6 +1119,13 @@ window.DSA_PROBLEMS = [
     "localCode": "21A",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/21A/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/21A/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "262144kB",
     "stats": "250 / 126 / 126",
@@ -761,6 +1156,13 @@ window.DSA_PROBLEMS = [
     "localCode": "22A",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/22A/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/22A/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "30000ms",
     "memLimit": "524288kB",
     "stats": "241 / 98 / 97",
@@ -791,6 +1193,18 @@ window.DSA_PROBLEMS = [
     "localCode": "21D",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/21D/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/21D/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/tree/0616/",
+        "kind": "permanent"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65536kB",
     "stats": "163 / 92 / 90",
@@ -819,7 +1233,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第六章 树",
     "localCode": "C",
     "contests": "2026数据结构与算法A-作业：第六章 树；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026dsachapter6/C/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/6C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/6C/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/tree/0614/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter6/C/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "5000ms",
     "memLimit": "65536kB",
     "stats": "462 / 368 / 368",
@@ -849,7 +1280,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第五章 二叉树",
     "localCode": "C",
     "contests": "2026数据结构与算法A-作业：第五章 二叉树；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026dsachapter5/C/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/5C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/5C/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/binarytree/0512/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter5/C/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65536kB",
     "stats": "572 / 388 / 385",
@@ -879,7 +1327,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第六章 树",
     "localCode": "A",
     "contests": "2026数据结构与算法A-作业：第六章 树；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026dsachapter6/A/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/6A/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/6A/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/tree/0613/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter6/A/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "5000ms",
     "memLimit": "65536kB",
     "stats": "567 / 371 / 371",
@@ -910,6 +1375,13 @@ window.DSA_PROBLEMS = [
     "localCode": "25B",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/25B/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/25B/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "10000ms",
     "memLimit": "512000kB",
     "stats": "200 / 79 / 78",
@@ -939,7 +1411,24 @@ window.DSA_PROBLEMS = [
     "chapter": "第五章 二叉树",
     "localCode": "B",
     "contests": "2026数据结构与算法A-作业：第五章 二叉树；2026普通班上机练习（作业）",
-    "url": "http://dsa.openjudge.cn/2026dsachapter5/B/",
+    "url": "http://dsa.openjudge.cn/2026practicerh/5B/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习(作业)",
+        "url": "http://dsa.openjudge.cn/2026practicerh/5B/",
+        "kind": "open"
+      },
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/tree/0609/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter5/B/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65535kB",
     "stats": "727 / 389 / 384",
@@ -969,7 +1458,19 @@ window.DSA_PROBLEMS = [
     "chapter": "第十～十二章",
     "localCode": "B",
     "contests": "2026数据结构与算法A-作业：第十～十二章",
-    "url": "http://dsa.openjudge.cn/2026dsachapter101112/B/",
+    "url": "http://dsa.openjudge.cn/index/1106/",
+    "submitLinks": [
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/index/1106/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter101112/B/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "10000ms",
     "memLimit": "600000kB",
     "stats": "251 / 137 / 137",
@@ -1001,6 +1502,13 @@ window.DSA_PROBLEMS = [
     "localCode": "20E",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/20E/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/20E/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "131072kB",
     "stats": "145 / 82 / 80",
@@ -1031,6 +1539,13 @@ window.DSA_PROBLEMS = [
     "localCode": "21C",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/21C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/21C/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "10000ms",
     "memLimit": "65536kB",
     "stats": "219 / 81 / 71",
@@ -1061,6 +1576,13 @@ window.DSA_PROBLEMS = [
     "localCode": "22C",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/22C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/22C/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "10000ms",
     "memLimit": "524288kB",
     "stats": "153 / 74 / 71",
@@ -1092,6 +1614,13 @@ window.DSA_PROBLEMS = [
     "localCode": "22E",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/22E/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/22E/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "5000ms",
     "memLimit": "524288kB",
     "stats": "99 / 54 / 53",
@@ -1121,6 +1650,13 @@ window.DSA_PROBLEMS = [
     "localCode": "24C",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/24C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/24C/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "10000ms",
     "memLimit": "131072kB",
     "stats": "110 / 55 / 48",
@@ -1151,6 +1687,13 @@ window.DSA_PROBLEMS = [
     "localCode": "25C",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/25C/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/25C/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "10000ms",
     "memLimit": "512000kB",
     "stats": "169 / 63 / 53",
@@ -1181,7 +1724,19 @@ window.DSA_PROBLEMS = [
     "chapter": "第十～十二章",
     "localCode": "D",
     "contests": "2026数据结构与算法A-作业：第十～十二章",
-    "url": "http://dsa.openjudge.cn/2026dsachapter101112/D/",
+    "url": "http://dsa.openjudge.cn/advance/5/",
+    "submitLinks": [
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/advance/5/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter101112/D/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65536kB",
     "stats": "154 / 115 / 113",
@@ -1211,7 +1766,19 @@ window.DSA_PROBLEMS = [
     "chapter": "第十～十二章",
     "localCode": "C",
     "contests": "2026数据结构与算法A-作业：第十～十二章",
-    "url": "http://dsa.openjudge.cn/2026dsachapter101112/C/",
+    "url": "http://dsa.openjudge.cn/advance/2/",
+    "submitLinks": [
+      {
+        "label": "常驻章节练习(永久可交)",
+        "url": "http://dsa.openjudge.cn/advance/2/",
+        "kind": "permanent"
+      },
+      {
+        "label": "2026原作业入口",
+        "url": "http://dsa.openjudge.cn/2026dsachapter101112/C/",
+        "kind": "homework"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "65536kB",
     "stats": "191 / 124 / 122",
@@ -1242,6 +1809,13 @@ window.DSA_PROBLEMS = [
     "localCode": "21E",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/21E/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/21E/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "1000ms",
     "memLimit": "262144kB",
     "stats": "150 / 46 / 44",
@@ -1272,6 +1846,13 @@ window.DSA_PROBLEMS = [
     "localCode": "23E",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/23E/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/23E/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "10000ms",
     "memLimit": "131072kB",
     "stats": "99 / 50 / 47",
@@ -1302,6 +1883,13 @@ window.DSA_PROBLEMS = [
     "localCode": "24E",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/24E/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/24E/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "10000ms",
     "memLimit": "524288kB",
     "stats": "67 / 31 / 26",
@@ -1332,6 +1920,13 @@ window.DSA_PROBLEMS = [
     "localCode": "25E",
     "contests": "2026普通班上机练习题",
     "url": "http://dsa.openjudge.cn/2026practicer/25E/",
+    "submitLinks": [
+      {
+        "label": "2026上机练习题",
+        "url": "http://dsa.openjudge.cn/2026practicer/25E/",
+        "kind": "open"
+      }
+    ],
     "timeLimit": "30000ms",
     "memLimit": "524288kB",
     "stats": "135 / 54 / 47",

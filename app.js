@@ -870,12 +870,29 @@
     updateDrawerStatusUI(id);
 
     const noteVal = state.notes[id] || '';
+    const submitBtns = (p.submitLinks || [{ label: '去 OpenJudge 提交', url: p.url, kind: 'open' }])
+      .map((l) => `<a class="oj-link-pill kind-${esc(l.kind || 'open')}" href="${esc(l.url)}" target="_blank" rel="noopener">${esc(l.label)} ↗</a>`)
+      .join('');
+    const judgeCmd = `node judge.mjs ${p.id} sol.cpp`;
+
     $('#drawerBody').innerHTML = `
       <div class="meta-strip">
         <span>⏱ 限时：${esc(p.timeLimit)}</span>
         <span>💾 内存：${esc(p.memLimit)}</span>
         <span>📊 全站提交/尝试/通过：${esc(p.stats)}</span>
-        <a href="${esc(p.url)}" target="_blank" rel="noopener"><strong>去 OpenJudge 提交 ↗</strong></a>
+      </div>
+
+      <div class="submit-box">
+        <div class="submit-row">
+          <span class="submit-label">🌐 OpenJudge 可提交入口：</span>
+          <div class="submit-links">${submitBtns}</div>
+        </div>
+        <div class="submit-row">
+          <span class="submit-label">🧪 本地无限次离线评测：</span>
+          <code class="judge-cmd">${esc(judgeCmd)}</code>
+          <button class="mini-btn" id="btnCopyJudgeCmd">复制命令</button>
+        </div>
+        <div class="submit-tip">💡 作业题集已截止或不能重复提交时，请优先用「2026上机练习」或「常驻章节练习(永久可交)」；同题集若提示相同代码不能重复提交，改一行注释即可，或直接用本地 <code>judge.mjs</code> 无限次测样例+边界！</div>
       </div>
 
       <div class="drawer-sec">
@@ -939,6 +956,9 @@
       </div>
     `;
 
+    $('#btnCopyJudgeCmd')?.addEventListener('click', () => {
+      navigator.clipboard?.writeText(judgeCmd).then(() => showToast(`已复制：${judgeCmd}`));
+    });
     $('#btnCopySampleIn')?.addEventListener('click', () => {
       navigator.clipboard?.writeText(p.sampleInput).then(() => showToast('已复制样例输入！'));
     });

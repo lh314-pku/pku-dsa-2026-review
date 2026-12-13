@@ -6,6 +6,67 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const siteRoot = path.resolve(__dirname, '..');
 const repoRoot = path.resolve(siteRoot, '..');
 const bankRoot = path.join(repoRoot, '2026题库');
+const ojRoot = path.join(repoRoot, 'OpenJudge题库');
+
+function parseCsvFile(filePath) {
+  const text = fs.readFileSync(filePath, 'utf-8').replace(/^\uFEFF/, '');
+  return text.split(/\r?\n/).filter(Boolean).slice(1).map((line) => {
+    const out = [];
+    let cur = '';
+    let inQ = false;
+    for (let i = 0; i < line.length; i++) {
+      const c = line[i];
+      if (c === '"') inQ = !inQ;
+      else if (c === ',' && !inQ) { out.push(cur); cur = ''; }
+      else cur += c;
+    }
+    out.push(cur);
+    return out;
+  });
+}
+
+// Build map: globalId -> all available OpenJudge links across all contests
+const setBaseMap = {};
+for (const [cat, title, dir, cnt, link, start] of parseCsvFile(path.join(ojRoot, '题集清单.csv'))) {
+  setBaseMap[title] = { cat, link: link.replace(/\/$/, ''), start };
+}
+const allOjLinksByGid = {};
+for (const [cat, setTitle, localId, title, gid] of parseCsvFile(path.join(ojRoot, '题目总表.csv'))) {
+  const info = setBaseMap[setTitle];
+  if (!info || !gid) continue;
+  const fullUrl = `${info.link}/${localId}/`;
+  (allOjLinksByGid[gid] ||= []).push({ cat, setTitle, localId, url: fullUrl, start: info.start });
+}
+
+function resolveSubmitLinks(globalId, fallbackUrl) {
+  const list = allOjLinksByGid[globalId] || [];
+  const seen = new Set();
+  const links = [];
+  const pushLink = (label, url, kind) => {
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    links.push({ label, url, kind });
+  };
+
+  // Priority 1: 2026普通班上机练习（作业） (open until 12-16)
+  const pracHw = list.find((x) => x.url.includes('/2026practicerh/'));
+  if (pracHw) pushLink('2026上机练习(作业)', pracHw.url, 'open');
+
+  // Priority 2: 2026普通班上机练习题 (open until 12-16)
+  const pracPast = list.find((x) => x.url.includes('/2026practicer/'));
+  if (pracPast) pushLink('2026上机练习题', pracPast.url, 'open');
+
+  // Priority 3: Permanent 01-章节练习题 (always open "进行中"!)
+  const chap = list.find((x) => x.cat === '01-章节练习题');
+  if (chap) pushLink('常驻章节练习(永久可交)', chap.url, 'permanent');
+
+  // Priority 4: 2026 original homework URL (useful for Ch8 / Ch10-12 submission)
+  const hw26 = list.find((x) => x.url.includes('/2026dsa') || x.url.includes('/2026chapter'));
+  if (hw26) pushLink('2026原作业入口', hw26.url, 'homework');
+
+  if (!links.length && fallbackUrl) pushLink('OpenJudge', fallbackUrl, 'open');
+  return links;
+}
 
 // Curated metadata for all 45 problems (keyed by globalId)
 const META = {
@@ -339,6 +400,9 @@ function parseProblemMd(filePath) {
     throw new Error(`Missing curated META for globalId=${globalId} (${title})`);
   }
 
+  const submitLinks = resolveSubmitLinks(globalId, url);
+  const primaryUrl = submitLinks[0]?.url || url;
+
   return {
     id: globalId,
     title,
@@ -346,7 +410,8 @@ function parseProblemMd(filePath) {
     chapter,
     localCode: localCode.split('（')[0].trim(),
     contests,
-    url,
+    url: primaryUrl,
+    submitLinks,
     timeLimit,
     memLimit,
     stats,
