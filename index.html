@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 北大数算A · 机考 3.5 天戒 AI 冲刺工作台</title>
+  <title>2026 北大数算A · 机考 考点与例题</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2394070a'/><text x='50' y='67' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>算</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="study.css" />
@@ -45,7 +45,7 @@
     <!-- TAB 1: PLAN & DASHBOARD -->
     <section class="tab-panel active" id="tab-plan">
       <div class="cover"><small>12 月 16 日　 /　 C++17　 /　 闭卷训练</small><h1>保 3 争 4，先独立写完一题。</h1>
-        <button class="btn" id="goRead">阅读八章讲义 →</button> <button class="btn" id="goRetry">复习卡壳题</button>
+        <button class="btn" id="goRead">先看考点，再做例题 →</button> <button class="btn" id="goRetry">复习卡壳题</button>
       </div>
       <div class="stats-grid" id="statsGrid"></div>
 
@@ -82,13 +82,13 @@
       <div class="schedule-list" id="scheduleList"></div>
 
       <div class="pitfalls-card">
-        <h3>⚠️ 考前必查 · 6 大高频自杀坑（Day 4 考前 30 分钟必扫）</h3>
+        <h3>⚠️ 考前必查 · 6 个常见失分点</h3>
         <div class="pitfalls-grid">
-          <div class="pitfall-item"><strong>1. 爆 int</strong><span>所有数对计数、逆序对、边权和、连通块点对（5472/23C/24C/25B/22C）一律 <code>long long</code>，乘法写 <code>1LL * a * b</code>。</span></div>
+          <div class="pitfall-item"><strong>1. 爆 int</strong><span>所有数对计数、逆序对、边权和、连通块点对一律 <code>long long</code>，乘法写 <code>1LL * a * b</code>。</span></div>
           <div class="pitfall-item"><strong>2. 多组数据忘清空</strong><span>每次 <code>while(T--)</code> 开始前，邻接表 <code>g[i].clear()</code>、入度、并查集 <code>fa/sz</code>、答案全部重置。</span></div>
           <div class="pitfall-item"><strong>3. 小根堆别写反</strong><span><code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code> 是小根堆；<code>sort</code> 中 <code>greater</code> 是降序，两者相反！</span></div>
           <div class="pitfall-item"><strong>4. cin 混 getline</strong><span><code>cin &gt;&gt; n</code> 后接 <code>getline</code> 必须先 <code>cin.ignore()</code> 吃换行；不定长整数行用 <code>getline + stringstream</code>。</span></div>
-          <div class="pitfall-item"><strong>5. 格式逐字核对</strong><span><code>v1 v3</code>（4865）、<code>2N-1</code> 幻方（7207）、<code>No duplicates.</code> 句号（4）、<code>Case 1:</code>（1526）、<code>YES/NO</code> 大小写。</span></div>
+          <div class="pitfall-item"><strong>5. 格式逐字核对</strong><span><code>v1 v3</code>（拓扑排序）、<code>2N-1</code> 幻方、<code>No duplicates.</code> 句号（方便记忆的电话号码）、<code>Case 1:</code>（宗教信仰）、<code>YES/NO</code> 大小写。</span></div>
           <div class="pitfall-item"><strong>6. 大数据 IO 超时</strong><span>只要 <code>n &gt;= 10^5</code>，开头必写 <code>ios::sync_with_stdio(false); cin.tie(nullptr);</code>，用 <code>'\n'</code> 替代 <code>endl</code>。</span></div>
         </div>
       </div>
@@ -96,7 +96,8 @@
 
     <!-- TAB 2: CONCEPTS -->
     <section class="tab-panel" id="tab-concepts">
-      <div class="study-nav"><button id="readMode">详细讲义</button><button id="quickMode">速查 · 实验室 · 盲默</button></div>
+      <div class="study-nav"><button id="overviewMode">考点总览</button><button id="readMode">理论与例题</button><button id="quickMode">速查 · 实验室 · 盲默</button></div>
+      <article class="concept-main notes" id="overview"></article>
       <div id="reader" class="concepts-layout" hidden></div>
       <div class="concepts-layout">
         <aside class="concept-sidebar" id="conceptSidebar"></aside>
@@ -211,6 +212,7 @@
   <script src="data/problems.js"></script>
   <script src="data/concepts.js"></script>
   <script src="data/lectures.js"></script>
+  <script src="data/exam.js"></script>
   <script src="app.js"></script>
   <script src="study.js"></script>
 </body>

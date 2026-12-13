@@ -36,6 +36,12 @@
       .replace(/"/g, '&quot;');
   }
 
+  function sourceText(label = '') {
+    return label.replace(/往年 /g, '').replace(/2([0-5])([A-E])/g, '202$1 年 $2 题')
+      .replace(/ = /g, '、').replace(/作业 Ch(\d+)-([A-Z])/, '第 $1 章作业 · $2 题')
+      .replace('高危未考作业', '作业练习').replace(/^(2[0-5]) 期末$/, '20$1 年期末');
+  }
+
   function formatMdLite(text = '') {
     // Clean image markdown links from openjudge if any, keep readable text
     return esc(text)
@@ -168,7 +174,7 @@
       <div class="stat-card">
         <div class="stat-top"><span class="stat-label">P0 核心母题（必脱AI手写）</span><span class="badge badge-P0">P0</span></div>
         <div class="stat-num">${p0.ac} <span style="font-size:15px;color:var(--muted)">/ ${p0.total}</span></div>
-        <div class="stat-sub">完成率 ${pct(p0.ac, p0.total)}% · 含 2 次复现神题</div>
+        <div class="stat-sub">完成率 ${pct(p0.ac, p0.total)}% · 含往年重复考题</div>
         <div class="progress-track"><div class="progress-fill" style="width:${pct(p0.ac, p0.total)}%"></div></div>
       </div>
       <div class="stat-card">
@@ -180,7 +186,7 @@
       <div class="stat-card">
         <div class="stat-top"><span class="stat-label">第 8 章未交作业顺手补齐</span><span class="badge badge-submit">待提交</span></div>
         <div class="stat-num">${ch8.ac} <span style="font-size:15px;color:var(--muted)">/ ${ch8.total}</span></div>
-        <div class="stat-sub">5472 逆序对 / 2703 距离 / 4 电话号码</div>
+        <div class="stat-sub">求逆序对数 · 距离排序 · 方便记忆的电话号码</div>
         <div class="progress-track"><div class="progress-fill ac" style="width:${pct(ch8.ac, ch8.total)}%"></div></div>
       </div>
       <div class="stat-card">
@@ -213,7 +219,7 @@
                 <button class="status-toggle" data-cycle-prob="${id}" title="切换完成状态">${statusIcon(st)}</button>
                 <div style="min-width:0">
                   <div class="prob-pill-name">${esc(p.title)}</div>
-                  <div class="prob-pill-meta">${esc(p.sourceLabel)}${p.pastBadge ? ` · ${esc(p.pastBadge)}` : ''}</div>
+                  <div class="prob-pill-meta">${esc(sourceText(p.sourceLabel))}${p.pastBadge ? ` · ${esc(sourceText(p.pastBadge))}` : ''}</div>
                 </div>
               </div>
               <span class="badge badge-${p.tier}">${p.tier}</span>
@@ -299,7 +305,7 @@
             <button class="status-toggle" data-cycle-prob="${id}">${statusIcon(st)}</button>
             <div style="min-width:0">
               <div class="prob-pill-name">${esc(p.title)}</div>
-              <div class="prob-pill-meta">${esc(p.sourceLabel)}</div>
+              <div class="prob-pill-meta">${esc(sourceText(p.sourceLabel))}</div>
             </div>
           </div>
           <span class="badge badge-${p.tier}">${p.tier}</span>
@@ -417,9 +423,9 @@
       }
       $('#kmpResult').innerHTML = `
         <div><strong>最小循环节长度</strong>：<code>p = n - pi[n-1] = ${n} - ${pi[n - 1]} = ${p}</code>（循环节 <code>"${esc(s.slice(0, p))}"</code>）</div>
-        <div>• <strong>1408 字符串乘方 (25A)</strong>：答案 = <strong>${powerAns}</strong></div>
-        <div>• <strong>22A 循环串</strong>：最少补 <strong>${addAns}</strong> 个字符</div>
-        <div>• <strong>24B 前缀中的周期</strong>：${prefixes.length ? prefixes.join('，') : '无周期前缀'}</div>
+        <div>• <strong>《字符串乘方》</strong>：答案 = <strong>${powerAns}</strong></div>
+        <div>• <strong>《循环串》</strong>：最少补 <strong>${addAns}</strong> 个字符</div>
+        <div>• <strong>《前缀中的周期》</strong>：${prefixes.length ? prefixes.join('，') : '无周期前缀'}</div>
       `;
     }
 
@@ -531,7 +537,7 @@
 
     box.innerHTML = `
       <div class="lab-head">
-        <span class="lab-title">🔬 交互沙盒：对顶堆动态维护中位数（20C / 24D）</span>
+        <span class="lab-title">🔬 交互沙盒：对顶堆动态维护中位数《序列的中位数》</span>
         <div style="display:flex;gap:6px;flex-wrap:wrap;">
           <button class="mini-btn btn-primary" id="medStepSample">喂入样例下一个数</button>
           <button class="mini-btn" id="medReset">清空重置</button>
@@ -599,7 +605,7 @@
 
     box.innerHTML = `
       <div class="lab-head">
-        <span class="lab-title">🔬 交互演示：2 倍扩展域并查集（705 发现它，抓住它，N=4）</span>
+        <span class="lab-title">🔬 交互演示：2 倍扩展域并查集（《发现它，抓住它》，N=4）</span>
         <button class="mini-btn" id="dsuReset">重置</button>
       </div>
       <div class="lab-controls">
@@ -672,7 +678,7 @@
       if (stFilter !== 'ALL' && getStatus(p.id) !== stFilter) return false;
       if (mod !== 'ALL' && p.module !== mod) return false;
       if (q) {
-        const hay = `${p.id} ${p.title} ${p.sourceLabel} ${p.pastBadge} ${p.tags.join(' ')} ${p.chapter}`.toLowerCase();
+        const hay = `${sourceText(p.sourceLabel)} ${sourceText(p.pastBadge)} ${p.id} ${p.title} ${p.sourceLabel} ${p.pastBadge} ${p.tags.join(' ')} ${p.chapter}`.toLowerCase();
         if (!hay.includes(q)) return false;
       }
       return true;
@@ -695,9 +701,8 @@
           <td>
             <button class="prob-title-btn" data-open-prob="${p.id}">${esc(p.title)}</button>
             <div class="prob-subline">
-              <span>#${esc(p.id)}</span>
-              <span>· ${esc(p.sourceLabel)}</span>
-              ${p.pastBadge ? `<span class="badge badge-past">${esc(p.pastBadge)}</span>` : ''}
+              <span>${esc(sourceText(p.sourceLabel))}</span>
+              ${p.pastBadge ? `<span class="badge badge-past">${esc(sourceText(p.pastBadge))}</span>` : ''}
               ${p.needsSubmit ? `<span class="badge badge-submit">Ch8 待补交</span>` : ''}
               ${hasNote ? `<span title="已有卡壳笔记">📝</span>` : ''}
             </div>
@@ -862,11 +867,11 @@
       ? `<span class="badge badge-pku">严考模式（隐藏提示）</span>`
       : `
         <span class="badge badge-${p.tier}">${p.tier}</span>
-        <span class="badge badge-tag">${esc(p.sourceLabel)}</span>
-        ${p.pastBadge ? `<span class="badge badge-past">${esc(p.pastBadge)}</span>` : ''}
+        <span class="badge badge-tag">${esc(sourceText(p.sourceLabel))}</span>
+        ${p.pastBadge ? `<span class="badge badge-past">${esc(sourceText(p.pastBadge))}</span>` : ''}
         ${p.tags.map((t) => `<span class="badge badge-tag">${esc(t)}</span>`).join('')}
       `;
-    $('#drawerTitle').textContent = `${p.title}（#${p.id}）`;
+    $('#drawerTitle').textContent = `${p.title}`;
     updateDrawerStatusUI(id);
 
     const noteVal = state.notes[id] || '';

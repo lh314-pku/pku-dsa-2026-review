@@ -29,7 +29,7 @@ window.DSA_CONCEPTS = [
         items: [
           '<strong>快读防 TLE</strong>：只要 n ≥ 10⁵，main 开头写 <code>ios::sync_with_stdio(false); cin.tie(nullptr);</code>，换行用 <code>\'\\n\'</code> 别用 <code>endl</code>。',
           '<strong>cin 混用 getline 必踩坑</strong>：<code>cin &gt;&gt; n</code> 后紧接 <code>getline</code>，必须先写 <code>cin.ignore();</code> 吃掉残留换行符！',
-          '<strong>不定长一行整数</strong>（如 5414 中后建树）：用 <code>getline(cin, line)</code> + <code>stringstream ss(line); while (ss &gt;&gt; x)</code>。',
+          '<strong>不定长一行整数</strong>（如 《由中根序列和后根序列重建二叉树》）：用 <code>getline(cin, line)</code> + <code>stringstream ss(line); while (ss &gt;&gt; x)</code>。',
           '<strong>sort 严格弱序铁律</strong>：自定义比较函数在两元素相等时<strong>必须返回 false</strong>（绝不能写 &lt;= 或 &gt;=，否则运行时崩溃！）。'
         ]
       }
@@ -79,7 +79,7 @@ int main() {
     interactive: 'sliding',
     sections: [
       {
-        heading: '1. 合法出栈序列贪心模拟（5444 堆栈基本操作）',
+        heading: '1. 合法出栈序列贪心模拟（《堆栈基本操作》）',
         type: 'bullets',
         items: [
           '入栈顺序固定为 <code>1, 2, ..., n</code>。维护下一个待入栈数字 <code>cur = 1</code>。',
@@ -89,7 +89,7 @@ int main() {
         ]
       },
       {
-        heading: '2. 单调队列为什么是 O(n)？（3866 滑动窗口）',
+        heading: '2. 单调队列为什么是 O(n)？（《滑动窗口》）',
         type: 'bullets',
         items: [
           '求窗口最小值时，如果下标 <code>p &lt; q</code> 且 <code>a[q] &lt;= a[p]</code>：那么 <code>q</code> 既比 <code>p</code> 更新（更晚过期），又比 <code>p</code> 更小——<strong><code>p</code> 永远不可能成为最小值，直接从队尾踢掉！</strong>',
@@ -98,7 +98,7 @@ int main() {
         ]
       },
       {
-        heading: '3. 双栈求中缀表达式（3882）',
+        heading: '3. 双栈求中缀表达式（《中缀表达式的值》）',
         type: 'bullets',
         items: [
           '维护数字栈 <code>num</code> 和运算符栈 <code>op</code>，定义优先级：<code>+-</code> 为 1，<code>*/</code> 为 2，<code>(</code> 为 0。',
@@ -133,7 +133,7 @@ for (int i = 0; i < n; i++) {
     title: '字符串与 KMP 前缀函数 / 周期定理',
     slideRef: '对齐课件《第4章 字符串.pptx》slide 35–53（含两种 next 写法差异！）',
     readTime: '15 分钟',
-    summary: '近 4 年期末考了 3 次（22A / 24B / 25A）！只需 6 行前缀函数代码 + 1 条周期公式，直接通吃 3 道核心题。',
+    summary: '近 4 年期末考了 3 次！只需 6 行前缀函数代码 + 1 条周期公式，直接通吃 3 道核心题。',
     problemIds: ['1408', '963', '25398', '28985'],
     interactive: 'kmp',
     sections: [
@@ -157,9 +157,9 @@ for (int i = 0; i < n; i++) {
         type: 'bullets',
         items: [
           '对长度 <code>L</code> 的前缀，最小循环节长度 <code>p = L - pi[L - 1]</code>（因为前 <code>k</code> 位等于后 <code>k</code> 位，错开 <code>p</code> 位完全重合）。',
-          '<strong>1408 字符串乘方 (25A)</strong>：若 <code>n % p == 0</code> 答案 <code>n / p</code>，否则 <code>1</code>。',
-          '<strong>24B 前缀中的周期</strong>：遍历 <code>L = 2..n</code>，若 <code>pi[L-1] &gt; 0 &amp;&amp; L % p == 0</code>，输出 <code>L</code> 和 <code>L / p</code>。',
-          '<strong>22A 循环串</strong>：若 <code>pi[n-1] &gt; 0 &amp;&amp; n % p == 0</code> 答案 <code>0</code>；否则补齐到 <code>p</code> 的倍数，答案 <code>p - n % p</code>（自动处理 <code>pi[n-1]==0</code> 需补满 <code>n</code> 个的情况！）。'
+          '<strong>《字符串乘方》</strong>：若 <code>n % p == 0</code> 答案 <code>n / p</code>，否则 <code>1</code>。',
+          '<strong>《前缀中的周期》</strong>：遍历 <code>L = 2..n</code>，若 <code>pi[L-1] &gt; 0 &amp;&amp; L % p == 0</code>，输出 <code>L</code> 和 <code>L / p</code>。',
+          '<strong>《循环串》</strong>：若 <code>pi[n-1] &gt; 0 &amp;&amp; n % p == 0</code> 答案 <code>0</code>；否则补齐到 <code>p</code> 的倍数，答案 <code>p - n % p</code>（自动处理 <code>pi[n-1]==0</code> 需补满 <code>n</code> 个的情况！）。'
         ]
       }
     ],
@@ -177,8 +177,8 @@ for (int i = 0; i < n; i++) {
     return pi;
 }
 // 最小循环节 p = n - pi[n - 1];
-// 1408 乘方次数: (n % p == 0) ? (n / p) : 1;
-// 22A 最少补字: (pi[n - 1] > 0 && n % p == 0) ? 0 : (p - n % p);`,
+// 《字符串乘方》 乘方次数: (n % p == 0) ? (n / p) : 1;
+// 《循环串》 最少补字: (pi[n - 1] > 0 && n % p == 0) ? 0 : (p - n % p);`,
     blankLines: [5, 6, 8, 9]
   },
   {
@@ -187,11 +187,11 @@ for (int i = 0; i < n; i++) {
     title: '二叉树重建、深度建树与左儿子右兄弟',
     slideRef: '对齐课件《第5章 二叉树.pptx》5.2 &《第6章 树.pptx》6.1',
     readTime: '15 分钟',
-    summary: '理解「中序切分左右子树」和「左儿子右兄弟 DFS 深度关系」，5414 / 2721 / 6308 / 21C 全都迎刃而解。',
+    summary: '理解「中序切分左右子树」和「左儿子右兄弟 DFS 深度关系」，《由中根序列和后根序列重建二叉树》 / 《文本二叉树》 / 《树的转换》 / 《树上求和》 全都迎刃而解。',
     problemIds: ['5414', '2721', '6308', '23513', '25399', '5430', '612'],
     sections: [
       {
-        heading: '1. 中序 + 后序重建二叉树（5414 · 24A 真题）',
+        heading: '1. 中序 + 后序重建二叉树（《由中根序列和后根序列重建二叉树》）',
         type: 'bullets',
         items: [
           '<strong>后序</strong>（左-右-根）的最后一个元素 <code>post[postR]</code> 一定是当前子树的根。',
@@ -201,7 +201,7 @@ for (int i = 0; i < n; i++) {
         ]
       },
       {
-        heading: '2. 按缩进深度建树（2721 文本二叉树）',
+        heading: '2. 按缩进深度建树（《文本二叉树》）',
         type: 'bullets',
         items: [
           '数每行开头的 <code>-</code> 个数得深度 <code>d</code>，维护 <code>last[d]</code> 表示深度 <code>d</code> 最近出现的非空节点。',
@@ -209,7 +209,7 @@ for (int i = 0; i < n; i++) {
         ]
       },
       {
-        heading: '3. 一般树转二叉树「左儿子右兄弟」（6308 树的转换）',
+        heading: '3. 一般树转二叉树「左儿子右兄弟」（《树的转换》）',
         type: 'bullets',
         items: [
           '在一般树中，节点 <code>u</code> 的第 <code>1, 2, ..., m</code> 个孩子，转成二叉树后变成一串往右下延伸的链：第 1 个孩子在 <code>u</code> 左下方（深度 +1），第 <code>k</code> 个孩子深度 = <strong><code>binDepth(u) + k</code></strong>！',
@@ -217,7 +217,7 @@ for (int i = 0; i < n; i++) {
         ]
       }
     ],
-    codeTitle: '中序+后序直接输出前序模板（5414）',
+    codeTitle: '中序+后序直接输出前序模板（《由中根序列和后根序列重建二叉树》）',
     code: `void buildPre(int inL, int inR, int postL, int postR) {
     if (inL > inR) return;
     int root = post[postR];
@@ -247,15 +247,15 @@ for (int i = 0; i < n; i++) {
         type: 'bullets',
         items: [
           '<code>fa[x]</code> 指向父亲，路径压缩 <code>return fa[x] == x ? x : fa[x] = find(fa[x]);</code> 让单次查询均摊接近 O(1)。',
-          '顺手维护 <code>sz[root]</code>（集合元素数）：合并两个不同根 <code>rx, ry</code> 时，新增连通点对数恰好为 <code>1LL * sz[rx] * sz[ry]</code>（直接秒杀 <strong>25B 动态图连通性</strong>！）。'
+          '顺手维护 <code>sz[root]</code>（集合元素数）：合并两个不同根 <code>rx, ry</code> 时，新增连通点对数恰好为 <code>1LL * sz[rx] * sz[ry]</code>（直接秒杀 <strong>《动态图连通性》</strong>！）。'
         ]
       },
       {
         heading: '2. 扩展域并查集（比带权并查集好写 10 倍！）',
         type: 'bullets',
         items: [
-          '<strong>2 倍域（705 发现它，抓住它）</strong>：开 <code>2*N</code> 个点，<code>x</code> 代表同伙，<code>x+N</code> 代表敌对团伙。收到 <code>D a b</code>（敌对）→ 合并 <code>(a, b+N)</code> 和 <code>(b, a+N)</code>！这样敌人的敌人自动合并成同伙！',
-          '<strong>3 倍域（21D 食物链）</strong>：开 <code>3*N</code> 个点，<code>x</code> 同类、<code>x+N</code> 捕食域（x 吃谁）、<code>x+2N</code> 天敌域（谁吃 x）。',
+          '<strong>2 倍域（《发现它，抓住它》）</strong>：开 <code>2*N</code> 个点，<code>x</code> 代表同伙，<code>x+N</code> 代表敌对团伙。收到 <code>D a b</code>（敌对）→ 合并 <code>(a, b+N)</code> 和 <code>(b, a+N)</code>！这样敌人的敌人自动合并成同伙！',
+          '<strong>3 倍域（《食物链》）</strong>：开 <code>3*N</code> 个点，<code>x</code> 同类、<code>x+N</code> 捕食域（x 吃谁）、<code>x+2N</code> 天敌域（谁吃 x）。',
           '若 <code>X</code> 吃 <code>Y</code>：先检是否与“同类”或“Y 吃 X”矛盾（<code>find(X)==find(Y) || find(X)==find(Y+2N)</code>）；不矛盾则合并 <code>(X+N, Y)</code>、<code>(X+2N, Y+N)</code>、<code>(X, Y+2N)</code>。'
         ]
       }
@@ -279,7 +279,7 @@ bool unite(int x, int y) {
     sz[ry] += sz[rx];
     return true;
 }
-// 705 发现它，抓住它：init(2 * N);
+// 《发现它，抓住它》：init(2 * N);
 // 敌对 D a b: unite(a, b + N); unite(b, a + N);
 // 查询 A a b: 同伙 find(a)==find(b) | 敌对 find(a)==find(b+N)`,
     blankLines: [10, 15, 16, 20]
@@ -290,11 +290,11 @@ bool unite(int x, int y) {
     title: '图论三大件：拓扑排序 / Kruskal / 最短路',
     slideRef: '对齐课件《第7章 图.pptx》7.4 遍历与拓扑 / 7.5 最短路 / 7.6 最小生成树',
     readTime: '20 分钟',
-    summary: '第 7 章三大经典算法在历年期末反复出现（20D/20E/22C/23A），每个模板都只有 15~20 行，性价比极高。',
+    summary: '第 7 章三大经典算法在历年期末反复出现，每个模板都只有 15~20 行，性价比极高。',
     problemIds: ['5442', '4865', '5443', '25397', '21515', '23516', '27351'],
     sections: [
       {
-        heading: '1. 最小字典序拓扑排序（4865 拓扑排序 · 高危未考作业）',
+        heading: '1. 最小字典序拓扑排序（《拓扑排序》 · 作业练习）',
         type: 'bullets',
         items: [
           'Kahn 算法：统计每个点的入度 <code>deg[v]</code>，把所有入度为 0 的点放入<strong>小根堆</strong>（保证同等条件下编号小的先出）。',
@@ -302,24 +302,24 @@ bool unite(int x, int y) {
         ]
       },
       {
-        heading: '2. Kruskal 最小生成树（5442 兔子与星空 & 22C 最小完全图）',
+        heading: '2. Kruskal 最小生成树（《兔子与星空》 & 《最小完全图》）',
         type: 'bullets',
         items: [
           '把所有边按权值从小到大排序，依次用并查集尝试合并端点：若两点尚不连通，就选中该边并累加边权。',
-          '<strong>22C 最小完全图（冲 4 必看！）</strong>：按树边权升序模拟 Kruskal 合并 <code>rx, ry</code> 时，跨越两块除了这条树边外还有 <code>sz[rx]*sz[ry]-1</code> 条完全图边，为了保证原树是<strong>唯一</strong> MST，这些边最小都必须取 <code>w + 1</code>！'
+          '<strong>《最小完全图》（冲 4 必看！）</strong>：按树边权升序模拟 Kruskal 合并 <code>rx, ry</code> 时，跨越两块除了这条树边外还有 <code>sz[rx]*sz[ry]-1</code> 条完全图边，为了保证原树是<strong>唯一</strong> MST，这些边最小都必须取 <code>w + 1</code>！'
         ]
       },
       {
-        heading: '3. 最短路 Dijkstra / Floyd 与路径还原（5443 兔子与樱花）',
+        heading: '3. 最短路 Dijkstra / Floyd 与路径还原（《兔子与樱花》）',
         type: 'bullets',
         items: [
           '无负权边用堆优化 Dijkstra（<code>priority_queue</code> 存 <code>{dist, u}</code> 小根堆）；核心防错：弹出时若 <code>d &gt; dist[u]</code> 直接 <code>continue</code>！',
           '<strong>路径还原</strong>：松弛成功 <code>dist[u] + w &lt; dist[v]</code> 时顺手记 <code>pre[v] = u</code>，最后从终点顺着 <code>pre</code> 倒推回起点再 <code>reverse</code>。',
-          '<strong>20E 电话线路</strong>：二分最大花费 <code>mid</code>，把 <code>w &gt; mid</code> 的边权改成 1、<code>w &lt;= mid</code> 改成 0，跑 01-BFS / Dijkstra 判最短路是否 ≤ K。'
+          '<strong>《电话线路》</strong>：二分最大花费 <code>mid</code>，把 <code>w &gt; mid</code> 的边权改成 1、<code>w &lt;= mid</code> 改成 0，跑 01-BFS / Dijkstra 判最短路是否 ≤ K。'
         ]
       }
     ],
-    codeTitle: '堆优化 Dijkstra + 路径还原模板（5443）',
+    codeTitle: '堆优化 Dijkstra + 路径还原模板（《兔子与樱花》）',
     code: `const int INF = 0x3f3f3f3f;
 vector<int> dist(n, INF), pre(n, -1);
 using P = pair<int, int>; // {距离, 点编号}
@@ -346,11 +346,11 @@ while (!pq.empty()) {
     title: '归并排序求逆序对 & 偏序计数变形',
     slideRef: '对齐课件《第8章 内排序.pptx》8.5 归并排序',
     readTime: '15 分钟',
-    summary: '归并求逆序对既是 Ch8 作业（22B 真题），更是 23C=25D（复现 2 次）与 24C 宇宙文明冲突计数的核心思想来源。',
+    summary: '先区分两种计数。《求逆序对数》依赖原下标顺序，《这也是逆序对？》可以先排差值。《宇宙文明冲突计数》则要先变换坐标。',
     problemIds: ['5472', '27329', '28889'],
     sections: [
       {
-        heading: '1. 归并排序为什么能顺手数逆序对？（5472）',
+        heading: '1. 归并排序为什么能顺手数逆序对？（《求逆序对数》）',
         type: 'bullets',
         items: [
           '分治把数组切成已排好序的左半 <code>[l, mid]</code> 与右半 <code>[mid+1, r]</code>。',
@@ -362,12 +362,12 @@ while (!pq.empty()) {
         heading: '2. 两大历年真题神变形',
         type: 'bullets',
         items: [
-          '<strong>23C = 25D 这也是逆序对?（复现 2 次！）</strong>：<code>a[i]+a[j] &gt; b[i]+b[j]</code> 移项为 <code>(a[i]-b[i]) + (a[j]-b[j]) &gt; 0</code>！令 <code>d[i] = a[i]-b[i]</code>，因下标对称直接给 <code>d</code> 排序，再用首尾双指针 <code>l, r</code>：若 <code>d[l]+d[r] &gt; 0</code> 则 <code>ans += r - l; r--;</code> 否则 <code>l++</code>！',
-          '<strong>24C 宇宙文明冲突计数</strong>：<code>|y_i - y_j| &lt;= |x_i - x_j|</code> 等价于旋转坐标 <code>u = x + y</code>、<code>v = x - y</code> 满足 <code>(u_i - u_j)</code> 与 <code>(v_i - v_j)</code> 同号（含 0）。按 <code>(u, v)</code> 升序排序后，统计满足 <code>i &lt; j</code> 且 <code>v_i &lt;= v_j</code> 的顺序对即可！'
+          '<strong>《这也是逆序对？》（复现 2 次！）</strong>：<code>a[i]+a[j] &gt; b[i]+b[j]</code> 移项为 <code>(a[i]-b[i]) + (a[j]-b[j]) &gt; 0</code>！令 <code>d[i] = a[i]-b[i]</code>，因下标对称直接给 <code>d</code> 排序，再用首尾双指针 <code>l, r</code>：若 <code>d[l]+d[r] &gt; 0</code> 则 <code>ans += r - l; r--;</code> 否则 <code>l++</code>！',
+          '<strong>《宇宙文明冲突计数》</strong>：<code>|y_i - y_j| &lt;= |x_i - x_j|</code> 等价于旋转坐标 <code>u = x + y</code>、<code>v = x - y</code> 满足 <code>(u_i - u_j)</code> 与 <code>(v_i - v_j)</code> 同号（含 0）。按 <code>(u, v)</code> 升序排序后，统计满足 <code>i &lt; j</code> 且 <code>v_i &lt;= v_j</code> 的顺序对即可！'
         ]
       }
     ],
-    codeTitle: '归并排序求逆序对标准骨架（5472）',
+    codeTitle: '归并排序求逆序对标准骨架（《求逆序对数》）',
     code: `long long invCnt = 0;
 void mergeSort(int l, int r) {
     if (l >= r) return;
@@ -395,7 +395,7 @@ void mergeSort(int l, int r) {
     title: '对顶堆动态维护中位数',
     slideRef: '对齐课件《第5章 二叉树.pptx》最大/最小堆 &《第8章》堆排序',
     readTime: '10 分钟',
-    summary: '20C = 24D《序列的中位数》考过两次！掌握 4 行无分支平衡写法，考场 5 分钟稳拿 AC。',
+    summary: '《序列的中位数》在 2020 年和 2024 年均有出现。先练两堆的大小关系，再练奇数前缀输出。',
     problemIds: ['21509', '30269'],
     interactive: 'median',
     sections: [
@@ -410,7 +410,7 @@ void mergeSort(int l, int r) {
         ]
       }
     ],
-    codeTitle: '对顶堆动态中位数 10 行无脑模板（20C / 24D）',
+    codeTitle: '对顶堆动态中位数模板（《序列的中位数》）',
     code: `priority_queue<int> lo;                            // 大根堆：较小的一半
 priority_queue<int, vector<int>, greater<int>> hi; // 小根堆：较大的一半
 
@@ -432,11 +432,11 @@ for (int i = 1; i <= n; i++) {
     title: '检索、编辑距离=1、前缀和二分与倒排索引',
     slideRef: '对齐课件《第10章 检索.pptx》&《第11章 索引.pptx》11.3 倒排索引',
     readTime: '10 分钟',
-    summary: '覆盖拼写检查（21B 真题）、带禁用词的字符串构造（25C 冲 4 好题）和倒排文档（Ch10 作业）。',
+    summary: '先练《拼写检查》的双指针，再做《带禁用词的字符串构造》和《倒排文档》。',
     problemIds: ['37', '30307', '5513', '832'],
     sections: [
       {
-        heading: '1. 编辑距离 = 1 直接双指针判定（37 拼写检查 · 21B）',
+        heading: '1. 编辑距离 = 1 直接双指针判定（《拼写检查》）',
         type: 'bullets',
         items: [
           '千万别写 O(L²) 的编辑距离 DP！只需分两种情况判断字符串 <code>a</code> 和 <code>b</code> 是否相差 1 次操作：',
@@ -446,7 +446,7 @@ for (int i = 1; i <= n; i++) {
         ]
       },
       {
-        heading: '2. 字符分桶 + 前缀和二分定位（25C 带禁用词的字符串构造）',
+        heading: '2. 字符分桶 + 前缀和二分定位（《带禁用词的字符串构造》）',
         type: 'bullets',
         items: [
           '只有 26 个小写字母！预先对每个字母 <code>c</code> 算出与 <code>s2</code> 拼接不违禁的所有合法字符列表 <code>valid[c]</code>。',
@@ -455,14 +455,14 @@ for (int i = 1; i <= n; i++) {
         ]
       },
       {
-        heading: '3. 倒排索引（5513 倒排文档）',
+        heading: '3. 倒排索引（《倒排文档》）',
         type: 'bullets',
         items: [
           '用 <code>map&lt;string, set&lt;int&gt;&gt;</code> 存「单词 → 出现行号集合」（自动去重升序），<code>map&lt;string, int&gt;</code> 存词频，排序取第 R 名即可。'
         ]
       }
     ],
-    codeTitle: '编辑距离 = 1 简洁判定函数（37 拼写检查）',
+    codeTitle: '编辑距离 = 1 简洁判定函数（《拼写检查》）',
     code: `bool isSimilar(const string& a, const string& b) {
     int la = a.size(), lb = b.size();
     if (abs(la - lb) > 1) return false;
@@ -504,7 +504,7 @@ window.DSA_SCHEDULE = [
     hours: '5 ~ 6 小时',
     theme: '栈队攻坚 + KMP 一套打三 + 排序逆序对（顺手交完 Ch8 作业！）',
     conceptIds: ['m1', 'm2', 'm6'],
-    goal: '上午吃透栈/单调队列/双栈表达式；下午用 1 套 KMP 打通 3 题，并用归并排序+移项补交 Ch8 全部 3 题 + 拿下 2 次复现神题 23C。',
+    goal: '上午吃透栈/单调队列/双栈表达式；下午用 1 套 KMP 打通 3 题，并用归并排序+移项补交 Ch8 全部 3 题 + 独立完成《这也是逆序对？》。',
     problemIds: ['23512', '5467', '5444', '3866', '3882', '5349', '1408', '963', '25398', '2703', '4', '5472', '27329']
   },
   {

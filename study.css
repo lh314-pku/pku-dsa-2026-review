@@ -38,6 +38,12 @@ details[open]>summary{margin-bottom:14px}
 .notes th,.prob-table th{background:var(--surface-alt)}
 .notes .study-nav{justify-content:space-between;padding-top:20px;border-top:1px solid var(--border)}
 .notes .mini-btn{padding:7px 10px;color:var(--pku)}
+.topic{padding:16px 0;border-top:1px solid var(--border)}
+.topic p{margin:5px 0}
+.topic div{color:var(--muted);font-size:14px;margin-bottom:6px}
+.deep-title{margin-top:30px;border-top:1px solid var(--border);padding-top:20px}
+#overview h3{color:var(--pku);margin:26px 0 10px}
+#overview{max-width:900px;margin:auto}
 .mock-header-card{border-top:4px solid var(--pku);display:grid;grid-template-columns:1fr auto}
 .mock-clock{font-size:40px}
 .mock-row,.preset-card,.filter-bar{border-radius:14px}
