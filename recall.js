@@ -71,11 +71,7 @@
       const panel=$('#comparison');
       panel.hidden=!panel.hidden;
       $('#reveal').textContent=panel.hidden?'查看参考答案':'收起参考答案';
-      if(!panel.hidden){
-        const mine=document.createElement('pre');
-        mine.className='code-pre';mine.id='mineLines';mine.textContent=lines(box.value);
-        box.hidden=true;box.after(mine);
-      }else{ $('#mineLines').remove();box.hidden=false; }
+      box.focus({preventScroll:true});
     };
     $('#rate').innerHTML=labels.map((l,i)=>'<button class="'+(state.status===i?'selected':'')+'" data-rate="'+i+'">'+l+'</button>').join('')+'<button id="nextTask">下一题 →</button>';
     $('#rate').onclick=e=>{
