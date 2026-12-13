@@ -1,0 +1,48 @@
+#recallModes { border-bottom:1px solid var(--border); padding-bottom:14px; }
+#recallEditor .recall-guide, .recall-message {
+  background:var(--surface-alt); border-left:3px solid var(--pku);
+  font-size:14px; line-height:1.75; padding:14px 20px; border-radius:0 10px 10px 0;
+}
+.recall-guide>div, #recallSheet header, .memory-grid footer {
+  display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;
+}
+.recall-guide strong { font-size:18px;color:var(--pku); }
+.recall-guide p, .recall-guide ol { margin:9px 0; }
+.recall-guide ol { padding-left:20px; }
+.recall-guide code,.memory-grid code { font:14px/1.55 var(--font-mono);overflow-wrap:anywhere; }
+#recallEditor .recall-guide details { margin:0; }
+#recallEditor .recall-guide summary { color:var(--text); }
+#recallEditor pre { overflow:auto; }
+#recallEditor #solution { white-space:pre-wrap; overflow-wrap:anywhere; }
+#recallEditor .recall-pair { align-items:stretch; }
+#myCode { height:100%; min-height:355px; }
+#recallSheet h2 { margin:0; font-size:26px; }
+#recallSheet small { color:var(--muted);font-family:var(--font-mono); }
+#recallSheet p { color:var(--muted);font-size:14px; }
+.memory-grid { display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px; }
+.memory-grid section { padding:18px;display:flex;flex-direction:column;gap:7px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);font-size:14px; }
+.memory-grid h3 { margin:0;font-size:19px; }
+.memory-grid strong { color:var(--pku);font-size:16px; }
+.memory-grid code { background:var(--surface-alt);padding:7px 10px;border-radius:6px; }
+.memory-grid footer { margin-top:auto; padding-top:6px; }
+@media(max-width:950px){.memory-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+  .memory-grid{grid-template-columns:1fr}
+  #recallEditor .recall-guide {padding:12px}
+  #recallEditor .recall-pair {grid-template-columns:minmax(0,1fr)}
+}
+@media print {
+  @page { size:A4 portrait; margin:12mm; }
+  body:has(#recallSheet:not([hidden])):has(#tab-recall.active) { background:white;color:black; --muted:#414141; --pku:#801926; --surface:white; --border:#aaa; --surface-alt:#eee; }
+  body:has(#recallSheet:not([hidden])):has(#tab-recall.active)>:not(main),
+  #tab-recall:has(#recallSheet:not([hidden]))>:not(#recallSheet),
+  #recallSheet button, #recallSheet footer { display:none!important; }
+  main.container:has(#tab-recall.active #recallSheet:not([hidden])) { padding:0;margin:0;max-width:none; }
+  #tab-recall.active { animation:none; }
+  #recallSheet .memory-grid { grid-template-columns:repeat(3,minmax(0,1fr));gap:3mm; }
+  .memory-grid section { font-size:9pt;line-height:1.5;break-inside:avoid;border-radius:2mm;gap:2mm;padding:3mm; }
+  .memory-grid code { font-size:8pt; padding:1.5mm 0; }
+  .memory-grid h3 { font-size:12pt; }
+  .memory-grid strong { font-size:10pt; }
+  #recallSheet p { font-size:9pt;margin:3mm 0; }
+}
