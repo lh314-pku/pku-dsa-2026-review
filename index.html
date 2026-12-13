@@ -6,6 +6,7 @@
   <title>2026 北大数算A · 机考 3.5 天戒 AI 冲刺工作台</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2394070a'/><text x='50' y='67' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>算</text></svg>" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="study.css" />
 </head>
 <body>
   <header class="topbar">
@@ -13,8 +14,8 @@
       <div class="brand">
         <div class="brand-mark">算</div>
         <div>
-          <div class="brand-title">2026 数算A · 机考冲刺工作台</div>
-          <div class="brand-sub">保 3 争 4 · 45 题分层题库 × 9 大知识点精讲 × 戒 AI 手写训练</div>
+          <div class="brand-title">数算 A　/　机考复习</div>
+          <div class="brand-sub">北京大学 · 非实验班　2026 秋</div>
         </div>
       </div>
 
@@ -33,19 +34,22 @@
     </div>
 
     <nav class="nav-tabs" role="tablist">
-      <button class="nav-tab active" data-tab="plan">📅 3.5天作战计划</button>
-      <button class="nav-tab" data-tab="concepts">📚 翘课急救·知识点精讲</button>
-      <button class="nav-tab" data-tab="problems">✅ 45题分层题库</button>
-      <button class="nav-tab" data-tab="mock">🧪 2小时仿真模考</button>
+      <button class="nav-tab active" data-tab="plan">复习计划</button>
+      <button class="nav-tab" data-tab="concepts">知识讲义</button>
+      <button class="nav-tab" data-tab="problems">分层题库</button>
+      <button class="nav-tab" data-tab="mock">限时模考</button>
     </nav>
   </header>
 
   <main class="container">
     <!-- TAB 1: PLAN & DASHBOARD -->
     <section class="tab-panel active" id="tab-plan">
+      <div class="cover"><small>12 月 16 日　 /　 C++17　 /　 闭卷训练</small><h1>保 3 争 4，先独立写完一题。</h1>
+        <button class="btn" id="goRead">阅读八章讲义 →</button> <button class="btn" id="goRetry">复习卡壳题</button>
+      </div>
       <div class="stats-grid" id="statsGrid"></div>
 
-      <div class="protocol-card">
+      <details class="protocol-card"><summary>闭卷手写训练法　·　3 个步骤</summary>
         <div class="protocol-head">
           <span class="badge badge-pku">戒 AI Coding 三步训练法</span>
           <span class="protocol-tip">痛点对策：看得懂思路，但脱 AI 手写易卡壳 / 忘 STL / 错边界</span>
@@ -73,8 +77,8 @@
             </div>
           </div>
         </div>
-      </div>
-
+      </details>
+      <div id="days" class="study-nav"></div>
       <div class="schedule-list" id="scheduleList"></div>
 
       <div class="pitfalls-card">
@@ -92,6 +96,8 @@
 
     <!-- TAB 2: CONCEPTS -->
     <section class="tab-panel" id="tab-concepts">
+      <div class="study-nav"><button id="readMode">详细讲义</button><button id="quickMode">速查 · 实验室 · 盲默</button></div>
+      <div id="reader" class="concepts-layout" hidden></div>
       <div class="concepts-layout">
         <aside class="concept-sidebar" id="conceptSidebar"></aside>
         <article class="concept-main" id="conceptMain"></article>
@@ -100,6 +106,7 @@
 
     <!-- TAB 3: 45 PROBLEMS -->
     <section class="tab-panel" id="tab-problems">
+      <div class="study-nav"><h2>分层题库</h2><span id="resultCount"></span><button id="resetFilters">清空筛选</button></div>
       <div class="filter-bar">
         <div class="filter-group" id="tierFilters">
           <button class="chip active" data-tier="ALL">全部 (45)</button>
@@ -149,7 +156,7 @@
     <section class="tab-panel" id="tab-mock">
       <div class="mock-header-card">
         <div>
-          <h2>🧪 全真 2 小时断网模拟考</h2>
+          <h2>限时模考　/　120 分钟</h2>
           <p class="muted">考场节奏建议：前 10 分钟通读 5 题认领「签到 + 作业 + 往年」→ 60 分钟稳拿 3 题 → 剩余 50 分钟冲第 4 题，单题 Debug 超 25 分钟果断换题！</p>
         </div>
         <div class="mock-timer-box">
@@ -203,6 +210,8 @@
 
   <script src="data/problems.js"></script>
   <script src="data/concepts.js"></script>
+  <script src="data/lectures.js"></script>
   <script src="app.js"></script>
+  <script src="study.js"></script>
 </body>
 </html>
