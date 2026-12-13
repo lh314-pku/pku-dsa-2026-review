@@ -39,6 +39,15 @@ details[open]>summary{margin-bottom:14px}
 .notes .study-nav{justify-content:space-between;padding-top:20px;border-top:1px solid var(--border)}
 .notes .mini-btn{padding:7px 10px;color:var(--pku)}
 .topic{padding:16px 0;border-top:1px solid var(--border)}
+#recallEditor h2{margin:6px 0}
+#recallEditor details{margin:14px 0}
+#recallEditor .study-nav{margin:14px 0}
+.recall-pair{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:12px}
+.recall-pair>*{min-width:0}
+#myCode,.recall-pair pre{width:100%;min-height:320px;background:var(--code-bg);color:var(--code-text);font:14px/1.65 var(--font-mono);padding:14px;border:0;border-radius:10px;resize:vertical;white-space:pre;overflow:auto}
+#myCode::placeholder{color:#adb7c1}
+#saveInfo{color:var(--muted)}
+@media(max-width:520px){.nav-tabs{gap:0;padding:0 2px}.nav-tabs .nav-tab{font-size:12px;padding:10px 3px}#myCode{font-size:16px}}
 .topic p{margin:5px 0}
 .topic div{color:var(--muted);font-size:14px;margin-bottom:6px}
 .deep-title{margin-top:30px;border-top:1px solid var(--border);padding-top:20px}

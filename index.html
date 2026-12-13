@@ -36,6 +36,7 @@
     <nav class="nav-tabs" role="tablist">
       <button class="nav-tab active" data-tab="plan">复习计划</button>
       <button class="nav-tab" data-tab="concepts">知识讲义</button>
+      <button class="nav-tab" data-tab="recall">算法默写</button>
       <button class="nav-tab" data-tab="problems">分层题库</button>
       <button class="nav-tab" data-tab="mock">限时模考</button>
     </nav>
@@ -102,6 +103,14 @@
       <div class="concepts-layout">
         <aside class="concept-sidebar" id="conceptSidebar"></aside>
         <article class="concept-main" id="conceptMain"></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="tab-recall">
+      <div class="study-nav" id="recallBar"></div>
+      <div class="concepts-layout">
+        <aside class="concept-sidebar" id="recallList"></aside>
+        <article class="concept-main" id="recallEditor"></article>
       </div>
     </section>
 
@@ -215,5 +224,7 @@
   <script src="data/exam.js"></script>
   <script src="app.js"></script>
   <script src="study.js"></script>
+  <script src="data/recall.js"></script>
+  <script src="recall.js"></script>
 </body>
 </html>
