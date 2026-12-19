@@ -1,0 +1,11 @@
+<svg viewBox="0 0 310 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="currentColor" opacity=".13"/></pattern></defs>
+<rect width="310" height="210" fill="url(#dot)"/>
+<g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55">
+<path d="M48 112L115 40 220 55 260 138 145 171Z M48 112L156 100 145 171 M115 40L156 100 220 55 M156 100L260 138 M145 171L220 55"/>
+</g><path fill="none" d="M48 112L115 40 156 100 220 55 260 138 145 171" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+<g fill="var(--paper)" stroke="currentColor" stroke-width="1.6">
+<circle cx="48" cy="112" r="19"/><circle cx="115" cy="40" r="19"/><circle cx="156" cy="100" r="22" fill="currentColor"/><circle cx="220" cy="55" r="19"/><circle cx="260" cy="138" r="19"/><circle cx="145" cy="171" r="19"/>
+</g>
+<g fill="currentColor" font-family="Consolas,monospace" font-weight="bold" font-size="15" dominant-baseline="central" text-anchor="middle">
+<text x="48" y="112">07</text><text x="115" y="40">08</text><text x="156" y="100" fill="var(--paper)">09</text><text x="220" y="55">10</text><text x="260" y="138">11</text><text x="145" y="171">12</text></g></svg>

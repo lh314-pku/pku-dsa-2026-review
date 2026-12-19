@@ -1,0 +1,3537 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>数算 A · 期末复习笔记</title><meta name="theme-color" content="#8b1821">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%2394070a' rx='9'/%3E%3Ctext x='7' y='26' font-size='22' fill='white'%3E算%3C/text%3E%3C/svg%3E">
+<style>:root{
+--paper:#fffefa;--page:#f5f4f0;--line:#dfded8;--ink:#27251f;--light:#68665f;--red:#941923;--tint:#f9ecea;--green:#116d62;--mint:#e9f4ee;--code:#f3f2ec;--shade:0 12px 28px #37261608;
+--top:111px;--font:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--serif:"Songti SC","STSong","SimSun",serif;
+color-scheme:light}
+:root.dark{--paper:#222427;--page:#191b1d;--line:#393d41;--ink:#e8e6e2;--light:#b3b3ae;--red:#f69d96;--tint:#41282b;--green:#85d6c4;--mint:#213c38;--code:#2c2e31;--shade:none;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);font:16px/1.85 var(--font);color:var(--ink)}
+a{text-decoration:none;color:inherit}
+a:hover,button:hover{color:var(--red)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 12px;font-size:14px;line-height:1.6;white-space:nowrap}
+button:hover{border-color:var(--red)}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,#tabs,.layout{max-width:1216px;margin:auto;padding:0 28px}
+.bar,.brand,#tabs,#tabs a,.begin,.ends,.mark,.record>div,.tagline,form,.options,#sideHead,.step,.stepbtn{display:flex;align-items:center}
+.bar{gap:10px;height:62px}
+.brand{font-weight:750;font-size:18px;gap:10px;margin-right:auto;white-space:nowrap}
+.brand b{background:#941923;color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-size:20px}
+.brand em{border-left:1px solid var(--line);padding-left:12px;font-size:15px;font-style:normal;font-weight:550;color:var(--light)}
+.old{color:var(--red);font-size:14px;margin-left:8px}
+#search{background:var(--page);min-width:123px;text-align:left;color:var(--light)}
+kbd{padding:0 6px;background:var(--paper);border:1px solid var(--line);border-radius:4px;float:right}
+#tabs{gap:clamp(12px,2.5vw,42px);overflow-x:auto;scrollbar-width:none}
+#tabs a{flex-shrink:0;gap:6px;font-size:15px;height:48px;border-bottom:3px solid transparent}
+#tabs small{font:13px Consolas,monospace;color:var(--light)}
+#tabs a.active{border-color:var(--red);font-weight:bold;color:var(--red)}
+#tabs a.active small{color:inherit}
+.layout{display:grid;grid-template-columns:244px minmax(0,1fr);gap:32px;margin-top:26px;align-items:start}
+aside{position:sticky;top:calc(var(--top) + 22px);max-height:calc(100dvh - var(--top) - 32px);overflow:auto;scrollbar-width:thin;padding:0 4px 14px}
+#sideHead{justify-content:space-between;padding:8px 10px 12px;font-size:15px}
+#contents{display:grid;gap:3px}
+#contents a{display:grid;grid-template-columns:30px 1fr 14px;align-items:baseline;gap:6px;border-radius:7px;padding:9px 8px;color:var(--light);line-height:1.6;font-size:14px}
+#contents a.active,#contents a:hover{background:var(--tint);color:var(--red)}
+#contents small{font:12px Consolas,monospace;letter-spacing:-.4px}
+#contents b{color:var(--green)}
+#contents i{font-style:normal;color:var(--red);font-size:12px}
+.record{margin:20px 6px 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--light)}
+progress{display:block;width:100%;height:6px;border-radius:8px;border:none;margin:10px 0 18px;overflow:hidden;accent-color:var(--green);background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--green)}
+.record>div,.options{gap:8px}
+.record button,.options button{flex:1}
+.sidetip{font-size:12px;margin:12px 6px;color:var(--light)}
+.mobile{display:none}
+main{min-width:0;padding-bottom:80px}
+article[hidden]{display:none}
+section,.intro{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:36px clamp(20px,4.1vw,58px);margin:0 0 18px;box-shadow:var(--shade)}
+.intro{position:relative;overflow:hidden;padding-top:30px;padding-bottom:30px}
+.hero{padding-block:38px}
+.titleart{position:absolute;color:var(--red);right:3%;width:34%;max-width:315px;top:50%;transform:translateY(-50%);pointer-events:none}
+.eyebrow{font-size:13px;color:var(--red);font-weight:bold;letter-spacing:1.4px}
+h1{font:700 clamp(30px,3.2vw,44px)/1.4 var(--serif);letter-spacing:.5px;margin:8px 0}
+.intro p{font-size:16px;color:var(--light);margin:4px 0 0}
+.begin{gap:24px;margin-top:23px;color:var(--red);font-size:15px;font-weight:600}
+.solid,.solid:hover{background:#941923;border-radius:8px;color:white;padding:8px 18px}
+.solid:hover{background:#730d15}
+section{scroll-margin-top:calc(var(--top) + 14px);overflow-wrap:anywhere}
+.tagline{gap:10px;color:var(--light);font:13px Consolas,var(--font)}
+.tagline a{margin-left:auto;font-size:18px;color:var(--light)}
+.tag{color:var(--green);font:600 12px/1.5 var(--font);background:var(--mint);padding:3px 9px;border-radius:6px}
+[data-kind="★"] .tag{color:var(--red);background:var(--tint)}
+h2{margin:10px 0 4px;font-size:clamp(23px,2vw,30px);line-height:1.52;letter-spacing:-.5px}
+.ref{font-size:13px;color:var(--light);margin:6px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+h3{font-size:20px;margin:32px 0 12px;line-height:1.55}
+p{margin:14px 0}
+ul,ol{padding-left:1.55em}
+li+li{margin-top:8px}
+li::marker{color:var(--red);font-weight:600}
+.lesson a,.ends a{color:var(--red);text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--red) 32%,transparent)}
+.lesson strong{font-weight:700;color:var(--red)}
+blockquote{margin:20px 0;padding:10px 18px;background:var(--mint);border-left:3px solid var(--green);border-radius:0 9px 9px 0;font-size:15px}
+blockquote strong{color:var(--green)!important}
+blockquote p{margin:6px 0}
+.tablebox,pre{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:18px 0;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;line-height:1.68;font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+th,td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:4.4em}
+th{font-size:14px;background:var(--code);font-weight:650}
+td:first-child{font-weight:550}
+tr:last-child td{border-bottom:none}
+td+td,th+th{border-left:1px solid var(--line)}
+tr:hover td{background:var(--mint)}
+code{font: .92em/1.8 "Sarasa Mono SC","Cascadia Mono",Consolas,"Microsoft YaHei",monospace;background:var(--code);padding:2px 4px;border-radius:4px;color:inherit}
+pre{background:var(--code);padding:18px 20px;font:15px/1.55 Consolas,monospace;overflow-wrap:normal}
+pre code{padding:0;font:inherit;font-family:"Sarasa Mono SC","NSimSun","SimSun",monospace}
+.quiz{border:1px solid var(--line);border-radius:10px;margin:20px 0 0;overflow:hidden}
+summary{cursor:pointer;background:var(--mint);color:var(--green);padding:14px 17px;line-height:1.7;font-size:15px;font-weight:600}
+summary:after{content:'展开解析 ＋';display:block;font-size:12px;margin-top:4px;font-weight:400}
+details[open] summary:after{content:'收起解析 −'}
+.answer{padding:2px 18px 6px}
+.mark,.ends,form,.step{justify-content:space-between}
+.mark{gap:10px;padding-top:22px;margin-top:24px;border-top:1px dashed var(--line);font-size:14px;color:var(--light)}
+.mark span{margin-right:auto}
+.mark [aria-pressed=true]{background:var(--mint);border-color:var(--green);color:var(--green)}
+.mark [aria-pressed=true][data-state=retry]{background:var(--tint);border-color:var(--red);color:var(--red)}
+.ends{padding:12px 6px;font-size:15px;gap:12px}
+.ends a:last-child{margin-left:auto}
+dialog{width:min(620px,92%);background:var(--paper);border-radius:16px;border:1px solid var(--line);padding:22px;color:var(--ink);box-shadow:var(--shade)}
+dialog::backdrop{background:#18171666}
+#term{display:block;width:100%;padding:9px 13px;border:1px solid var(--line);background:var(--page);border-radius:8px;font-size:16px;margin-top:16px}
+#results{max-height:56dvh;overflow:auto;margin-top:10px}
+#results a{display:block;padding:11px 5px;border-bottom:1px solid var(--line);font-size:15px}
+#results small{display:block;color:var(--light);line-height:1.6}
+#up{position:fixed;bottom:20px;right:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shade);width:40px;text-align:center;font-size:21px;border-radius:50%}
+.demo{border-radius:12px;border:1px solid var(--line);margin:18px 0 22px;overflow:hidden;background:var(--paper)}
+.step{gap:8px;padding:12px 16px;font-size:15px}
+.stepbtn{gap:6px}
+.stepbtn button{padding:4px 10px}
+.plot{background:var(--code);padding:14px 10px;overflow:auto;text-align:center}
+.plot svg{max-width:100%;height:auto;vertical-align:middle}
+.caption{font-size:15px;color:var(--ink);padding:12px 16px;line-height:1.65}
+.caption b{color:var(--red);font-variant-numeric:tabular-nums;margin-right:12px}
+.cells{display:flex;justify-content:center;gap:4px;margin:6px auto;min-width:max-content}
+.cell small{display:block;color:var(--light);font:12px/1.8 Consolas}
+.cell b{display:block;min-width:40px;padding:7px 5px;border:1px solid var(--line);background:var(--paper);border-radius:7px;font-size:15px}
+.plot svg[width="63"]{min-width:0}
+.cell.hot b{background:var(--red);color:var(--paper)}
+@media(max-width:1000px){
+.layout{grid-template-columns:200px minmax(0,1fr);gap:15px}
+.bar,#tabs,.layout{padding-inline:16px}
+#tabs{gap:19px}
+section,.intro{padding:26px 24px}
+.hero p{max-width:65%}
+#contents a{font-size:13px;grid-template-columns:28px 1fr 10px}
+.record button{font-size:13px;padding:5px}
+}
+@media(max-width:800px){
+:root{--top:100px}
+.bar{height:56px;gap:6px}
+#tabs a{height:43px;font-size:14px}
+.brand{gap:6px;font-size:16px}
+.brand b{width:29px;height:29px;font-size:17px}
+.mobile{display:block}
+#search{min-width:auto}
+kbd,.brand em{display:none}
+.bar button{font-size:13px;padding:5px 9px}
+.layout{display:block;margin-top:12px}
+aside{display:none;position:fixed;inset:var(--top) 0 auto 0;z-index:4;max-height:calc(100dvh - var(--top));padding:12px 18px 24px;background:var(--paper);box-shadow:0 18px 40px #17161724}
+aside.open{display:block}
+#contents a{font-size:15px;grid-template-columns:34px 1fr 18px}
+aside .record button{font-size:15px}
+h2{font-size:24px}
+table{font-size:14px;width:max-content;min-width:100%}
+td,th{max-width:250px;padding:9px 11px}
+.tablebox:has(tr>:nth-child(4):last-child) table,.tablebox:not(:has(tr>:nth-child(4))) table{width:100%}
+.tablebox:has(tr>:nth-child(4):last-child) th,.tablebox:not(:has(tr>:nth-child(4))) th{min-width:5em}
+.tablebox:not(:has(tr>:nth-child(4))) td{min-width:5em}
+#up{bottom:7px;right:5px;font-size:16px;width:31px;opacity:.86}
+.titleart{max-width:210px}
+}
+@media(max-width:540px){
+.bar,.layout,#tabs{padding-inline:11px}
+.bar button{padding:5px 7px}
+.old{font-size:12px;margin-left:2px}
+section,.intro{border-radius:12px;margin-bottom:12px;padding:22px 16px}
+.hero{padding:26px 17px}
+.hero p{font-size:14px;max-width:72%}
+.titleart{width:29%;top:48%;right:2%}
+.eyebrow{font-size:11px}
+h1{font-size:28px}
+h2{font-size:22px}
+h3{font-size:18px}
+.begin{gap:12px;font-size:13px;flex-wrap:wrap}
+.solid{padding:7px 10px}
+.mark{gap:6px;font-size:13px}
+.mark button{padding:6px 10px;font-size:13px}
+pre{padding:12px 10px;font-size:14px}
+.answer{padding:2px 12px}
+.step{font-size:14px;padding:10px}
+.stepbtn button{font-size:13px;padding:4px 8px}
+.cell b{min-width:29px;padding:4px 3px;font-size:14px}
+.plot:has(.cell:nth-child(9)){padding:10px 4px}
+.cells:has(.cell:nth-child(9)){gap:2px}
+.cells:has(.cell:nth-child(9)) .cell b{font-size:12px;min-width:21px;padding:5px 1px}
+.cells:has(.cell:nth-child(9)) .cell{flex:1}
+.plot svg{min-width:min(100%,260px)}
+[data-demo=btree] .plot svg{min-width:390px}
+}
+@media(max-width:365px){.brand b,.titleart{display:none}.hero p{max-width:100%}}
+@media print{
+@page{size:A4;margin:15mm 14mm}
+:root,:root.dark{--paper:white;--page:white;--ink:#181818;--line:#bbb;--red:#81141c;--green:#154637;--light:#555;--mint:#f1f6f2;--code:#f4f4f4;color-scheme:light}
+body{background:white;font-size:10.5pt;line-height:1.57}
+header,aside,.ends,.begin,.mark,.demo,.tagline a,#up,.titleart,dialog,summary:after{display:none!important}
+.layout,main{display:block;padding:0;margin:0}
+section,.intro{box-shadow:none;border-radius:0;border:0;padding:0;margin-bottom:16pt}
+section+section{padding-top:12pt;border-top:1px solid #ccc}
+h1{font-size:22pt}h2{font-size:16pt}h3{font-size:13pt;margin-top:13pt}
+.tagline,h1,h2,h3,.ref,summary{break-after:avoid}
+p,ul,ol{margin:7pt 0}
+.tablebox,pre,.quiz,.intro{overflow:visible}
+table{width:100%;min-width:0;table-layout:auto}
+td,th,table,pre,summary,.answer,blockquote,.intro p{font-size:9pt;line-height:1.55}
+td,th{padding:4px 5px;min-width:0;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;padding:8px;overflow-wrap:anywhere}
+tr,pre,blockquote{break-inside:avoid}
+#map th:first-child{width:14%}
+.quiz{border:0;margin-top:9pt}
+summary{padding:5px 0;border-top:1px solid #ccc}
+.answer{padding:0}
+body.all article[hidden]{display:block}
+body.all article+article{break-before:page}
+.ref{margin:3px 0 10px;padding-bottom:5px}
+}</style></head>
+<body><header><div class="bar">
+ <a class="brand" href="#map"><b>算</b>数算 A <em>期末笔试</em></a>
+ <button id="catalog" class="mobile">目录</button>
+ <button id="search">搜索 <kbd>/</kbd></button><button id="mode">深色</button><button id="print">打印</button>
+ <a class="old" href="../index.html">机考站 ↗</a></div>
+ <nav id="tabs" aria-label="章节"><a data-ch="start" href="#map">导读</a><a data-ch="07" href="#graph"><small>07</small>图</a><a data-ch="08" href="#cost"><small>08</small>内排序</a><a data-ch="09" href="#run"><small>09</small>外排序</a><a data-ch="10" href="#asl"><small>10</small>检索</a><a data-ch="11" href="#index"><small>11</small>索引</a><a data-ch="12" href="#matrix"><small>12</small>高级结构</a><a data-ch="paper" href="#past1">往年卷</a><a data-ch="recap" href="#sprint">速查</a></nav></header>
+<div class="layout">
+ <aside id="side"><div id="sideHead"><strong>本章目录</strong><button class="mobile" id="closeSide">收起</button></div>
+ <nav id="contents" aria-label="本章目录"></nav><div class="record"><span id="progress"></span><progress value="0" max="50"></progress>
+ <div><button id="again">再练清单</button><button id="star">全部重点</button></div></div>
+ <div class="sidetip">进度仅保存在此浏览器</div></aside>
+ <main><article data-ch="start" data-name="从零开始">
+  <div class="intro hero"><div class="titleart"><svg viewBox="0 0 310 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs><pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="currentColor" opacity=".13"/></pattern></defs>
+<rect width="310" height="210" fill="url(#dot)"/>
+<g fill="none" stroke="currentColor" stroke-width="1.5" opacity=".55">
+<path d="M48 112L115 40 220 55 260 138 145 171Z M48 112L156 100 145 171 M115 40L156 100 220 55 M156 100L260 138 M145 171L220 55"/>
+</g><path fill="none" d="M48 112L115 40 156 100 220 55 260 138 145 171" stroke="currentColor" stroke-width="3.2" stroke-linejoin="round"/>
+<g fill="var(--paper)" stroke="currentColor" stroke-width="1.6">
+<circle cx="48" cy="112" r="19"/><circle cx="115" cy="40" r="19"/><circle cx="156" cy="100" r="22" fill="currentColor"/><circle cx="220" cy="55" r="19"/><circle cx="260" cy="138" r="19"/><circle cx="145" cy="171" r="19"/>
+</g>
+<g fill="currentColor" font-family="Consolas,monospace" font-weight="bold" font-size="15" dominant-baseline="central" text-anchor="middle">
+<text x="48" y="112">07</text><text x="115" y="40">08</text><text x="156" y="100" fill="var(--paper)">09</text><text x="220" y="55">10</text><text x="260" y="138">11</text><text x="145" y="171">12</text></g></svg></div><div class="eyebrow">2026 秋　/　数据结构与算法 A</div>
+ <h1>期末复习笔记</h1><p>从零开始学第 7–12 章，跟着例题走完每一步。</p>
+ <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#past1">做往年卷 ↗</a><a href="review.pdf" download="数算A-2026秋-期末复习笔记.pdf">下载 PDF ↓</a></div></div>
+  <section id="map" data-kind="读" data-num="1">
+   <div class="tagline"><span class="tag">导读</span><span>01</span><a href="#map" aria-label="定位本节">#</a></div>
+   <h2>考纲地图与考试要求</h2><div class="ref">2026 秋复习大纲 第 1–4 节、末尾六章</div>
+   <div class="lesson"><p><strong>12 月 30 日（周三）上午 8:30–10:30，闭卷，可用计算器。</strong> 地点查学校门户。带身份证明、笔、涂改工具，草稿纸统一发。姓名、学号按要求写好，特别检查诚实答题宣言旁的签名。考前物品放到指定位置，试卷、答题纸、草稿纸都要交回。</p>
+<p>试卷可能有填空或选择、简答与辨析、算法填空、设计分析与证明。<strong>第 7–12 章是考试范围。</strong> 期中内容可能作为工具出现。大纲未列的内容如有涉及，卷面会提供足够的定义和性质。下面将大纲的星号和绿色字合并标为「★」，「基础」是其余列出的知识，「补充」是为读懂方法或应对变式加的内容。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>章节</th>
+<th>先学会的动作</th>
+<th>合上笔记后要能做的事</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#graph">07 图</a></td>
+<td>把边写成矩阵和表，自己走 DFS、BFS</td>
+<td>画生成树，枚举拓扑序，填最短路表，说明两种最小生成树算法为何安全</td>
+</tr>
+<tr>
+<td><a href="#cost">08 内排序</a></td>
+<td>每趟结束画一道分界线</td>
+<td>手排 Shell、快排、基数、归并，数比较和移动，举出不稳定反例</td>
+</tr>
+<tr>
+<td><a href="#run">09 外排序</a></td>
+<td>分清记录、块和顺串</td>
+<td>冻结补入的记录，更新败者树，补虚串，分开算读和写</td>
+</tr>
+<tr>
+<td><a href="#asl">10 检索</a></td>
+<td>画判定树、列探测序列</td>
+<td>算成功与失败 ASL，写出遇墓碑仍能查重的插入</td>
+</tr>
+<tr>
+<td><a href="#index">11 索引</a></td>
+<td>先写阶数和上下界</td>
+<td>画 B / B+ 树分裂、借、并，逐页数 I/O，处理红黑树双红、双黑</td>
+</tr>
+<tr>
+<td><a href="#matrix">12 高级结构</a></td>
+<td>数前面有多少项，画子表引用</td>
+<td>算地址，周游广义表，识别 Trie、Patricia、最佳 BST，做 AVL 与伸展树区间题</td>
+</tr>
+</tbody></table></div>
+<h3>第一次接触这门课怎么读</h3>
+<ol>
+<li>先看下面的<a href="#tools">符号和工具</a>。看到「出队」「树高」时能在纸上画出来，就可以开始第 7 章。</li>
+<li>学一节，用纸盖住推演的下一行，自己算一行再看。只要有一步说不出原因，就把这一节标成「再练」。同一浏览器会保留记录。</li>
+<li>过完六章，再拿出自己手里的 2021–22 卷，限时做 PDF 第 2–5 页。按<a href="#past1">逐题复盘</a>核对。旧卷分值与数量不代表本次安排。</li>
+</ol>
+<blockquote>
+<p><strong>材料的读法</strong>　各节题名下标的是本学期教学网 PDF 页序，作业号按同章计算，旧 PPT 会单独标明。带来源的规则按课件整理。分步算例、证明展开、速记和自测解答为 AI 辅助整理与推演，供核对思路，均非官方答案。讲义与作业约定不同时，两种都讲，做题先按题意。</p>
+</blockquote>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="tools" data-kind="补" data-num="2">
+   <div class="tagline"><span class="tag">补充</span><span>02</span><a href="#tools" aria-label="定位本节">#</a></div>
+   <h2>零基础先修课 · 从数组到树</h2><div class="ref">第 1 章 p.62–82，第二章 p.9–25，第三章 p.4–28、72–87，第四章 p.4–13</div>
+   <div class="lesson"><h3>一个名字到底代表什么</h3>
+<p>假设你有一摞学生卡。每张卡是<strong>记录</strong>，拿它的分数排序时，分数叫<strong>关键码</strong>。小王和小刘都考 80，所以写成 80甲、80乙。排序时看 80，检查相对顺序时看甲乙。查找时要先问关键码能否重复。</p>
+<p>把卡放进一排连续格子就是数组。<code>A=[7,3,9]</code> 有 3 项，下标从 0 起，因此 <code>A[1]=3</code>。第 i 格位置能直接算出，取一次是常数时间；把 5 插在 3 前，要先把 9、3 各往右挪一格。链表里的每格额外记「下一格在哪里」，沿 next 一个个走。已知前驱 p 时插入 x，先让 <code>x.next=p.next</code>，再让 <code>p.next=x</code>。倒过来写可能丢掉后半段。</p>
+<p><strong>字符串</strong>是按顺序摆放的字符。<code>&quot;aba&quot;</code> 的前缀从开头取，有空串、a、ab、aba。子串必须连续，子序列允许跳过字符。第 12 章会用前缀来找单词，用中序位置来编辑字符串。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>写法</th>
+<th>怎么在纸上执行</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>x ← x+1</code></td>
+<td>读旧值，加一，写回。<code>x == y</code> 才是在问相等吗</td>
+</tr>
+<tr>
+<td><code>[l,r]</code> 与 <code>[l,r)</code></td>
+<td>前者两端都取，长 r−l+1。后者不取右端，长 r−l</td>
+</tr>
+<tr>
+<td>⌊7/3⌋，⌈7/3⌉，7 mod 3</td>
+<td>分别等于 2、3、1。装满几项向下取整，至少几页向上取整，取余让槽号循环</td>
+</tr>
+<tr>
+<td>log₂ 8，⌈log₂ 9⌉</td>
+<td>2 乘自身 3 次得 8。要覆盖 9 必须再翻一倍，因此后一项是 4</td>
+</tr>
+<tr>
+<td>∞、NIL、∅</td>
+<td>依次常表示还没有可行距离、空指针、空集合。不能把 0 当作三者的通用替身</td>
+</tr>
+</tbody></table></div>
+<h3>同样先放 A 再放 B，谁先出来</h3>
+<ul>
+<li><strong>栈</strong>像叠盘子。push 压在顶端，pop 取顶端并移去，先出来 B。函数递归进入下一层时把当前执行位置压栈，回到上一层时从暂停处继续，所以 DFS 能回头试另一条路。</li>
+<li><strong>队列</strong>像排队结账。enqueue 加到尾部，dequeue 从头取走，先出来 A。所以 BFS 会先处理早一层入队的人。</li>
+<li><strong>优先队列</strong>按指定优先级取元素。如果 B 的距离更小，最小优先队列先拿 B。堆是实现这种接口的一种结构。</li>
+</ul>
+<h3>时间和空间从哪来</h3>
+<p>设 n 是记录数。一次下标访问算一步，顺扫 n 项约 n 步。外层 i 从 1 到 n−1，内层走 i 次，总数为 1+…+(n−1)=n(n−1)/2，把首尾配对就能算出。每轮把范围减半，直到 1，需要约 log₂n 轮。每层合并 n 个数，有 log₂n 层，就得到 n log n。</p>
+<p><strong>O 是渐近上界，Ω 是下界，Θ 表示同阶。</strong> 比较增长率时常数可以略，题目要精确比较次数时必须保留。辅助空间只数额外同时占用的存储，函数调用栈也要算。最好、最坏看特定输入，平均要说明假设，均摊则把连续一串操作的总代价分摊开。</p>
+<details class="quiz"><summary>二分查找递归和循环都只看约 log n 个位置，为什么辅助空间可能不同？</summary><div class="answer"><p>递归每层要记住返回位置等，普通实现会同时保留 O(log n) 个栈帧。循环反复更新同一组端点，只占 O(1) 额外空间。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="trees" data-kind="补" data-num="3">
+   <div class="tagline"><span class="tag">补充</span><span>03</span><a href="#trees" aria-label="定位本节">#</a></div>
+   <h2>一棵树的四种读法，堆与并查集</h2><div class="ref">第 5 章 p.35–61、79–101、114–119，第 6 章 p.20–25、49–69</div>
+   <div class="lesson"><p>树有一个根。沿边往下一步到孩子，往上一步到父亲。同一个父亲的孩子互为兄弟。没有孩子的是叶子。以某个点为根，把它和下方所有后代一起取出，叫子树。这里根深度为 0，<strong>高度按层数</strong>算，空树高 0。若题目按边数计高，非空树要减 1。</p>
+<pre><code class="language-text">          4
+        /   \
+       2     6
+      / \     \
+     1   3     7
+</code></pre>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>读法</th>
+<th>规律，左右子树也递归照做</th>
+<th>本图顺序</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>先序</td>
+<td>根、左、右</td>
+<td>4 2 1 3 6 7</td>
+</tr>
+<tr>
+<td>中序</td>
+<td>左、根、右</td>
+<td>1 2 3 4 6 7</td>
+</tr>
+<tr>
+<td>后序</td>
+<td>左、右、根</td>
+<td>1 3 2 7 6 4</td>
+</tr>
+<tr>
+<td>层序</td>
+<td>根入队，取一个就把它的孩子从左到右入队</td>
+<td>4 2 6 1 3 7</td>
+</tr>
+</tbody></table></div>
+<p><strong>二叉搜索树 BST</strong> 把小于根的所有键放左边，大于根的放右边，每棵子树也满足同一规则。查 3 走 4→2→3，比较三次。删除有两个孩子的 4，可以找右子树最小的 6 代替，再从原处删除 6，把 7 接回去。这个 6 就是 4 的中序后继。旋转可以改变高度，但必须保留中序。</p>
+<p><strong>二叉堆</strong>把位置按层从左到右填满，只有最后一层可以欠缺。0 起下标 i 的孩子在 2i+1、2i+2。最大堆只保证父亲不小于孩子，兄弟间无序。<code>[9,5,8,1,3]</code> 取走 9，把末尾 3 放到根，先比较 5 和 8，再把 3 与较大的 8 交换，得到 <code>[8,5,3,1]</code>。最小堆方向相反。根能直接取最值，修复最多走树高那么多层。</p>
+<p><strong>并查集</strong>给每个集合一个代表。开始各点自成一组，Find(x) 沿父指针找到根，Union(x,y) 把两棵不同的根连起来。若已经合并了 A、B 和 B、C，Find(A) 与 Find(C) 相同，再加 AC 就闭环。按大小把小树挂到大树下，查找时把经过的点直接连向根，分别叫按规模合并与路径压缩。</p>
+<details class="quiz"><summary>为什么一棵有 n 个点的树恰有 n−1 条边？一片有 c 棵树的森林呢？</summary><div class="answer"><p>除根外每点恰好贡献一条连向父亲的边。森林有 c 个根，所以有 n−c 条边。此计数也可检查周游树有没有多画边。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="write" data-kind="读" data-num="4">
+   <div class="tagline"><span class="tag">导读</span><span>04</span><a href="#write" aria-label="定位本节">#</a></div>
+   <h2>设计题怎样写出一份完整答案</h2><div class="ref">复习大纲 第 2 节，往年卷 PDF p.4–5</div>
+   <div class="lesson"><p><strong>先写接口，再写步骤。</strong> 大纲允许用无歧义的思想描述，必要处加注释。直接使用的类和函数要先写 ADT，交代重要函数的功能、输入和输出。ADT 就是说清楚「保存什么，允许怎样操作」，不必先实现整套容器。</p>
+<p>以无权图求从 s 到 t 最少经过几条边为例，可以按下面四段写。</p>
+<ol>
+<li><strong>输入与目标</strong>　G 用邻接表存，边长均为 1。输入起点 s、终点 t，返回最短边数，不可达返回 −1。</li>
+<li><strong>接口</strong>　<code>neighbors(u)</code> 输入顶点，返回所有出邻点。空队列 Q 的 <code>push(v)</code> 将 v 加到队尾，无返回值。<code>pop()</code> 在非空时移去并返回队首。<code>empty()</code> 返回队列是否为空。</li>
+<li><strong>步骤和不变量</strong>　距离数组全置 −1，唯独 s 置 0 并入队。队非空就取出 u，遍历每个邻点 v。若 v 未发现，写入 <code>d[v]=d[u]+1</code> 并入队。结束返回 <code>d[t]</code>。队列按层处理，若存在更短路，更早一层的前驱早已发现 v，所以第一次赋值就正确。</li>
+<li><strong>终止与代价</strong>　各点至多入队一次，有限步终止。初始化与队列合计 O(n)，边表总长 O(m)，总时间 O(n+m)，额外空间 O(n)。若换矩阵，每点扫描一整行，最坏 O(n²)。</li>
+</ol>
+<p>辨析题先写结论，再给理由。要否定「总能」，一个满足前提的反例足够。算法填空先在空旁写一句「循环前已完成什么」，再检查相等、最后一项和空输入。证明题先写要保持的性质，解释初始成立、做一步仍成立、结束时为什么得到目标。</p>
+<details class="quiz"><summary>一条边权可能是 2，能否照抄上面的 BFS？</summary><div class="answer"><p>原图的层数只计算边数。要让层数等于权值之和，可把每条权 2 的边拆成两条单位边，详见<a href="#design">旧卷设计题</a>。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends">
+  <a href="#graph">下一章　图 →</a></nav></article><article data-ch="07" data-name="图">
+  <div class="intro "><div class="eyebrow">CHAPTER　07</div><h1>图</h1><p>一张图上，先看谁能到达，再决定要让哪一种代价最小。</p></div>
+  <section id="graph" data-kind="★" data-num="7.1">
+   <div class="tagline"><span class="tag">★ 重点</span><span>7.1</span><a href="#graph" aria-label="定位本节">#</a></div>
+   <h2>从边集画出矩阵和邻接表</h2><div class="ref">第 7 章 p.4–21、30–42，作业 7 第 1 题</div>
+   <div class="lesson"><p>把路口看作<strong>顶点</strong>，把道路看作<strong>边</strong>，整张网记为 G=(V,E)。顶点数 n=|V|，边数 m=|E|。单行道 u→v 只允许从 u 走到 v；双向路 {u,v} 在无向图里只算一条边。边上的数字叫权，可以表示时间、距离或费用。沿着边依次走形成路径，回到起点可以形成回路。</p>
+<p>无向图里两点之间有路就叫连通，极大的连通部分是连通分量。有向图的「互相可达」要检查来回两个方向。<strong>强连通</strong>要求任意两点都互相可达；<strong>弱连通</strong>只要求抹掉方向后连通。从某个点能走遍全图，仍可能没有回程的路。</p>
+<h3>一张图，两种写法</h3>
+<p>用作业的有向图，顶点从 0 到 5。看下表第一行，0 有两条出边 0→1、0→3，所以第 1、3 列写 1。每行的非零列按升序列出来，就是这一行的邻接表。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>起点＼终点</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>邻接表</th>
+<th>出度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1 → 3</td>
+<td>2</td>
+</tr>
+<tr>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>2 → 4</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>5</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>4</td>
+<td>1</td>
+</tr>
+<tr>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+<td>2 → 5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>5</td>
+<td>1</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>1</td>
+</tr>
+<tr>
+<td>入度</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+<td>合计</td>
+<td>9</td>
+</tr>
+</tbody></table></div>
+<p>读邻接表时，行内的箭头只是串起邻点。例如第一行代表 0→1 与 0→3，不能推断 1→3。<strong>相邻矩阵也叫邻接矩阵</strong>。无向图矩阵关于主对角线对称。一条无向边在表中要存两份，所有度数之和为 2m；有向图的入度和、出度和都为 m。</p>
+<blockquote>
+<p>加权图里，数出度要数存在的边，不能把权加起来。若可以有 0 权边，缺边要另用 ∞ 或存在标记。最短路初始化还要把自己到自己的距离置为 0。</p>
+</blockquote>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>矩阵</th>
+<th>普通无序邻接表</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>判断 u→v 是否存在</td>
+<td>看一个格，Θ(1)</td>
+<td>扫 u 的链，最坏 O(1+出度(u))</td>
+</tr>
+<tr>
+<td>列出 u 的出邻点</td>
+<td>扫一整行，Θ(n)</td>
+<td>沿链走，Θ(1+出度(u))</td>
+</tr>
+<tr>
+<td>存储</td>
+<td>Θ(n²)</td>
+<td>Θ(n+m)</td>
+</tr>
+<tr>
+<td>想快速找所有入边</td>
+<td>读第 v 列</td>
+<td>另建逆邻接表，或用十字链表让边同时挂在入、出两条链上</td>
+</tr>
+</tbody></table></div>
+<p><strong>精确字节题</strong>先列字段。题设表头指针 4 B，边记录 2 B 编号加 4 B 指针，矩阵每项 1 B，忽略对齐。上图矩阵要 6²=36 B，表要 4×6+6×9=78 B。一般有向图只有 4n+6m&lt;n² 时表才更省。看见「稀疏」也要核对常数。</p>
+<details class="quiz"><summary>同一组边改成无向边且没有重复，邻接表和矩阵分别多花多少字节？</summary><div class="answer"><p>每条边新增一个反方向的边结点，多 9×6=54 B，表头不变。矩阵仍是 36 B，改变格子的值即可。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="visit" data-kind="★" data-num="7.2">
+   <div class="tagline"><span class="tag">★ 重点</span><span>7.2</span><a href="#visit" aria-label="定位本节">#</a></div>
+   <h2>DFS、BFS 与生成森林</h2><div class="ref">第 7 章 p.43–53、65–68、119，作业 7 第 1 题</div>
+   <div class="lesson"><p><strong>走迷宫</strong>时，DFS 在一个岔口先沿一条路走到底，走不通再退回。BFS 从起点同时向外扩一圈，再扩下一圈。两者都需要一张 visited 表，只有第一次发现新点时才把这条边画进树。继续用上节的图，按小编号优先。</p>
+<div class="demo" data-demo="graph"></div>
+<h3>DFS 看谁还没退栈</h3>
+<p>从 0 进入 1，从 1 进入 2，从 2 进入 5。此时栈是 0、1、2、5，5→0 指回了还在栈里的祖先，得到回路 0→1→2→5→0。退掉 5、2，回到 1 还有 4 没看。4 的两个邻点已结束，退掉 4、1，回到 0 进入 3，此时 4 也已结束。</p>
+<pre><code class="language-text">第一次进入    0 1 2 5 4 3
+完成并退出    5 2 4 1 3 0
+发现边        0→1, 1→2, 2→5, 1→4, 0→3
+</code></pre>
+<p>区分白色（未访问）、灰色（在递归栈里）、黑色（已退出）。<strong>有向图</strong>中指向灰色的边证明有回路。指向黑色可能只是两条路汇合。无向图一条边存两次，回到父亲的那条反向记录不能当作环。</p>
+<pre><code class="language-text">DFS(u):
+    color[u] ← 灰
+    记录进入 u
+    for v in neighbors(u):
+        if color[v] == 白:
+            parent[v] ← u
+            DFS(v)
+        else if color[v] == 灰:
+            记录一条有向回边 (u,v)
+    color[u] ← 黑
+    记录退出 u
+</code></pre>
+<h3>BFS 看谁在排队</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>刚处理完</th>
+<th>队列从前到后</th>
+<th>第一次发现的边</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初始化</td>
+<td>0</td>
+<td>起点没有父亲</td>
+</tr>
+<tr>
+<td>0</td>
+<td>1，3</td>
+<td>0→1，0→3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>3，2，4</td>
+<td>1→2，1→4</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2，4</td>
+<td>4 已经在队里，不改父亲</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4，5</td>
+<td>2→5</td>
+</tr>
+<tr>
+<td>4</td>
+<td>5</td>
+<td>2、5 都发现过</td>
+</tr>
+<tr>
+<td>5</td>
+<td>空</td>
+<td>0 发现过</td>
+</tr>
+</tbody></table></div>
+<p>顺序是 <strong>0 1 3 2 4 5</strong>。距离分层为 {0}、{1,3}、{2,4}、{5}。0 到 5 最少 3 条边，沿 parent 从 5 倒走到 2、1、0，再反向输出。<strong>入队时标记</strong>能防止从 3 再次把 4 加入队列。完整写法见<a href="#write">设计题模板</a>。</p>
+<h3>周游和生成树怎样联系</h3>
+<p>连通无向图从一个点出发，全体发现边恰好有 n−1 条。新边总接入一个新点，不会闭环，又连到了所有点，故是生成树。若不连通，外层再逐个扫描顶点，从每个未访问点启动一次，得到生成森林。有向图得到的是按方向可达的搜索树或森林，树的棵数会受起点顺序影响。</p>
+<p>邻接表下每点只进一次，每条边记录扫一次，时间 Θ(n+m)。矩阵下每点要读 n 个格，共 Θ(n²)。访问标记、队列或递归栈各至多 O(n)，不含图本身。</p>
+<details class="quiz"><summary>同一图的 DFS 和 BFS 顺序不同，发现边一定不同吗？</summary><div class="answer"><p>上面的图就是反例。虽然进入次序不同，但 1、3 的父亲都是 0，2、4 的父亲都是 1，5 的父亲都是 2，两棵树相同。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="topo" data-kind="★" data-num="7.3">
+   <div class="tagline"><span class="tag">★ 重点</span><span>7.3</span><a href="#topo" aria-label="定位本节">#</a></div>
+   <h2>拓扑排序 · 一种、全部与判环</h2><div class="ref">第 7 章 p.54–69，作业 7 第 2 题</div>
+   <div class="lesson"><p>把「A 必须在 D 之前完成」画成 A→D。<strong>拓扑序</strong>就是把所有顶点排成一行，让每条箭头都向右。只看依赖关系，不按工时长短选点。入度表示还欠多少项前置任务，只有入度 0 才能选。</p>
+<p>以 A→D、B→C、B→D、C→E、D→E 为例。初始入度按 A 到 E 排为 0,0,1,2,2。若选 A，只让 D 从 2 降到 1。再选 B，C、D 同时归零，二者可交换。若先选 B，A 和 C 都可选。</p>
+<pre><code class="language-text">起点
+├─ A → B ┬─ C → D → E        ABCDE
+│        └─ D → C → E        ABDCE
+└─ B ┬─ A ┬─ C → D → E       BACDE
+     │    └─ D → C → E       BADCE
+     └─ C → A → D → E        BCADE
+</code></pre>
+<p><strong>列全部</strong>就像把选择过程画成树。每层试遍当前所有未选的零入度点。每试一个，删它的出边，递归，回来时恢复入度和已选标记。上例共 5 种，不能看见起手有 2 个选择就直接乘后续的选择数，因为分支不等大。</p>
+<h3>只求一种时用队列</h3>
+<pre><code class="language-text">统计 indeg，所有入度 0 的顶点入空队列 Q
+ans ← 空序列
+while Q 非空:
+    u ← Q.pop()
+    把 u 追加到 ans
+    for v in neighbors(u):
+        indeg[v] ← indeg[v] - 1
+        if indeg[v] == 0: Q.push(v)
+若长度等于 n 则返回 ans，否则报告有环
+</code></pre>
+<p>用<a href="#write">队列接口</a>和邻接表，时间 O(n+m)，辅助空间 O(n)。要求字典序最小时，把所有可选点放小根堆，每步取最小。只把初始零入度点排好序并不能保证后面新加入的小点排在前面。</p>
+<p><strong>证明 DAG 一定可以拓扑排序。</strong> 假设有限非空有向无环图中每点都有前驱。一直沿入边反向走，有限个点必有重复，于是出现环，矛盾。故至少一个零入度点。删掉它不会产生新环，对剩余图重复即可。反面看，环上的点始终有来自环内的前驱，永远无法全部输出。剩下的点还可能含环的下游。</p>
+<p>另一做法是在 DAG 上按 <strong>DFS 退出次序逆序</strong>输出。对 u→v，进入 u 时 v 若未访问就会先完成 v，若已黑则也先完成；若灰就有环。所以逆序一定把 u 放在 v 前面。</p>
+<details class="quiz"><summary>何时能断言拓扑序唯一？如果有两个互不相连的孤点会如何？</summary><div class="answer"><p>在可成功排完的前提下，每步可选点恰有一个才唯一。有两个候选时，两者都能作为下一步且都能继续排完。两个孤点可互换。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="dij" data-kind="★" data-num="7.4">
+   <div class="tagline"><span class="tag">★ 重点</span><span>7.4</span><a href="#dij" aria-label="定位本节">#</a></div>
+   <h2>Dijkstra · 从一个起点逐轮确定最短路</h2><div class="ref">第 7 章 p.70–103、134，作业 7 第 4 题</div>
+   <div class="lesson"><p><strong>问题</strong>是从同一个起点 s 出发，到每个点的路程最少是多少。要求边权非负，允许 0。记 d[v] 为目前找到的到 v 的最短长度，尚未发现写 ∞。看到 u→v 权为 w，如果绕经 u 更短，就改 d[v] 和前驱，这个动作叫<strong>松弛</strong>。</p>
+<h3>跟着一张表做题</h3>
+<p>有向边按起点列出，括号里是权。A 连 B(7)、C(2)、D(9)，C 连 B(3)、D(4)、E(8)，B 连 D(2)、E(5)，D 连 E(1)、F(6)，E 连 F(2)。每行先挑一个<strong>还没确定且 d 最小</strong>的点，再写松弛后的整行。</p>
+<div class="demo" data-demo="dij"></div>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>刚确定</th>
+<th>A</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+<th>E</th>
+<th>F</th>
+<th>发生了什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>未开始</td>
+<td>0</td>
+<td>∞</td>
+<td>∞</td>
+<td>∞</td>
+<td>∞</td>
+<td>∞</td>
+<td>只有原点距离已知</td>
+</tr>
+<tr>
+<td>A</td>
+<td>0</td>
+<td>7</td>
+<td>2</td>
+<td>9</td>
+<td>∞</td>
+<td>∞</td>
+<td>读 A 的三条出边</td>
+</tr>
+<tr>
+<td>C</td>
+<td>0</td>
+<td>5</td>
+<td>2</td>
+<td>6</td>
+<td>10</td>
+<td>∞</td>
+<td>2+3 比 7 短，2+4 比 9 短</td>
+</tr>
+<tr>
+<td>B</td>
+<td>0</td>
+<td>5</td>
+<td>2</td>
+<td>6</td>
+<td>10</td>
+<td>∞</td>
+<td>5+2&gt;6，5+5=10，平手保留旧前驱</td>
+</tr>
+<tr>
+<td>D</td>
+<td>0</td>
+<td>5</td>
+<td>2</td>
+<td>6</td>
+<td>7</td>
+<td>12</td>
+<td>经 D 到 E 只花 6+1</td>
+</tr>
+<tr>
+<td>E</td>
+<td>0</td>
+<td>5</td>
+<td>2</td>
+<td>6</td>
+<td>7</td>
+<td>9</td>
+<td>经 E 到 F 花 7+2</td>
+</tr>
+<tr>
+<td>F</td>
+<td>0</td>
+<td>5</td>
+<td>2</td>
+<td>6</td>
+<td>7</td>
+<td>9</td>
+<td>没有新边</td>
+</tr>
+</tbody></table></div>
+<p>F 的前驱是 E，E 来自 D，D 来自 C，C 来自 A。把这条链倒过来得到 A→C→D→E→F，复算 2+4+1+2=9。<strong>确定次序</strong> A C B D E F 包含 B，不能把它当成路径。</p>
+<pre><code class="language-text">所有 d ← ∞，所有 done ← false，前驱置空，d[s] ← 0
+重复至多 n 次:
+    从未确定的点中找 d 最小的 u
+    若不存在 u 或 d[u] 为 ∞: 停止
+    done[u] ← true
+    对每条出边 (u,v,w):
+        if 未确定 v 且 d[u]+w &lt; d[v]:
+            d[v] ← d[u]+w
+            prev[v] ← u
+</code></pre>
+<h3>为什么可以一次确定</h3>
+<p>假设还存在一条到 u 更短的路。在这条路上找第一个未确定点 x，前一个点已经确定并松弛过到 x 的边。于是 d[x] 不超过这条路到 x 的长度。因为余下的边非负，走到 x 不比走到 u 更贵。这将使 d[x] 小于刚选的 d[u]，矛盾。起点 d[s]=0 提供归纳起点。</p>
+<p>有负边即使无环也会错。s→a 为 2，s→b 为 5，b→a 为 −4；先确定 a 得 2，实际上经 b 只要 1。给每条边统一加常数也不行，走 k 条边就多付 k 倍常数，不同路线的排名会变。</p>
+<h3>扫数组还是堆</h3>
+<p>扫描数组取最小点共 Θ(n²)，再扫邻接表 O(m)。二叉最小堆维护候选距离，取出最小和更新各 O(log n)，合计 O((n+m) log n)。若用重复入堆代替改键，弹出旧距离要跳过，堆空间可到 O(m)。稠密简单图 m 接近 n² 时扫描法通常更合适。无权或同一正权可以直接 BFS。</p>
+<details class="quiz"><summary>表中先确定 C，为什么不能把这时的 E=10 也圈起来？</summary><div class="answer"><p>10 只是一条可行路的长度。还有未确定且更近的 D，随后能给 E 提供长度 7。只能圈当前最小的未确定点，不能圈刚松弛到的所有点。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="floyd" data-kind="★" data-num="7.5">
+   <div class="tagline"><span class="tag">★ 重点</span><span>7.5</span><a href="#floyd" aria-label="定位本节">#</a></div>
+   <h2>Floyd · 允许经过哪些中间点</h2><div class="ref">第 7 章 p.104–118</div>
+   <div class="lesson"><p>要问每一对点之间的距离，可以按「允许哪些点做中转」拆成一系列小问题。D⁽ᵏ⁾[i,j] 只允许前 k 个顶点当<strong>中间点</strong>，起终点不受限制。第 k 个点要么不用，要么把路分成 i→k 和 k→j，两段都只需旧的中转集合。取两种方案中更小的值，便是动态规划。</p>
+<pre><code class="language-text">D[i,i] ← 0，缺边 ← ∞，有边处取最小直接边权（负自环也要保留）
+for k in 顶点顺序:
+    for i in 全部顶点:
+        for j in 全部顶点:
+            若 D[i,k] 和 D[k,j] 都有限:
+                D[i,j] ← min(D[i,j], D[i,k] + D[k,j])
+</code></pre>
+<p><strong>手算</strong>先圈出第 k 列与第 k 行。格子 (i,j) 的候选就是同一行走到圈出的列，再沿圈出的行走到 j。设 A→B=4，A→C=11，B→C=2，C→A=3。行列固定为 A、B、C。</p>
+<pre><code class="language-text">    初始         允许 A        再允许 B       再允许 C
+  0  4 11       0  4 11       0  4  6       0  4  6
+  ∞  0  2       ∞  0  2       ∞  0  2       5  0  2
+  3  ∞  0       3  7  0       3  7  0       3  7  0
+</code></pre>
+<p>经 A 补 C→B=3+4，经 B 改 A→C=4+2，经 C 补 B→A=2+3。若需要还原路线，直接边设 next[i,j]=j，经 k 严格变短时写 next[i,j]=next[i,k]，从 i 开始反复取到 j 的下一跳。</p>
+<p><strong>k 必须放最外层</strong>，让下一阶段能使用上一阶段所有已经算好的点对。时间 Θ(n³)，空间 Θ(n²)。允许负权边；若结束时出现 D[k,k]&lt;0，说明有负环，能从起点到达该环并再到终点的点对没有有限最短值。</p>
+<details class="quiz"><summary>为什么实现里要先判断两段都有限？</summary><div class="answer"><p>程序常用很大的整数代表 ∞。它加负数可能变小，加正数可能溢出。缺一段路就不存在这条候选路线。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="mst" data-kind="★" data-num="7.6">
+   <div class="tagline"><span class="tag">★ 重点</span><span>7.6</span><a href="#mst" aria-label="定位本节">#</a></div>
+   <h2>Prim 与 Kruskal · 让总造价最低</h2><div class="ref">第 7 章 p.119–146，作业 7 第 3 题</div>
+   <div class="lesson"><p>铺网线只付每条铺过的边一次。连通无向带权图中，要连接全部顶点、无环、<strong>所选边权之和最小</strong>，得到最小生成树 MST，也叫最小支撑树。负权可以用。图不连通时无法得到覆盖全图的一棵树，可以分别求最小生成森林。</p>
+<h3>一张图做两遍</h3>
+<p>边按题设顺序为 AB2、AC5、BC3、BD4、CD6、CE2、DE5、DF7、EF4、EG6、FG3、DG8。平权按列出的次序优先。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>轮</th>
+<th>Prim 从 A 开始，树内到树外最便宜的边</th>
+<th>Kruskal 在全部边中从小到大避圈</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>AB2，树内 A B</td>
+<td>AB2，合并 A 和 B</td>
+</tr>
+<tr>
+<td>2</td>
+<td>BC3，比 BD4 和 AC5 便宜</td>
+<td>CE2，允许另起一片</td>
+</tr>
+<tr>
+<td>3</td>
+<td>CE2，刚加入 C 才看得到它</td>
+<td>BC3，连起 AB 和 CE</td>
+</tr>
+<tr>
+<td>4</td>
+<td>BD4，与 EF4 同价先选 BD</td>
+<td>FG3，连起 F 和 G</td>
+</tr>
+<tr>
+<td>5</td>
+<td>EF4，接入 F</td>
+<td>BD4，接入 D</td>
+</tr>
+<tr>
+<td>6</td>
+<td>FG3，接入 G</td>
+<td>EF4，把两片连成一棵树</td>
+</tr>
+</tbody></table></div>
+<p>两者总权都是 18。<strong>Prim 的入选边权可以下降</strong>。Kruskal 若先后碰到 AB、BC、AC，前两条已经连通 A、C，就跳过 AC。若平权时有多种选择，MST 可能不唯一。权全不同足以保证唯一，但有相等权也可能唯一，例如原图本身已经是一棵树。</p>
+<pre><code class="language-text">Prim:
+    key[s] ← 0，其余为 ∞
+    反复取树外 key 最小的 u，若为 ∞ 则图不连通
+    标记 u 入树，若有父边就记录
+    对每条 (u,v,w)，若 v 在树外且 w &lt; key[v]:
+        key[v] ← w，parent[v] ← u
+
+Kruskal:
+    每点建立单独集合，边按权升序
+    依次看 (u,v,w):
+        若 Find(u) != Find(v): 选这条边并 Union(u,v)
+        选满 n−1 条就停
+</code></pre>
+<p>Prim 用矩阵和数组 O(n²)，也可用邻接表与堆。Kruskal 用<a href="#trees">并查集</a>判环，通常排序主导，O(m log m+n)，适合稀疏图。两者都是贪心法，每步挑一条安全的边。</p>
+<h3>考场证明 · 割与换边</h3>
+<p>把点分成两边，跨过去的边是跨割边。割不切断已选边，选一条权最小的跨割边 e。取一棵包含此前选择的最优树 T。若 e 已在 T 中就完成了，否则把 e 加入 T，产生唯一回路。沿回路还得跨回来一次，找另一条跨割边 f。它不属于此前选择且权不小于 e。删 f 后仍连通、无环，总代价不增，得到也含 e 的最优树。Prim 的割是已入树与未入树；Kruskal 可以取一个端点所在的当前连通分量与其余点。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>最容易写混的一行</th>
+<th>该写什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Dijkstra 维护起点到 v 的整条路</td>
+<td>d[v] ← min(d[v], d[u]+w)</td>
+</tr>
+<tr>
+<td>Prim 维护树接到 v 的单条边</td>
+<td>key[v] ← min(key[v], w)</td>
+</tr>
+</tbody></table></div>
+<details class="quiz"><summary>三角形 AB=2、AC=3、BC=2，从 A 出发的最短路树一定是 MST 吗？</summary><div class="answer"><p>最短路树选 AB、AC，因为直达 C 的 3 小于绕道的 4，边权和 5。MST 选 AB、BC，总和 4。优化目标不同。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="paths" data-kind="补" data-num="7.7">
+   <div class="tagline"><span class="tag">补充</span><span>7.7</span><a href="#paths" aria-label="定位本节">#</a></div>
+   <h2>从拓扑序求工期，从最小树换一条边</h2><div class="ref">第 7 章 p.147–161，作业 7 第 2、3 题</div>
+   <div class="lesson"><p><strong>任务在顶点上</strong>时，前驱全做完才能开始。按拓扑序算 finish[v]=duration[v]+max(finish[前驱])，没有前驱取 0。把<a href="#topo">前面的拓扑图</a>接上 E→F→G→H，A 至 H 用时依次 3、2、4、3、5、2、3、1。</p>
+<ul>
+<li>A、B 在 3、2 完成。C 从 B 接过来，在 6 完成；D 等 A 和 B，max(3,2)+3=6。</li>
+<li>E 等 C、D，二者都在 6 完成，E 在 11 完成。F、G、H 依次在 13、16、17 完成。</li>
+<li>从 H 回溯每个取到最大值的前驱，有 A→D→E→F→G→H 与 B→C→E→F→G→H 两条关键路径。并行时最短工期由最长的依赖链决定。</li>
+</ul>
+<p><strong>活动在边上</strong>的 AOE 网，顶点代表事件。按拓扑序算最早时间 ve[v]=max(ve[u]+w)，从终点工期逆序算最晚时间 vl[u]=min(vl[v]−w)。对边 u→v，最早开始 ve[u]，最晚开始 vl[v]−w；二者差为 0 才是关键活动。多个源、汇可补零权虚拟起终点。</p>
+<p><strong>严格次小生成树</strong>可以试换边。给 MST 加一条非树边 e，会在两端点间形成一个回路。想让总权只增加一点，就从原路径上删去小于 e 的最大边。若删等权边只能换到另一棵最优树。上例加 DE5，原路径 D→B→C→E 的权是 4、3、2，换掉 BD4 可得 19。权均为整数，18 与 19 之间没有更小的严格增量。</p>
+<details class="quiz"><summary>一个活动两端都是关键事件，这个活动也一定关键吗？</summary><div class="answer"><p>不一定。例如从起点到终点一条直接边耗时 1，另一条路径耗时 3。两个端点都不能拖延，直接边却有 2 个单位的余量。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#map">←　从零开始</a>
+  <a href="#cost">下一章　内排序 →</a></nav></article><article data-ch="08" data-name="内排序">
+  <div class="intro "><div class="eyebrow">CHAPTER　08</div><h1>内排序</h1><p>跟踪记录怎样移动，数清一次比较、一次交换和一趟排序。</p></div>
+  <section id="cost" data-kind="★" data-num="8.1">
+   <div class="tagline"><span class="tag">★ 重点</span><span>8.1</span><a href="#cost" aria-label="定位本节">#</a></div>
+   <h2>先学会数代价，再记排序总表</h2><div class="ref">第 8 章 p.4–8、26、34–35、48、54、63、88、100、115</div>
+   <div class="lesson"><p>内排序假定待排记录能放进内存。题目常把「排完是什么」「一趟后是什么」「用了多少代价」分开问。做过程题先在纸上写明升降序、下标起点、相等时的动作和一趟的界线。</p>
+<ul>
+<li><strong>关键码比较</strong>只数记录之间比大小。<code>j&gt;=0</code> 是边界检查，通常不计。交换两个记录若经过临时变量，等于 3 次记录赋值。把一个记录往右挪一格是 1 次移动。</li>
+<li><strong>逆序对</strong>是原本 i&lt;j 却有 A[i]&gt;A[j] 的一对位置。相等不算。<code>[3,1,2]</code> 中 3 分别和 1、2 逆序，共 2 对。每交换一对相邻逆序元素，恰消去 1 对。</li>
+<li><strong>稳定</strong>要求任何输入中，相等记录的原相对次序都保留。证明不稳定只要给一个打乱的例子。原地通常指数据区外只需常数个临时记录，还要另外看递归栈。</li>
+</ul>
+<h3>排序速查</h3>
+<p>下表省略 Θ 符号。平均按常用随机输入口径，快排是普通双递归，堆排按课件结论。d 是关键码位数，r 是每位可能的取值数。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>算法</th>
+<th>最好时间</th>
+<th>平均时间</th>
+<th>最坏时间</th>
+<th>辅助空间</th>
+<th>稳定条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>直接插入</td>
+<td>n</td>
+<td>n²</td>
+<td>n²</td>
+<td>1</td>
+<td>只越过严格更大的记录</td>
+</tr>
+<tr>
+<td>二分插入</td>
+<td>n log n</td>
+<td>n²</td>
+<td>n²</td>
+<td>1</td>
+<td>相等继续向右找</td>
+</tr>
+<tr>
+<td>冒泡，无提前停</td>
+<td>n²</td>
+<td>n²</td>
+<td>n²</td>
+<td>1</td>
+<td>只换严格逆序</td>
+</tr>
+<tr>
+<td>冒泡，有提前停</td>
+<td>n</td>
+<td>n²</td>
+<td>n²</td>
+<td>1</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>直接选择</td>
+<td>n²</td>
+<td>n²</td>
+<td>n²</td>
+<td>1</td>
+<td>通常不稳定</td>
+</tr>
+<tr>
+<td>Shell，折半增量</td>
+<td>n log n</td>
+<td>讲义约 n¹·³</td>
+<td>最坏可到 n²</td>
+<td>1</td>
+<td>不稳定</td>
+</tr>
+<tr>
+<td>快排</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n²</td>
+<td>通常 log n，最坏 n</td>
+<td>不稳定</td>
+</tr>
+<tr>
+<td>两路归并，数组版</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n</td>
+<td>相等取左</td>
+</tr>
+<tr>
+<td>堆排</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>n log n</td>
+<td>1</td>
+<td>不稳定</td>
+</tr>
+<tr>
+<td>LSD 基数</td>
+<td>d(n+r)</td>
+<td>d(n+r)</td>
+<td>d(n+r)</td>
+<td>n+r</td>
+<td>每趟稳定</td>
+</tr>
+</tbody></table></div>
+<p>Shell 的平均估计沿用讲义，<strong>不能当作任意增量序列的定理</strong>。基数排序每轮按数字分配和收集，不依靠整条关键码间的比较。堆排若特别允许全相等且下筛相等即停，有实现会更快，分析具体程序时要看停止条件。</p>
+<details class="quiz"><summary>记录互不相等的一次测试，排序后全部有序，能据此说算法稳定吗？</summary><div class="answer"><p>不能。要跟踪带身份的相等记录，而且一次没乱也只能说明这一次。稳定性是对所有输入的保证。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="insert" data-kind="★" data-num="8.2">
+   <div class="tagline"><span class="tag">★ 重点</span><span>8.2</span><a href="#insert" aria-label="定位本节">#</a></div>
+   <h2>直接插入与二分插入 · 左边永远有序</h2><div class="ref">第 8 章 p.9–15、26</div>
+   <div class="lesson"><p>像整理手牌，左手已有一叠有序牌，每次摸一张 x，把大于 x 的牌依次向右挪。遇到第一张不大于 x 的牌就停，在它后面放 x。若一路走到最左，x 就放开头。</p>
+<pre><code class="language-text">for i = 1 .. n-1:
+    x ← A[i]
+    j ← i-1
+    while j &gt;= 0 且 A[j] &gt; x:
+        A[j+1] ← A[j]
+        j ← j-1
+    A[j+1] ← x
+</code></pre>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>摸到</th>
+<th>比较过程</th>
+<th>插入后，竖线左边已排好</th>
+<th>比较 / 右移</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>4&gt;2，移 4，到边界</td>
+<td>2 4 ｜ 4′ 1</td>
+<td>1 / 1</td>
+</tr>
+<tr>
+<td>4′</td>
+<td>4 与 4′ 相等，停</td>
+<td>2 4 4′ ｜ 1</td>
+<td>1 / 0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>4′、4、2 依次向右</td>
+<td>1 2 4 4′</td>
+<td>3 / 3</td>
+</tr>
+</tbody></table></div>
+<p>总比较 5，右移 4。若保存 x 和回填也各算一次移动，还要加 2×3，得 10。若按课件 p.10 的<strong>相邻交换版</strong>，4 次交换按三赋值算是 12 次移动。<strong>右移数等于逆序对数 I</strong>，每个越过的更大元素恰对应一对逆序。直接插入花 Θ(n+I)，基本有序时很快。</p>
+<p>正序每轮只比较一次，合 n−1 次，右移 0。严格逆序第 i 轮比 i 次、右移 i 次，合 n(n−1)/2。随机互异时每对成为逆序的概率为 1/2，平均右移 n(n−1)/4。</p>
+<h3>二分法改变了哪一段</h3>
+<p>前 i 张已排好，所以先二分找<strong>第一个大于 x 的位置</strong>，再整体挪。用闭区间 [0,i−1]，若 x&lt;A[mid] 则 right=mid−1，否则 left=mid+1。退出时 left 是插入位置。比如往 2,4甲,4乙,8 里插 4丙，比较 4甲 和 4乙 时都向右走，最后插到 8 前面。</p>
+<p>比较总数约为 log 1+…+log n，与 n log n 同阶。移动仍取决于 I，逆序照样要挪 Θ(n²) 次。课件这一版即使正序也每轮二分，所以最好时间为 Θ(n log n)。若额外先判断末尾是否已合适，是另一种改进。</p>
+<details class="quiz"><summary>若把直接插入中的大于改成大于等于，排序和稳定性各会怎样？</summary><div class="answer"><p>仍能得到非降序，但新来的 4乙 会被插到 4甲 前面，稳定性丢失。相等记录也开始产生右移，右移数不再只等于严格逆序数。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="select" data-kind="基" data-num="8.3">
+   <div class="tagline"><span class="tag">基础</span><span>8.3</span><a href="#select" aria-label="定位本节">#</a></div>
+   <h2>冒泡、选择与堆 · 每趟固定一个极值</h2><div class="ref">第 8 章 p.16–26、55–63，第 5 章 p.95–115</div>
+   <div class="lesson"><h3>冒泡靠相邻交换</h3>
+<p>课件从右往左扫，每次比较 A[j−1] 与 A[j]，左大才交换。最小值一路向左，到达本趟应在的位置。对 4 2 3 1，第一趟依次为 4 2 1 3 → 4 1 2 3 → 1 4 2 3。另一种从左向右会把最大值送到尾部，<strong>只问第一趟时方向不能混</strong>。</p>
+<p>无提前停止时，无论输入怎样都比 (n−1)+…+1 次。交换次数恰为逆序对数 I，最好 0，最坏 n(n−1)/2。若每趟开头设置 changed=false，发生交换才置 true，一整趟无交换便可停，因为所有相邻对已经有序，正序只比 n−1 次。</p>
+<h3>直接选择先记位置，最后才交换</h3>
+<p>每趟从未排序区选最小记录和首项交换。上例第一趟直接交换 4 和 1，变成 1 2 3 4。即使恰好排好，普通选择排序仍会继续扫描。总比较固定 n(n−1)/2。课件每趟无条件调用交换，共 n−1 次；跳过自交换后实际交换在 0 到 n−1 次之间。</p>
+<p><strong>反例</strong> 2甲 2乙 1 → 1 2乙 2甲。远距离交换让甲越过乙，即使找最小时只用严格小于，仍不稳定。若取出最小者、把中间整段向右挪一格再放入，可以稳定，但移动最坏变为平方级。</p>
+<h3>堆排序把重复找最大值变便宜</h3>
+<p>升序通常建最大堆。每次交换堆顶与未排序区末尾，缩短堆长，根向下筛。下筛时两个孩子先选大的，再和父亲比。</p>
+<pre><code class="language-text">原始                  4  1  3  2
+自底向上建最大堆      4  2  3  1
+交换并修复            3  2  1 ｜4
+交换并修复            2  1 ｜3  4
+最后交换              1 ｜2  3  4
+</code></pre>
+<p>从最后一个非叶结点 ⌊n/2⌋−1 向前下筛。至多约 n/4 个点高度为 1，n/8 个高度为 2，依次类推，总工作量由 n(1/4+2/8+3/16+…) 控制，是 O(n)。每次取顶最多再走 O(log n) 层。堆不稳定，例如最大堆 2甲 2乙 1，交换顶尾后下筛得到 2乙 1 ｜2甲，最终乙在甲前。</p>
+<details class="quiz"><summary>只需前 k 个最大值，按从大到小输出，要把堆排完吗？</summary><div class="answer"><p>不用。建最大堆后只做 k 次取顶，时间 O(n+k log n)。如果内存只能装 k 个数，另一个思路是维护当前最大的 k 个数的小根堆，堆顶是入围门槛。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="shell" data-kind="★" data-num="8.4">
+   <div class="tagline"><span class="tag">★ 重点</span><span>8.4</span><a href="#shell" aria-label="定位本节">#</a></div>
+   <h2>Shell 排序 · 隔着格子做插入</h2><div class="ref">第 8 章 p.27–35，作业 8 第 3 题，旧卷一·3</div>
+   <div class="lesson"><p>直接插入的痛点是一个小数在最右边时要挪很远。Shell 先允许它一次跳好几格。增量 g 表示<strong>同一组相邻下标相差 g</strong>，因此组号是下标 mod g。每组做完直接插入后放回原来的格子，最后 g=1 把全表排好。</p>
+<div class="demo" data-demo="shell"></div>
+<h3>复盘作业的十张牌</h3>
+<pre><code class="language-text">原始   36甲  82   15   67   49   23   91   58   36乙  7
+g=5    23    82   15   36乙  7   36甲  91   58   67   49
+g=2     7   36乙  15   36甲 23   49   67   58   91   82
+g=1     7    15   23   36乙 36甲 49   58   67   82   91
+</code></pre>
+<p>第一趟第 0 组是下标 0 和 5，36甲 与 23 对调；第 3 组是 3 和 8，67 与 36乙 对调。甲和乙根本没直接比较，就交换了先后。第二趟偶数位原为 23,15,7,91,67，排成 7,15,23,67,91，填回 0,2,4,6,8。单组有序不代表全表有序。</p>
+<p><strong>自检一趟</strong>只需检查所有合法 i 是否有 A[i]≤A[i+g]。折半取增量时非零增量的个数是趟数。课件 p.32 对每组调用一次修改版插入，所以这里是 3 趟、5+2+1=8 次调用。若问实际插入新牌的轮数，则每趟有 n−g 轮，共 22 轮。</p>
+<details class="quiz"><summary>为什么末趟要有 g=1？如果只排偶数位和奇数位呢？</summary><div class="answer"><p>序列 2,1,4,3 的偶数位和奇数位分别递增，全局却没排好。g=1 把全部位置放在同一组，直接插入才保证全局有序。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="quick" data-kind="★" data-num="8.5">
+   <div class="tagline"><span class="tag">★ 重点</span><span>8.5</span><a href="#quick" aria-label="定位本节">#</a></div>
+   <h2>快速排序 · 确认轴值和空位</h2><div class="ref">第 8 章 p.36–48，作业 8 第 1 题，旧 PPT 第 8 章 p.47–50</div>
+   <div class="lesson"><p>选一个轴值 pivot，经过一轮划分，让它左侧都不大于它、右侧都不小于它。<strong>只有轴值的位置确定</strong>，左右两边还要分别递归。讲义、教材和作业可能用不同分割法，写第一趟前一定确认「选谁、先扫哪边、遇到等号怎么办」。</p>
+<h3>本学期课件 p.42 的首轴法</h3>
+<p>把 <strong>A[L]</strong> 存为 p，左端空着，所以先从右往左。右边只跳过 <strong>&gt;p</strong> 的值，遇到 ≤p 就填进左坑并让 i 加一。接着从左往右跳过 <strong>≤p</strong> 的值，遇到 &gt;p 就填进右坑并让 j 减一。两边扫描都要守住 i&lt;j，相遇时填回 p。左侧允许等于轴，右侧严格大于轴。</p>
+<pre><code class="language-text">输入      21  25  49  25′ 16   8
+存轴 21    □  25  49  25′ 16   8
+8 填左坑   8  25  49  25′ 16   □
+25 填右坑  8   □  49  25′ 16  25
+16 填左坑  8  16  49  25′  □  25
+49 填右坑  8  16   □  25′ 49  25
+回填      8  16  21  25′ 49  25
+</code></pre>
+<p>这里 25′ 已跑到 25 前面。下一段换成作业指定的教材版本，起始空位、扫描方向和等号都有变化。</p>
+<h3>末尾留空的挖坑法</h3>
+<p>以 6 2 7 3 5 为例，先把末项 5 保存起来，右端出现空位。左边找大于 5 的填到右边，右边找小于 5 的填到左边。每次填完，空位换到另一端。</p>
+<pre><code class="language-text">□ 表示暂时没有有效值
+6 2 7 3 □     暂存轴 5，从左开始
+□ 2 7 3 6     6 太大，送到右端
+3 2 7 □ 6     3 太小，送到左端
+3 2 □ 7 6     2 留下，7 填右边
+3 2 5 7 6     指针相遇，回填轴 5
+</code></pre>
+<pre><code class="language-text">partition(A,L,R):                 # 轴已经放到末尾
+    p ← A[R]，i ← L，j ← R
+    while i &lt; j:
+        while i &lt; j 且 A[i] &lt;= p: i++
+        if i &lt; j: A[j] ← A[i]，j--
+        while i &lt; j 且 A[j] &gt;= p: j--
+        if i &lt; j: A[i] ← A[j]，i++
+    A[i] ← p
+    return i
+</code></pre>
+<p>区间外侧已经放对，未处理区不断缩小。递归先判 L≥R 就返回，选轴移到末尾，得到位置 q 后只递归 [L,q−1]、[q+1,R]。若选首元素后直接在左端留坑，就要先从<strong>右端</strong>找小数。</p>
+<h3>同一输入换规则，答案差很多</h3>
+<p>作业数据为 43,18,65,27,52,9,34,71,26,60,15,40。取下中点作轴时下标是 ⌊11/2⌋=5，值 9。与末尾交换后，暂存 9，首项 43 填右坑。剩下全都大于 9，右指针回到开头，得到 <strong>9</strong> 18 65 27 52 40 34 71 26 60 15 43。子问题为 0 和 11，位置居中没有保证数值居中。</p>
+<p>用 <strong>Lomuto</strong> 时轴是末项 40。用 b 记录「下一个应填小数的格子」，起始 b=0。j 从 0 扫到倒数第二项，每见一个 ≤40 的数，就与 A[b] 交换并让 b 加一。最后把轴换到 b。每一步见下方。</p>
+<div class="demo" data-demo="quick"></div>
+<p>下表每行只记一次实际交换。检查时看已收好的小数区是不是每次长一格，最后轴左边有 6 项。</p>
+<pre><code class="language-text">换入 18    18 43 65 27 52  9 34 71 26 60 15 40
+换入 27    18 27 65 43 52  9 34 71 26 60 15 40
+换入  9    18 27  9 43 52 65 34 71 26 60 15 40
+换入 34    18 27  9 34 52 65 43 71 26 60 15 40
+换入 26    18 27  9 34 26 65 43 71 52 60 15 40
+换入 15    18 27  9 34 26 15 43 71 52 60 65 40
+轴归位     18 27  9 34 26 15 40 71 52 60 65 43
+</code></pre>
+<h3>为什么有时会慢到平方级</h3>
+<p>若左右接近等长，每层划分总计约 n 步，高约 log₂n。若总选到极值，代价是 (n−1)+…+1，栈深也变为 n。Lomuto 每轮与轴比较子数组长度减一这么多次，逆境下比较数恰是 n(n−1)/2。<strong>移动数由实现决定</strong>，极小轴可能只需最后一次交换，极大轴可能不断自交换。不能把比较数直接乘 3 当移动数。</p>
+<p>随机选轴降低连续极端划分的概率；大量重复值可三路分成小、等、大，只递归两侧；小段切换直接插入可减常数；只递归短侧，长侧改循环，可把调用栈压到 O(log n)。普通快排不稳定，末轴 Lomuto 对 2甲 2乙 1 最后一步把甲和 1 交换。</p>
+<details class="quiz"><summary>对全相等输入，用上面带等号的末坑法能停吗？时间如何？</summary><div class="answer"><p>能停。左指针一直走到右端，轴留在最右边。每次子问题只缩小 1，时间 Θ(n²)。若两侧相等都不前进且填坑时也不收缩，才可能死循环。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="merge" data-kind="基" data-num="8.6">
+   <div class="tagline"><span class="tag">基础</span><span>8.6</span><a href="#merge" aria-label="定位本节">#</a></div>
+   <h2>归并排序与逆序对 · 合并时顺便计数</h2><div class="ref">第 8 章 p.49–54，作业 8 第 4 题，旧卷第三题</div>
+   <div class="lesson"><p><strong>分开</strong>时按下标从中间切成两半，递归直到每段只有一个元素。<strong>合并</strong>时左右段已经各自有序。盯着两个段首，总把较小的写入输出，取走谁就移动谁的指针。一段用尽，另一段整体抄走。</p>
+<p>例子中左段 2,4甲,7，右段 1,4乙,6。每次从右边取一个<strong>严格更小</strong>的数，左边剩下的所有数都大于它，因此一下就能数出很多跨段逆序对。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>当前段首</th>
+<th>写下</th>
+<th>新增加的逆序对</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2 与 1</td>
+<td>1</td>
+<td>3 对，来自 2、4甲、7</td>
+</tr>
+<tr>
+<td>2 与 4乙</td>
+<td>2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>4甲 与 4乙</td>
+<td>4甲</td>
+<td>0，相等取左，保证稳定</td>
+</tr>
+<tr>
+<td>7 与 4乙</td>
+<td>4乙</td>
+<td>1 对，来自 7</td>
+</tr>
+<tr>
+<td>7 与 6</td>
+<td>6</td>
+<td>1 对，来自 7</td>
+</tr>
+<tr>
+<td>右段用完</td>
+<td>7</td>
+<td>0，不再比较</td>
+</tr>
+</tbody></table></div>
+<p>两段本身有序，故总逆序数是 5。一般情形递归返回左内部、右内部，再加跨段三部分，恰好不重不漏。若左区间是闭区间 [L,mid]，当前左指针 i，余量为 <strong>mid−i+1</strong>。也就得到了<a href="#fill">冒泡最少相邻交换数</a>。</p>
+<p>长度分别为 a、b 的有序段相并，最少比较 min(a,b) 次，最多 a+b−1 次，但一定写出 a+b 个记录。每层总写入量 Θ(n)，共约 ⌈log₂n⌉ 层。若 n 为 2 的幂，标准版最少比较 (n/2)log₂n，最多 n log₂n−n+1。原数组先复制到临时区再写回，每层约 2n 次记录赋值。复用一个长度 n 的辅助区即可。</p>
+<h3>变式 · 生成全部子集和</h3>
+<p>开始只有 S=[0]。加入 3，得到 [0,3]。再加入 7，不选它的仍为 [0,3]，选它的为 [7,10]。把两段归并即得 [0,3,7,10]。每加一个数 x，S+x 仍有序，即使 x 是负数也成立。两类子集没有重复归类，但不同子集可能同和，<strong>要保留重复值</strong>。总工作量 2+4+…+2ⁿ=Θ(2ⁿ)，直接全部生成再做常规比较排序需 O(n·2ⁿ)。</p>
+<details class="quiz"><summary>合并时相等先取右，元素值仍有序，为什么逆序数也可能算错？</summary><div class="answer"><p>若每次取右都加左侧剩余数，就会多算相等的对。相等取左既保证稳定，也让走右分支等价于严格小于。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="radix" data-kind="★" data-num="8.7">
+   <div class="tagline"><span class="tag">★ 重点</span><span>8.7</span><a href="#radix" aria-label="定位本节">#</a></div>
+   <h2>基数排序 · 低位全局，高位分桶</h2><div class="ref">第 8 章 p.64–100，作业 8 第 2 题</div>
+   <div class="lesson"><p>想象有 0 到 9 十只队列，把两位十进制数按一个数字发到对应队伍，再从小号桶开始一个接一个收回。位数不足时左侧补 0。关键码相同的两条记录附加甲乙标识，标识不参与排序。</p>
+<h3>LSD 从个位开始</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>步骤</th>
+<th>从左到右的序列</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入</td>
+<td>42甲 17 58 06 93 42乙 71 25 80 13 65 31</td>
+</tr>
+<tr>
+<td>按个位收回</td>
+<td>80 71 31 42甲 42乙 93 13 25 65 06 17 58</td>
+</tr>
+<tr>
+<td>按十位收回</td>
+<td>06 13 17 25 31 42甲 42乙 58 65 71 80 93</td>
+</tr>
+</tbody></table></div>
+<p>第一趟 71 与 31 的个位都是 1，按原顺序先出 71。第二趟 13、17 都在十位为 1 的桶里，必须保留第一趟获得的顺序。<strong>归纳证明</strong>，做完前 t 趟，按末 t 位有序。下一趟更高位不同则由桶号定序，相同则稳定收集保留低位顺序。因此结束后整体有序。</p>
+<h3>MSD 从十位开始</h3>
+<p>先得 0:[06]、1:[17,13]、2:[25]、3:[31]、4:[42甲,42乙]、5:[58]、6:[65]、7:[71]、8:[80]、9:[93]。只对多元素桶<strong>各自在内部</strong>按个位分配，例如 1 号桶变 [13,17]。若把所有桶打散再次全局按个位排序，会让个位成为主关键码，结果错误。要保留完全相等记录的次序，也要避免在分桶中颠倒它们。</p>
+<h3>桶、计数和空间</h3>
+<p>计数排序先统计每个值有几个，做前缀和得「不大于它的记录有几个」。例如 [2甲,1,2乙]，累计数量为 1→1、2→3。从右向左扫描，2乙 写入下标 3−1，累计数减一，1 写到 0，2甲 写到 1。反向扫描配合桶尾递减才能稳定。</p>
+<p>若每位 r 个桶、共 d 位，每趟扫 n 条并处理 r 个桶，时间 Θ(d(n+r))，数组辅助空间 Θ(n+r)。数组版每趟分配、收集有 Θ(n) 次记录写入，静态链表版主要改链接。基数太大虽然趟数少，初始化、遍历空桶和空间也会增加。</p>
+<details class="quiz"><summary>想把同学按「院系优先、同院按成绩」排序，只有单关键码稳定排序可用，先排哪个？</summary><div class="answer"><p>先排成绩，再稳定地按院系排。最后一趟决定主关键码，同院同学保留上一趟的成绩顺序。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="lower" data-kind="★" data-num="8.8">
+   <div class="tagline"><span class="tag">★ 重点</span><span>8.8</span><a href="#lower" aria-label="定位本节">#</a></div>
+   <h2>稳定性、混合使用与比较下界</h2><div class="ref">第 8 章 p.101–117，作业 8 第 3 题</div>
+   <div class="lesson"><div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>题目给的条件</th>
+<th>选择与理由</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数组几乎有序</td>
+<td>直接插入，移动随逆序数变化</td>
+</tr>
+<tr>
+<td>要稳定且能提供临时数组</td>
+<td>归并，相等时取左，最坏时间可控</td>
+</tr>
+<tr>
+<td>只能常数额外空间，还要保证最坏 O(n log n)</td>
+<td>迭代堆排，不要求稳定</td>
+</tr>
+<tr>
+<td>记录体积大、移动很贵</td>
+<td>把关键码和原地址做成轻量索引数组，排索引，必要时按置换一次搬回</td>
+</tr>
+<tr>
+<td>固定几位整数</td>
+<td>每位值域可控时选基数，先核对负号与位宽</td>
+</tr>
+<tr>
+<td>主键相等也要保留原顺序</td>
+<td>可把原下标作为第二关键码，代价是需要记录原位置</td>
+</tr>
+</tbody></table></div>
+<p>快排混合插入有两种思路。可以每遇短段直接插入，也可在长度不超过 t 时先停，最后整表插入。不同短段之间已由轴值分开，逆序只在段内，每条记录最多向前跨 t−1 个位置，最后一步 O(nt)。固定小 t 时是线性收尾。</p>
+<h3>比较排序为什么有下界</h3>
+<p>取 n 个<strong>互异</strong>元素，有 n! 种原始相对顺序。只问两者谁大，每次只有两个可能答案，算法就像一棵二叉判定树。要让每种输入得到正确的重排方式，至少有 n! 个叶子。高度 h 的二叉树至多有 2ʰ 个叶子，故最坏比较数 h≥⌈log₂(n!)⌉。又因最大的约一半因子都至少 n/2，得到 Ω(n log n)。</p>
+<p>当 n=5，5!=120，2⁶=64&lt;120≤128=2⁷，所以最坏至少 7 次。下界只排除「6 次一定够」，要声称 7 次能做到还需构造。可先将两对分别排成 a&lt;b、c&lt;d，再比 b、d 并交换整对使 b&lt;d，已用 3 次。把第五个数插入 a,b,d，用 2 次。c&lt;d，所以只在 d 左边至多 3 个有序元素中找插入位，再用至多 2 次。</p>
+<details class="quiz"><summary>基数排序看似能线性完成，违反比较下界吗？</summary><div class="answer"><p>不违反。它直接读出某位数字作桶地址，一步获得的信息不限于两条关键码谁大。比较判定树的前提不满足。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#graph">←　图</a>
+  <a href="#run">下一章　文件与外排序 →</a></nav></article><article data-ch="09" data-name="文件与外排序">
+  <div class="intro "><div class="eyebrow">CHAPTER　09</div><h1>文件与外排序</h1><p>记录在内存中比赛，块在内存和磁盘之间往返。</p></div>
+  <section id="run" data-kind="★" data-num="9.1">
+   <div class="tagline"><span class="tag">★ 重点</span><span>9.1</span><a href="#run" aria-label="定位本节">#</a></div>
+   <h2>置换选择 · 让一块内存生成更长的顺串</h2><div class="ref">第 9 章 p.31–37、42–53，作业 9 第 1 题</div>
+   <div class="lesson"><p>文件大到内存放不下，不能一次性排序。先从磁盘分批读入，写出若干段内部有序的记录，每段叫一个<strong>初始顺串</strong>或归并段。再把这些顺串逐步归并成一个。主要成本往往是搬数据，所以要分清三个单位。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>单位</th>
+<th>含义</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>记录</td>
+<td>一条待排序数据</td>
+<td>一条日志</td>
+</tr>
+<tr>
+<td>块 / 页</td>
+<td>一次传输的一批字节</td>
+<td>4096 B 可容纳 32 条 128 B 的定长记录</td>
+</tr>
+<tr>
+<td>顺串</td>
+<td>内部已经有序的一串记录</td>
+<td>100 条记录可能跨 4 块</td>
+</tr>
+</tbody></table></div>
+<p>内存装 M 条记录，简单地读 M 条、排好、写出，会生成 ⌈N/M⌉ 个顺串。<strong>置换选择</strong>每写出一条就能再读一条，只要新记录不破坏当前顺序，就可以继续用这块内存。</p>
+<h3>画两栏，一栏活跃，一栏冻结</h3>
+<ol>
+<li>读入前 M 条，建立最小堆。堆顶是当前可以输出的最小值 x。</li>
+<li>输出 x 腾一个格，读下一条 y。若 y≥x，放进活跃堆；若 y&lt;x，把 y 冻结，暂时不能输出。比较对象是<strong>刚输出的 x</strong>。</li>
+<li>活跃堆空了才结束这一串。冻结区全部解冻、重新建堆。输入已经读完也要排空活跃区和冻结区。</li>
+</ol>
+<p>取作业中的 M=5。最先装入 13,23,5,8,18。为便于核对，把活跃堆按大小列出，这一栏只表示还剩谁，堆的物理数组不必完全有序。</p>
+<div class="demo" data-demo="run"></div>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>输出</th>
+<th>读入</th>
+<th>还能参加本串的数</th>
+<th>冻结区</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5</td>
+<td>11</td>
+<td>8 11 13 18 23</td>
+<td>空</td>
+</tr>
+<tr>
+<td>8</td>
+<td>29</td>
+<td>11 13 18 23 29</td>
+<td>空</td>
+</tr>
+<tr>
+<td>11</td>
+<td>7</td>
+<td>13 18 23 29</td>
+<td>7</td>
+</tr>
+<tr>
+<td>13</td>
+<td>14</td>
+<td>14 18 23 29</td>
+<td>7</td>
+</tr>
+<tr>
+<td>14</td>
+<td>10</td>
+<td>18 23 29</td>
+<td>7 10</td>
+</tr>
+<tr>
+<td>18</td>
+<td>16</td>
+<td>23 29</td>
+<td>7 10 16</td>
+</tr>
+<tr>
+<td>23</td>
+<td>19</td>
+<td>29</td>
+<td>7 10 16 19</td>
+</tr>
+<tr>
+<td>29</td>
+<td>24</td>
+<td>空，第一串结束</td>
+<td>7 10 16 19 24</td>
+</tr>
+<tr>
+<td>7</td>
+<td>17</td>
+<td>10 16 17 19 24</td>
+<td>空</td>
+</tr>
+<tr>
+<td>10</td>
+<td>9</td>
+<td>16 17 19 24</td>
+<td>9</td>
+</tr>
+<tr>
+<td>16、17、19、24</td>
+<td>无</td>
+<td>依次排空，第二串结束</td>
+<td>9</td>
+</tr>
+<tr>
+<td>9</td>
+<td>无</td>
+<td>空</td>
+<td>空</td>
+</tr>
+</tbody></table></div>
+<p>最终三串是 <strong>5 8 11 13 14 18 23 29</strong>、<strong>7 10 16 17 19 24</strong>、<strong>9</strong>。复查长度 8+6+1=15。每次只从活跃区移走一项，新加入的活跃项都 ≥ 上次输出，故当前串非降。每条记录从未读到活跃或冻结，再到输出，既不丢也不重复。</p>
+<h3>最少、最多和平均</h3>
+<p>升序输入一串就完。严格降序每次新来的数都冻结，最坏 ⌈N/M⌉ 串，因为除最后一串外，每一串至少能输出启动时的 M 条。随机输入在经典模型下平均串长约 2M，不能用它保证某次输出。建堆 O(M)，每条主要做一次 O(log M) 的更新，工作区 O(M)。</p>
+<details class="quiz"><summary>2026 条互异记录，工作区 8 条，最多多少串？两个相等的时间戳会强制断串吗？</summary><div class="answer"><p>2026=253×8+2，所以最多 254 串，最后一串只有 2 条。允许非降序时，相等直接加入活跃区。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="loser" data-kind="★" data-num="9.2">
+   <div class="tagline"><span class="tag">★ 重点</span><span>9.2</span><a href="#loser" aria-label="定位本节">#</a></div>
+   <h2>多路归并和败者树 · 输家留在原地</h2><div class="ref">第 9 章 p.54–56、60–83，作业 9 第 2 题</div>
+   <div class="lesson"><p>每个顺串内部有序，所有未输出记录的最小值一定在某一路的队首。取出最小值后，<strong>只有这一路的队首变化</strong>。下一条若仍来自同一路也完全合法。耗尽的路让它暂时以 +∞ 参赛。</p>
+<p>扫描 k 个队首选最小，要比较 k−1 次。胜者树在内部记赢家；<strong>败者树内部记输家编号，赢家继续往上比，总冠军另放 L[0]</strong>。冠军走过的路上恰好留下各层对手，新选手只需沿这条路重赛。</p>
+<h3>先按相邻两路配对</h3>
+<p>作业八路分别为 R1=(18,27)，R2=(7,19)，R3=(25,40)，R4=(11,22)，R5=(16,35)，R6=(4,15)，R7=(30,44)，R8=(9,24)。小者胜，平手按编号小者胜。</p>
+<pre><code class="language-text">                         L[0] 冠军 R6
+                         L[1] 败者 R2
+                 /                         \
+           L[2] R4                       L[3] R8
+          /       \                     /       \
+     L[4] R1    L[5] R3            L[6] R5    L[7] R7
+       18  7      25 11              16  4      30  9
+       R1 R2      R3 R4              R5 R6      R7 R8
+</code></pre>
+<p>底层四场留下 R1、R3、R5、R7，上升的是 R2、R4、R6、R8。第二层 7 战胜 11，4 战胜 9，于是留下 R4、R8。决赛 4 战胜 7，L[1] 留 R2，冠军 R6 单存。</p>
+<div class="demo" data-demo="loser"></div>
+<p><strong>第一次替补完整走法</strong>，输出 R6 的 4，补 15。在 L[6] 与 R5 的 16 比，15 赢，16 留。上到 L[3] 和 R8 的 9 比，15 输，R6 留，改由 9 继续上升。最后 9 与 L[1] 的 7 比，9 输，R8 留，R2 成为总冠军。特别注意，走到根的可能已经换人。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>已输出</th>
+<th>补入</th>
+<th>L[0] 到 L[7]，只记路号</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>尚未输出</td>
+<td>—</td>
+<td>6 2 4 8 1 3 5 7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>15</td>
+<td>2 8 4 6 1 3 5 7</td>
+</tr>
+<tr>
+<td>4 7</td>
+<td>19</td>
+<td>8 4 1 6 2 3 5 7</td>
+</tr>
+<tr>
+<td>4 7 9</td>
+<td>24</td>
+<td>4 6 1 8 2 3 5 7</td>
+</tr>
+</tbody></table></div>
+<h3>不是 2 的幂时怎么办</h3>
+<p>按题给的比赛树逐层画。若使用课件的完全二叉比赛树，k≥2，令 s=⌈log₂k⌉−1，最下层有 low=2(k−2ˢ) 个外部选手。先让最左 low 个选手配对，其余选手从高一层参加。内部从 1 编号，外部选手 i 从 1 开始。i≤low 时父编号为 ⌊(i+2ˢ⁺¹−1)/2⌋，其余为 ⌊(i−low+k−1)/2⌋。例如 5 路先比 R1 和 R2，在内部 4 号位，R3 的父编号为 2。之后每步父编号整除 2。若题目明确补到 2 的幂，就按指定的空叶位置补 ∞。</p>
+<details class="quiz"><summary>八路自底向上建树、正常更新各要几次比较？能推出磁盘 I/O 也按相同比例减少吗？</summary><div class="answer"><p>建树每场淘汰一个，共 7 次。每次完整重赛只走 3 层，比逐路扫描的 7 次少 4 次。这是内存里的比较，归并顺序与缓冲区不变时，磁盘上的数据仍需原样读写。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="io" data-kind="★" data-num="9.3">
+   <div class="tagline"><span class="tag">★ 重点</span><span>9.3</span><a href="#io" aria-label="定位本节">#</a></div>
+   <h2>归并趟数、路数与读写次数</h2><div class="ref">第 9 章 p.42–44、54–59、83，作业 9 第 3、4 题</div>
+   <div class="lesson"><p>先把符号写在纸边。m 是初始顺串数，k 是一次最多合几路，B 是文件总块数，n 是记录条数。假定一路有一个输入块缓冲区，输出再用一个。总共 b 个缓冲区时 k≤b−1；最多同时打开 F 个文件且一路一文件时还要 k≤F−1。</p>
+<p><strong>趟与次不同</strong>。同一趟可以做很多次独立的 k 路合并。每趟分组后串数从 m 降到 ⌈m/k⌉。做 p 趟最多把 kᵖ 个原始串合成 1 个，所以最少趟数为满足 kᵖ≥m 的最小整数 p，即 ⌈logₖm⌉。m=1 时不用归并。</p>
+<h3>反求路数比按计算器更可靠</h3>
+<p>80 个顺串，要求 3 趟以内。4³=64 不够，5³=125 足够，最少 5 路。若同时打开文件数最多 15，最高 14 路。因为 14&lt;80 而 14²≥80，最少 2 趟；只求达到 2 趟则 8²&lt;80≤9²，9 路够用。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>题目口径</th>
+<th>读块</th>
+<th>写块</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只形成初始串，整文件一遍</td>
+<td>B</td>
+<td>B</td>
+</tr>
+<tr>
+<td>仅归并，每趟完整读写，p 趟</td>
+<td>pB</td>
+<td>pB</td>
+</tr>
+<tr>
+<td>两阶段均计</td>
+<td>(p+1)B</td>
+<td>(p+1)B</td>
+</tr>
+<tr>
+<td>最后直接交给消费者，无需写回</td>
+<td>读数不变</td>
+<td>从含最终落盘的结果扣 B</td>
+</tr>
+<tr>
+<td>每次只归并部分串</td>
+<td>累加每次的输入块数</td>
+<td>累加每次的输出块数</td>
+</tr>
+</tbody></table></div>
+<p>例子中 B=1200、m=80、k=5，串数 80→16→4→1。只计完整归并，读 3600、写 3600；再计生成初始段，总计 9600 次块 I/O。若落单的顺串直接沿用，没有读写，就按该趟<strong>实际参与</strong>的块数重算。若记录打包有尾块不足，也要按题设逐串向上取整。</p>
+<h3>内部比较次数</h3>
+<p>一趟逐路扫描约 n(k−1) 次，p 趟约 pn(k−1)。败者树一趟每组先建树，再每输出一条沿路径更新，主要项约 n log₂k。忽略取整、建树和最后几路耗尽的差异，乘 logₖm 得 n log₂m。增大路数能减少外存趟数，内部比较总量在这个近似下变化不大。精确题要看最后一次输出后是否还重赛、树是否满。</p>
+<details class="quiz"><summary>有 4 个块缓冲区，8 串改为 3 路归并，最少几趟？是否说明每串都必须读写两遍？</summary><div class="answer"><p>两趟能做到 8→3→1。最少趟数只限制最深的路径。若追求最低总读写，允许不同串走不同层数时，应比较各串的长度与深度。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="optimal" data-kind="★" data-num="9.4">
+   <div class="tagline"><span class="tag">★ 重点</span><span>9.4</span><a href="#optimal" aria-label="定位本节">#</a></div>
+   <h2>最佳归并树 · 每块要走几层</h2><div class="ref">第 9 章 p.57–59，作业 9 第 3 题</div>
+   <div class="lesson"><p>顺串越长，多搬一次越贵。画树时叶子写原串块数，每个内部结点是一次合并，写输入之和。一个块从叶到根每经过一层，要读一次、写一次。若长度可以直接相加，<strong>读块数 = 写块数 = 所有内部结点权重之和 = Σ(叶长×叶深)</strong>。总 I/O 再乘 2。</p>
+<h3>为什么先补长度为 0 的串</h3>
+<p>满 k 叉树每合一次少 k−1 串，最后要剩 1 串，所以 (m−1) 必须是 k−1 的倍数。不满足时补最少的零权叶子，直到满足。等价于第一步少并几路。它们对读写贡献为 0。<strong>最佳归并树补 0，败者树中耗尽的选手补 ∞</strong>，两者作用不同。</p>
+<h3>八个顺串、三路归并</h3>
+<p>长度为 4,7,9,12,18,25,31,44，共 150 块。8−1=7 是奇数，补一个 0。每次都从包括新结果在内的全部候选里取最小三项。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>步</th>
+<th>合并</th>
+<th>剩下的候选，已排序</th>
+<th>累计读块</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>0+4+7=11</td>
+<td>9 11 12 18 25 31 44</td>
+<td>11</td>
+</tr>
+<tr>
+<td>2</td>
+<td>9+11+12=32</td>
+<td>18 25 31 32 44</td>
+<td>43</td>
+</tr>
+<tr>
+<td>3</td>
+<td>18+25+31=74</td>
+<td>32 44 74</td>
+<td>117</td>
+</tr>
+<tr>
+<td>4</td>
+<td>32+44+74=150</td>
+<td>150</td>
+<td>267</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-text">                   150
+            /       |       \
+          32        44       74
+       /  |  \             / | \
+      9  11  12          18 25 31
+        / | \
+       0  4  7
+</code></pre>
+<p>读 267，写 267，合 <strong>534</strong>。也可用 3×(4+7)+2×(9+12+18+25+31)+44=267 复核。对照固定分组 (4,7,9)、(12,18,25)、(31,44)，先生成 20、55、75，再合成 150，读写合计 2×300=600。最佳树多了一层，却让最大的 44 只走一层，少了 66 次 I/O。</p>
+<h3>贪心为什么安全</h3>
+<p>同一棵树上，若重叶比轻叶更深，把两者交换不会增加总成本。因此可以让最轻的 k 个叶子成为最深层的一组兄弟。收缩这组兄弟成权重为它们之和的新叶，原问题只多了这组权重之和的固定费用。剩下仍是更小的同类最优化问题，这就是 k 叉 Huffman 的贪心理由。</p>
+<details class="quiz"><summary>10 个顺串做 4 路最佳归并要补几个？11 个呢？</summary><div class="answer"><p>10−1=9 能被 3 整除，不补。11−1=10，还差 2 才能被 3 整除，补两个 0，因此第一步只合两条真串。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#cost">←　内排序</a>
+  <a href="#asl">下一章　检索 →</a></nav></article><article data-ch="10" data-name="检索">
+  <div class="intro "><div class="eyebrow">CHAPTER　10</div><h1>检索</h1><p>把一次查找走完，再计算所有情况的平均代价。</p></div>
+  <section id="asl" data-kind="★" data-num="10.1">
+   <div class="tagline"><span class="tag">★ 重点</span><span>10.1</span><a href="#asl" aria-label="定位本节">#</a></div>
+   <h2>ASL · 先确定一次查找怎样收费</h2><div class="ref">第 10 章 p.4–14、20–27，作业 10 第 4 题</div>
+   <div class="lesson"><p>ASL 是平均检索长度。假设情况 i 发生的概率是 pᵢ，查找成本为 cᵢ，就算 <strong>Σ pᵢcᵢ</strong>。等概率时就是各次成本相加除以情况数。若给的是次数或频率而非概率，最后还要除以总频率。先写三件事，再画表。</p>
+<ol>
+<li><strong>找到了还是没找到</strong>。成功时通常按已存记录取平均，失败时可能按有序间隙或散列起始地址取平均。题目给成功概率 p，才用 p×成功 ASL+(1−p)×失败 ASL 算总体。</li>
+<li><strong>计什么</strong>。二分常按访问中点次数，链地址按链上关键码比较次数，开地址按检查槽数。访问空槽和比较到一个有效键的代价不同。</li>
+<li><strong>谁等概率</strong>。若前两个键的访问比例是 9∶1，顺序查找把热门键放前面，平均 (9×1+1×2)/10=1.1。调换后是 1.9，表长没变。</li>
+</ol>
+<h3>顺序检索与分块检索</h3>
+<p>无序表逐个看，等概率成功 ASL=(1+…+n)/n=(n+1)/2，失败要比较 n 个有效键。监视哨把目标临时放在边界，减少每轮边界判断，最后仍要确认是不是命中哨兵。升序表从小到大查，碰到更大键可以提前报告失败。</p>
+<p>分块检索把表切成 b 块，每块 s 项，块间有序，块内可无序。索引记每块最大值和起始位置。找 17，若最大值表为 9,21,30，先定位第一个 ≥17 的块，即第二块，再入块逐个找。等长块且所有记录等概率时，索引和块内都顺序查，成功 ASL=(b+1)/2+(s+1)/2。由 b≈n/s，s 接近 √n 时两种开销较均衡。</p>
+<details class="quiz"><summary>有 25 条等概率记录，分成 5 个等长块，两级都顺序查。相比全表顺扫，平均少查几次？</summary><div class="answer"><p>顺扫 (25+1)/2=13。分块先平均看 3 个索引项，再平均看 3 条记录，合 6，少 7。若块大小不同要按各块命中概率加权。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="binary" data-kind="基" data-num="10.2">
+   <div class="tagline"><span class="tag">基础</span><span>10.2</span><a href="#binary" aria-label="定位本节">#</a></div>
+   <h2>二分判定树 · 成功看结点，失败看空隙</h2><div class="ref">第 10 章 p.15–19，作业 10 第 1 题</div>
+   <div class="lesson"><p>二分要求关键码有序，并能按下标快速定位。每次看正中间的记录，大了扔右半，小了扔左半。<strong>要扔掉刚比过的 mid</strong>。固定闭区间、下中点，表长偶数时两个中间数选左边。</p>
+<pre><code class="language-text">l ← 0，r ← n−1
+while l &lt;= r:
+    mid ← l + floor((r−l)/2)
+    if A[mid] == x: return mid
+    if A[mid] &lt; x: l ← mid+1
+    else: r ← mid−1
+return 未找到
+</code></pre>
+<h3>把所有可能的中点画成一棵树</h3>
+<p>有序表为 5,12,19,26,33,40,47,54,61,68,75,82。首个区间 [0,11] 的中点 5，即 40。左侧 [0,4] 的中点是 19；右侧 [6,11] 的中点是 61。递归分割剩余部分，不能凭印象画一棵完全二叉树。</p>
+<pre><code class="language-text">                     40
+             /                \
+           19                  61
+        /      \            /      \
+       5       26          47       75
+        \        \           \     /  \
+        12       33          54   68  82
+</code></pre>
+<p>查 75 走 40→61→75，花 3 次，下标 10。查 50 走 40→61→47→54，最后区间 [7,6] 为空，花 4 次。每次访问中点只计一次，不把程序中判断 == 和 &lt; 的两行算两轮。</p>
+<ul>
+<li>成功按层数。第 1 至 4 层分别有 1、2、4、5 个键，得 (1+4+12+20)/12=<strong>37/12</strong>。</li>
+<li>失败画出缺孩子的所有空指针，按中序从小到大对应 13 个间隙。落到空指针本身不再比键。成本为 <strong>3,4,4,3,4,4,3,4,4,4,4,4,4</strong>，均值 49/13。</li>
+<li>交叉检查，普通二叉判定树按上述口径的失败比较总和，等于成功比较总和加 n。此处 37+12=49。若失败时另计空指针检查就不能照搬。</li>
+</ul>
+<p>对 n≥1，最坏看 ⌊log₂n⌋+1 个中点。循环版 O(1) 辅助空间。要找最左相等项时，命中后继续往左找，或先找首个 ≥x 的位置再验证相等。</p>
+<details class="quiz"><summary>查比 5 还小的数与查 5 和 12 之间的数，为什么成本不同？</summary><div class="answer"><p>第一种走 40、19、5 后左边为空，花 3 次。第二种还要进入 5 的右孩子 12，再向左才为空，花 4 次。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="hash" data-kind="★" data-num="10.3">
+   <div class="tagline"><span class="tag">★ 重点</span><span>10.3</span><a href="#hash" aria-label="定位本节">#</a></div>
+   <h2>散列函数、同义词、碰撞与堆积</h2><div class="ref">第 10 章 p.29–58、69–84，作业 10 第 2 题</div>
+   <div class="lesson"><p>用键 k 计算一个槽号 h(k)，就像先按学号末两位找柜子。<strong>同义词</strong>指不同键被算到同一初始地址。它们争同一个位置就是冲突或碰撞。解决冲突时，连续占用区越来越长，后来的记录容易继续挤到末尾，这种现象叫堆积或聚集。负载因子 α=实际记录数 n/表长 M。</p>
+<h3>三种散列函数算同一个数</h3>
+<p>目标键 1234，地址 0 至 99。优先看题目规定的位宽、取哪几位、余数范围。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>演算</th>
+<th>为什么这样做</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>除余法</td>
+<td>1234 mod 97=70，因为 97×12=1164</td>
+<td>用余数限制地址。除数若与键的规律有公因子，可能只用到很少的槽</td>
+</tr>
+<tr>
+<td>平方取中</td>
+<td>1234²=1522756，补成 01522756，取左数第 4、5 位得 22</td>
+<td>中间位受多位输入影响。补零方向错一位就会变答案</td>
+</tr>
+<tr>
+<td>折叠法</td>
+<td>直接折叠取 (12+34) mod 100=46</td>
+<td>把长键分段相加。边界折叠可能要求隔段翻转，要看约定</td>
+</tr>
+</tbody></table></div>
+<p>理想函数应算得快、尽量均匀，也要结合键本身分布。M 是<strong>槽的总数</strong>，h 使用的模数可以更小，探测回绕仍按题设的表长。</p>
+<h3>四种探测路径</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>策略</th>
+<th>第 i 次地址，从 i=0 开始</th>
+<th>容易错在哪里</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>线性探测</td>
+<td>(h+i) mod M</td>
+<td>不同起点也会挤入同一条连续占用区</td>
+</tr>
+<tr>
+<td>固定步长</td>
+<td>(h+i·d) mod M</td>
+<td>d 与 M 不互素会提前回到原点</td>
+</tr>
+<tr>
+<td>二次探测</td>
+<td>课件为 h、h+1²、h−1²、h+2²、h−2²…，均取模</td>
+<td>也有只加平方的版本。不能保证任意表长都走遍</td>
+</tr>
+<tr>
+<td>双散列</td>
+<td>(h₁(k)+i·h₂(k)) mod M</td>
+<td>步长随键变，同一个键的步长从头到尾不变</td>
+</tr>
+</tbody></table></div>
+<p>若两键基地址相同且后续探测位置也完全一样，叫二级聚集。双散列让同义词也能有不同路径。步长 d 和 M 互素时，若两次地址相同，就有 M 整除 (i−j)d，于是 M 整除 i−j。在前 M 步不可能重复，恰能走遍全表。</p>
+<details class="quiz"><summary>表长 12，从槽 1 开始步长 4，即使还有空位也可能插不进吗？</summary><div class="answer"><p>会。1→5→9→1，只看到 3 个位置，周期为 12/gcd(12,4)=3。若它们都占用，别处空着也没用。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="probe" data-kind="★" data-num="10.4">
+   <div class="tagline"><span class="tag">★ 重点</span><span>10.4</span><a href="#probe" aria-label="定位本节">#</a></div>
+   <h2>分离同义词子表与线性探测 · 两张表一起算</h2><div class="ref">第 10 章 p.59–77、102–109，作业 10 第 2、4 题</div>
+   <div class="lesson"><p>本课把<strong>拉链法</strong>叫开散列或分离同义词子表，把在同一数组继续试槽的方法叫闭散列或开放定址。看到「开放」两个字要看它到底是接链还是换槽。</p>
+<p>设 M=11，h(k)=k mod 11，依次插入 22,33,44,55,67,78,89。前四个余 0，后三个余 1。初始地址只有两种，是很不均匀的一组数据。</p>
+<h3>拉链法 · 冲突就接在同一链上</h3>
+<pre><code class="language-text">槽 0 → 22 → 33 → 44 → 55
+槽 1 → 67 → 78 → 89
+槽 2 至 10 → 空
+</code></pre>
+<p>按题意尾插。查 44 比较到第三个键，花 3 次。成功 ASL=(1+2+3+4+1+2+3)/7=16/7。若失查起点 11 个等概率，只计链上键比较，平均 (4+3)/11=7/11。若题目把最后的空指针也记一次，再加 1。拉链删除只需正确摘链，不必放墓碑。</p>
+<h3>线性探测 · 冲突就往后试一格</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>槽号</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+<th>9</th>
+<th>10</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>记录</td>
+<td>22</td>
+<td>33</td>
+<td>44</td>
+<td>55</td>
+<td>67</td>
+<td>78</td>
+<td>89</td>
+<td>空</td>
+<td>空</td>
+<td>空</td>
+<td>空</td>
+</tr>
+<tr>
+<td>成功探测</td>
+<td>1</td>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>4</td>
+<td>5</td>
+<td>6</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+<td>—</td>
+</tr>
+<tr>
+<td>从该槽起失查</td>
+<td>8</td>
+<td>7</td>
+<td>6</td>
+<td>5</td>
+<td>4</td>
+<td>3</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+<p>67 从 1 开始，依次看 1、2、3、4，不能因为它最终在 4 就认为花了 5 次。成功 ASL=25/7。失败从 0 起要读到第一个真空槽 7，共 8 次。对 11 个等概率起点平均，失败 ASL=39/11。若连续段跨过 M−1，要从 0 继续。</p>
+<h3>理论值何时能用</h3>
+<p>近似均匀的经典模型下，拉链成功约 1+α/2，线性探测成功约 (1+1/(1−α))/2，失败约 (1+1/(1−α)²)/2。双散列按均匀探查近似，成功约 ln(1/(1−α))/α，失败约 1/(1−α)。后两类开地址估计需 α&lt;1。此处 α=7/11，线性探测理论成功仅 1.875，实际 25/7，因为起点挤在两格。<strong>题目给出实际表时逐条走</strong>，不能拿期望公式代替。</p>
+<details class="quiz"><summary>33 和 67 不是同义词，为什么都访问了槽 1？</summary><div class="answer"><p>33 的原地址 0 被 22 占了，向后探到 1。67 的原地址本来就是 1。探测路线相遇不代表初始地址相同。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="tomb" data-kind="★" data-num="10.5">
+   <div class="tagline"><span class="tag">★ 重点</span><span>10.5</span><a href="#tomb" aria-label="定位本节">#</a></div>
+   <h2>双散列查、插、删 · 遇墓碑要继续</h2><div class="ref">第 10 章 p.85–101，作业 10 第 3 题</div>
+   <div class="lesson"><p>每格区分三态。<strong>EMPTY</strong> 表示从未用过，查找可以停。<strong>USED</strong> 存有有效键，比较后决定是否命中。<strong>DELETED</strong> 是墓碑，证明曾经有人经过，后面可能还有目标。遇到墓碑时查找继续，插入只暂记第一个墓碑。</p>
+<p>仍用上节七个键，M=11，基地址 k mod 11，步长 1+(k mod 10)。步长 1 到 10 都与 11 互素。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>键</th>
+<th>基址</th>
+<th>步长</th>
+<th>实际探测过的槽</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>22</td>
+<td>0</td>
+<td>3</td>
+<td>0</td>
+</tr>
+<tr>
+<td>33</td>
+<td>0</td>
+<td>4</td>
+<td>0 → 4</td>
+</tr>
+<tr>
+<td>44</td>
+<td>0</td>
+<td>5</td>
+<td>0 → 5</td>
+</tr>
+<tr>
+<td>55</td>
+<td>0</td>
+<td>6</td>
+<td>0 → 6</td>
+</tr>
+<tr>
+<td>67</td>
+<td>1</td>
+<td>8</td>
+<td>1</td>
+</tr>
+<tr>
+<td>78</td>
+<td>1</td>
+<td>9</td>
+<td>1 → 10</td>
+</tr>
+<tr>
+<td>89</td>
+<td>1</td>
+<td>10</td>
+<td>1 → 0 → 10 → 9</td>
+</tr>
+</tbody></table></div>
+<p>等概率成功 ASL=(1+2+2+2+1+2+4)/7=14/7=2。<strong>现在删 22</strong>，槽 0 留墓碑。再查 89，若一见 0 就说不存在，会漏掉 9 上的 89。若插入 89 时一见 0 就写，会出现两个 89。插 199 与 89 路线相同，先走 1、0、10、9、8，在真空 8 处确定没有重复，回填到 0。</p>
+<div class="demo" data-demo="tomb"></div>
+<h3>可以直接写进设计题的接口</h3>
+<p>设 T 是长 M 的槽数组，每项有 state 和 key。<code>locate(k)</code> 输入关键码，返回「是否命中，命中位置或建议插入位置」。NONE 表示无可用位置。探测序列能走遍全表，禁止重复键。</p>
+<pre><code class="language-text">locate(k):
+    first ← NONE
+    for i = 0 .. M−1:
+        j ← (h1(k) + i*h2(k)) mod M
+        if T[j].state == USED:
+            if T[j].key == k: return (true,j)
+        else if T[j].state == DELETED:
+            if first == NONE: first ← j
+        else:
+            if first != NONE: return (false,first)
+            return (false,j)
+    return (false,first)
+
+find(k):  (ok,j) ← locate(k)，命中返回 j，否则返回 NONE
+insert(k):
+    (ok,j) ← locate(k)
+    若 ok: 返回重复
+    若 j == NONE: 返回表满
+    T[j] ← (USED,k)，返回插入位置 j
+erase(k):
+    (ok,j) ← locate(k)
+    若未命中: 返回 false
+    T[j].state ← DELETED，返回 true
+</code></pre>
+<p><strong>正确性</strong>来自插入规则。一个键能落在当前位置，前面的探测路径上当时必没有 EMPTY。以后删除只留墓碑，因此提前碰到 EMPTY 才能排除它。探测至多 M 步，最坏 O(M)，额外空间 O(1)。在散列均匀、装载受控时通常期望 O(1)。墓碑过多时即使有效键很少也会变慢，可重建表仅重插有效键。</p>
+<details class="quiz"><summary>表里没有一个 EMPTY，但有两个墓碑，插入新键一定失败吗？</summary><div class="answer"><p>不一定。探满 M 个槽确认无重复后，仍可使用沿途第一个墓碑。漏写循环末尾的返回会把这种情况误判为表满。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#run">←　文件与外排序</a>
+  <a href="#index">下一章　索引技术 →</a></nav></article><article data-ch="11" data-name="索引技术">
+  <div class="intro "><div class="eyebrow">CHAPTER　11</div><h1>索引技术</h1><p>把一个结点当作一整页，逐步画出关键码、指针和颜色的变化。</p></div>
+  <section id="index" data-kind="基" data-num="11.1">
+   <div class="tagline"><span class="tag">基础</span><span>11.1</span><a href="#index" aria-label="定位本节">#</a></div>
+   <h2>文件、静态索引和倒排表</h2><div class="ref">第 9 章 p.33–37，第 10 章 p.66–68，第 11 章 p.3–40，作业 11 第 1 题</div>
+   <div class="lesson"><p>把一本厚书想成主文件，正文是一条条记录，目录存「关键码和地址」。<strong>主码</strong>唯一确定记录，<strong>辅码</strong>可以重复。索引帮助定位记录，查到地址后若还要看正文，通常另读数据页。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>组织方式</th>
+<th>怎么定位</th>
+<th>合适与不合适</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>输入顺序文件</td>
+<td>按到达先后放，通常从头扫</td>
+<td>追加容易，指定键检索慢</td>
+</tr>
+<tr>
+<td>有序顺序文件</td>
+<td>按主码排列，可配稀疏索引</td>
+<td>区间顺读方便，中间插入可能要移动</td>
+</tr>
+<tr>
+<td>散列文件</td>
+<td>用函数算桶，再看溢出位置</td>
+<td>等值检索快，按键范围扫描不方便</td>
+</tr>
+<tr>
+<td>倒排文件</td>
+<td>从词或属性值反查记录号列表</td>
+<td>适合多条件查询，更新时要维护多个表</td>
+</tr>
+<tr>
+<td>静态索引</td>
+<td>预先固定分组和层级</td>
+<td>数据更新少时简单，频繁增删会破坏布局</td>
+</tr>
+<tr>
+<td>动态索引</td>
+<td>随增删局部分裂、借用、合并</td>
+<td>B 树等能维持层数平衡</td>
+</tr>
+</tbody></table></div>
+<h3>索引也放不下怎么办</h3>
+<p>稠密索引通常一条记录一个索引项，主文件可以无序。稀疏索引每个有序数据块记一个代表键与块地址，要求块之间有序。若记录块最小值，查 x 就找<strong>最后一个 ≤x 的块首</strong>；若记块最大值，找第一个 ≥x 的块尾。</p>
+<p>作业给 100 万条记录、每条 128 B、页长 2048 B，索引项为 8 B 键加 4 B 地址，均不跨页。先算每页容量向下取整，再算页数向上取整。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>每页容量</th>
+<th>项目数</th>
+<th>页数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>主文件</td>
+<td>2048/128=16</td>
+<td>1,000,000</td>
+<td>62,500</td>
+</tr>
+<tr>
+<td>稠密一级索引</td>
+<td>⌊2048/12⌋=170</td>
+<td>1,000,000</td>
+<td>5,883</td>
+</tr>
+<tr>
+<td>稀疏一级索引</td>
+<td>170</td>
+<td>62,500</td>
+<td>368</td>
+</tr>
+<tr>
+<td>稀疏二级索引</td>
+<td>170</td>
+<td>368</td>
+<td>3</td>
+</tr>
+<tr>
+<td>三级索引</td>
+<td>170</td>
+<td>3</td>
+<td>1</td>
+</tr>
+</tbody></table></div>
+<p>稠密项共 12,000,000 B，稀疏项共 750,000 B，页尾剩余 8 B 不能和下一页拼起来用。只有一级稀疏索引时，在 368 个索引块上二分最坏 9 次读盘，再读数据块共 10 次。二级 3 页全在内存时，只读一级和数据页，共 2 次。若仅能常驻 1 页，两级最多管理 170×170×16=462,400 条，因此要三级，查找从内存顶层向下再读 3 页。</p>
+<h3>倒排表的交集</h3>
+<p>A 对应 [3,8,12,19,24,31,40]，B 对应 [5,8,19,20,31,37]。两个指针指向各自最小的未处理号。小者以后也不可能匹配另一边更大的号，单独前进。相等时输出，双方前进。</p>
+<pre><code class="language-text">(3,5) → (8,5) → (8,8) ✓ → (12,19) → (19,19) ✓
+→ (24,20) → (24,31) → (31,31) ✓ → (40,37) → B 用尽
+</code></pre>
+<p>共 9 次文档号比较，结果 [8,19,31]。与 C=[8,31,40] 再取交集得 [8,31]。总时间与参与合并的表长之和同阶。多词先合较短表，通常可缩小中间结果。要支持相邻短语，还需存每词在文档中的位置，检查位置差。</p>
+<details class="quiz"><summary>一级稠密索引有 5,883 个块，为它建稀疏二级索引要多少项、多少块？</summary><div class="answer"><p>每个一级块一项，共 5,883 项，⌈5883/170⌉=35 块。每往上一层用前一层的块数作新的项目数。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="btree" data-kind="★" data-num="11.2">
+   <div class="tagline"><span class="tag">★ 重点</span><span>11.2</span><a href="#btree" aria-label="定位本节">#</a></div>
+   <h2>B 树上下界、找键与插入分裂</h2><div class="ref">第 11 章 p.41–60，作业 11 第 2 题</div>
+   <div class="lesson"><p><strong>本章大纲不考算法代码，重点是会画、会数、会解释。</strong> 一个结点可以是一整页，里头放多个排好序的键。看到 [15,25]，左孩子收 &lt;15 的键，中间孩子收 15 到 25 之间的键，右孩子收 &gt;25 的键。等于 15 或 25 时直接找到。B 树中的键在整棵树里只出现一次。</p>
+<h3>先给草稿纸写一张规格表</h3>
+<p>设 m 为最大孩子数，t=⌈m/2⌉。根是唯一允许比普通下限更少的结点。下面按非空树、实际存键结点计层，外部空指针不算一层。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>结点</th>
+<th>孩子数</th>
+<th>关键码数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>只有一个根</td>
+<td>0</td>
+<td>1 至 m−1</td>
+</tr>
+<tr>
+<td>非叶根</td>
+<td>2 至 m</td>
+<td>1 至 m−1</td>
+</tr>
+<tr>
+<td>其余内部结点</td>
+<td>t 至 m</td>
+<td>t−1 至 m−1</td>
+</tr>
+<tr>
+<td>非根叶</td>
+<td>0</td>
+<td>t−1 至 m−1</td>
+</tr>
+</tbody></table></div>
+<p>有 k 个孩子的内部结点有 k−1 个键，所有叶子等深。若题目用「最小度数」定义 B 树，先换成给定的孩子上下限，不要直接把最小度数当 m。</p>
+<h3>插入时到底拿哪个键上去</h3>
+<p>先向下找合适叶子，在叶内有序插入。到 <strong>m 个键</strong>才上溢。提升一个中间键给父亲，左右剩下的分成两页。内部页分裂还要按区间分配孩子。父亲也满就继续向上，只有根裂开才增加一层。</p>
+<blockquote>
+<p><strong>两个真实约定</strong>　讲义 p.52 提升从 1 开始第 ⌈m/2⌉ 个键。作业第 2 题明确四阶时提第 3 个。四个键 [5,10,25,40]，前者提 10，后者提 25，均能保持合法上下界。以下整道作业按第 3 个做，不能中途换规则。</p>
+</blockquote>
+<h3>从空树走完十二次插入</h3>
+<p>按 25,10,40,5,15,30,50,20,35,45,55,60 插入四阶 B 树。每页平时 1 到 3 个键。前三步根依次 [25]、[10,25]、[10,25,40]。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>插入</th>
+<th>发生上溢的页</th>
+<th>提给父亲</th>
+<th>新形成的两页</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>5</td>
+<td>5 10 25 40</td>
+<td>25，创建根</td>
+<td>[5,10] 与 [40]</td>
+</tr>
+<tr>
+<td>20</td>
+<td>5 10 15 20</td>
+<td>15，根变 [15,25]</td>
+<td>[5,10] 与 [20]</td>
+</tr>
+<tr>
+<td>35</td>
+<td>30 35 40 50</td>
+<td>40，根变 [15,25,40]</td>
+<td>[30,35] 与 [50]</td>
+</tr>
+<tr>
+<td>60</td>
+<td>45 50 55 60</td>
+<td>55，根也溢出</td>
+<td>[45,50] 与 [60]</td>
+</tr>
+<tr>
+<td>仍是插 60</td>
+<td>15 25 40 55</td>
+<td>40，创建新根</td>
+<td>[15,25] 与 [55]</td>
+</tr>
+</tbody></table></div>
+<p>插 15、30、50、45、55 时只在叶内插入。把所有叶页从左到右按范围接回，最后得到下图。</p>
+<div class="demo" data-demo="btree"></div>
+<pre><code class="language-text">                         [40]
+                  /                \
+             [15,25]               [55]
+           /    |     \           /    \
+       [5,10] [20] [30,35]    [45,50] [60]
+</code></pre>
+<p>快速自检有三步。先看叶子齐不齐，再数每页的键数和孩子数，最后按「孩子、分界键、孩子」交错中序读出一遍，必须恰好是十二个输入值的升序。</p>
+<details class="quiz"><summary>五阶 B 树中一个普通页能存几个键？插入导致 [4,7,9,10,12] 时怎样分？</summary><div class="answer"><p>t=3，正常 2 到 4 键。5 键上溢，中间 9 上移，左右为 [4,7] 和 [10,12]。父亲接收一个新键和一个新增的孩子指针。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="bdelete" data-kind="★" data-num="11.3">
+   <div class="tagline"><span class="tag">★ 重点</span><span>11.3</span><a href="#bdelete" aria-label="定位本节">#</a></div>
+   <h2>B 树删除 · 后继、借、并与降高</h2><div class="ref">第 11 章 p.61–66，作业 11 第 2 题</div>
+   <div class="lesson"><p><strong>先把删除转到叶子。</strong> 遇到内部键，找它右侧紧邻子树中最左边的键，即后继。将后继换到上方，最终在叶子删除原来的那个位置。非根页少于 t−1 键才下溢。兄弟要与它同父且相邻。</p>
+<ol>
+<li><strong>有余量就借</strong>。兄弟至少有 t 个键才借得出。父亲中间的分界键先下去，兄弟靠近缺口的键上来顶替父亲。内部页的相应孩子指针跟着过去。直接把兄弟的键塞过父亲会破坏取值范围。</li>
+<li><strong>都在下限就并</strong>。缺页、父亲的分界键、一个兄弟合成一页，父亲少一个键和一条孩子指针。若父亲下溢，继续往上看。</li>
+<li><strong>根已经空了</strong>。若还有唯一孩子，让该孩子成为新根，整体降一层。若原来只剩一条记录，删完就是空树。</li>
+</ol>
+<h3>沿用刚才的树，依次删 35、25、60、40</h3>
+<pre><code class="language-text">删 35    [30,35] → [30]，恰在下限，停。
+
+删 25    后继是 30。上方变为 [15,30]，原 [30] 空了。
+         左兄弟 [20] 不能借，下拉 30 合并为 [20,30]。
+                      [40]
+               /               \
+             [15]             [55]
+           /      \          /    \
+       [5,10]  [20,30]   [45,50] [60]
+
+删 60    右叶变空。左兄弟有两个键，55 下去，50 上来。
+                      [40]
+               /               \
+             [15]             [50]
+           /      \          /    \
+       [5,10]  [20,30]     [45]  [55]
+
+删 40    后继 45 替根。原 [45] 空，右兄弟 [55] 不能借。
+         下拉 50 并成 [50,55]。右内部页变空，左内部页 [15]
+         也不能借，再下拉根的 45，原根空了，降高。
+                    [15,45]
+                /      |      \
+             [5,10] [20,30] [50,55]
+</code></pre>
+<p>不要只画最后一棵树。每一步写一句「哪一页少了几个键，兄弟是否高于下限，哪个分界键移动」，过程就能复核。</p>
+<details class="quiz"><summary>若二阶以外的常规 B 树一次普通插入或删除会让高度一次改变两层吗？</summary><div class="answer"><p>不会。分裂可以从叶传到根，但只在原根之上新增一层。合并可以传到根，但根空时由合并后的唯一孩子接替，只降低一层。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="plus" data-kind="★" data-num="11.4">
+   <div class="tagline"><span class="tag">★ 重点</span><span>11.4</span><a href="#plus" aria-label="定位本节">#</a></div>
+   <h2>B+ 树 · 先认清复写方式</h2><div class="ref">第 11 章 p.67–77，作业 11 第 3 题</div>
+   <div class="lesson"><p>B 树把完整索引项分散在各层。B+ 树把<strong>全体记录的索引项保留在叶层</strong>，内部只做导航，叶子通常还有相邻指针。查到内部同名键也要下到叶。范围查询先找下界，再沿叶链扫描。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>约定</th>
+<th>有 k 个孩子时</th>
+<th>怎么选下一页</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>讲义最大码复写</td>
+<td>k 个键，每个孩子对应一个上界</td>
+<td>选第一个上界 ≥ 目标的孩子。插入值超过所有上界则进最右并更新</td>
+</tr>
+<tr>
+<td>讲义最小码复写</td>
+<td>k 个键，每个孩子对应一个下界</td>
+<td>选最后一个下界 ≤ 目标的孩子，插入更小值进最左</td>
+</tr>
+<tr>
+<td>作业容量题</td>
+<td>k−1 个分界键，k 个指针</td>
+<td>若分界是右子树最小值，相等向右。若是左子树最大值，相等向左</td>
+</tr>
+</tbody></table></div>
+<h3>按讲义最大码复写，手画一次分裂和删除</h3>
+<p>设最大 3 项，非根至少 2 项，叶也按此容量。初始根 [20,50] 下接 [10,20] 和 [30,40,50]。插入 35，目标在第二页，得到 [30,35,40,50]，分成 [30,35]、[40,50]，父亲重抄两页最大值。<strong>35 留在叶中</strong>。</p>
+<pre><code class="language-text">                [20,35,50]
+              /     |      \
+        [10,20] ↔ [30,35] ↔ [40,50]
+</code></pre>
+<p>接着插 45，末页成 [40,45,50]，最大值不变。删 30 后中间只剩 [35]，向右兄弟借最小的 40，变成 [35,40] 和 [45,50]，根变 [20,40,50]。再删 35，中间剩 [40]，左右都只有两项。与左合并得 [10,20,40]，根改为 [40,50]，叶链重新接好。</p>
+<div class="demo" data-demo="plus"></div>
+<p><strong>B+ 叶子合并时不要把父键当成一条新数据塞下去</strong>，否则会重复。内部结点下溢时借或并的是孩子和导航信息，做完重算界标。若最后一个孩子的最大值变了，可能要逐层改到根。讲义 p.75 还允许在不破坏查找区间时保留旧分界；若题目要求严格复写最大码，就必须更新。</p>
+<h3>父页也分裂时</h3>
+<p>上图还没插 45 时，若连续插 42、44，末叶变 [40,42,44,50]，分为 [40,42] 和 [44,50]。父页四项 [20,35,42,50] 也超限，把前两个孩子、后两个孩子各交给一页，再由新根抄两个最大码。</p>
+<pre><code class="language-text">                         [35,50]
+                  /                 \
+              [20,35]             [42,50]
+              /    \              /     \
+         [10,20] ↔ [30,35] ↔ [40,42] ↔ [44,50]
+</code></pre>
+<p>若换成 k−1 分隔键、右侧最小值的版本，叶分裂时复制右叶最小键到父页；内部页分裂则按孩子分组，把两组之间的分界提给上层。先用一道题的规则画到底。</p>
+<details class="quiz"><summary>上图找 35，在根就碰到了 35，能否直接返回？查 33 到 44 呢？</summary><div class="answer"><p>内部只有导航信息，要继续走左内部页，再到 [30,35]。范围查从这一叶开始，取 35，再沿链取 40、42、44，遇 50 停。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="disk" data-kind="★" data-num="11.5">
+   <div class="tagline"><span class="tag">★ 重点</span><span>11.5</span><a href="#disk" aria-label="定位本节">#</a></div>
+   <h2>B / B+ 树的层数、页容量和访外清单</h2><div class="ref">第 11 章 p.48–49、60、78–83，作业 11 第 2、3 题</div>
+   <div class="lesson"><p>把一个结点看成一页。一次在内存中比较很多关键码，可能只需读一次盘。<strong>先画路径，再圈脏页</strong>。这里树高 h 指根到叶的实结点层数，默认一次操作中读入的页保留到操作结束，操作前没有缓存。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>读盘怎样数</th>
+<th>写盘怎样数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>普通检索</td>
+<td>数实际经过且未缓存的页</td>
+<td>0</td>
+</tr>
+<tr>
+<td>叶插入未分裂</td>
+<td>从根读到叶</td>
+<td>B 树通常 1，B+ 若需改上界也写对应祖先</td>
+</tr>
+<tr>
+<td>叶分裂，父亲未溢出</td>
+<td>原路径即可</td>
+<td>写分出的两页和改过的父页，通常 3</td>
+</tr>
+<tr>
+<td>删除后借兄弟</td>
+<td>原路径外再读实际查看的兄弟</td>
+<td>修改的本页、兄弟、父页各写一次</td>
+</tr>
+<tr>
+<td>合并与降高</td>
+<td>跟踪兄弟和祖先，不重复读已缓存页</td>
+<td>数最终须写回的各页，回收页、根地址、链表维护按题意</td>
+</tr>
+</tbody></table></div>
+<p><strong>四阶 B 树插入 60</strong>，原树两层，读旧根和最右叶共 2 页。写分出的 [45,50] 与 [60]，写内部 [15,25] 与 [55]，再写新根 [40]，共 5 写，合 7 次访外。中间溢出的临时页只在内存存在。一般从叶连续裂 s 页时，写 2s 个分裂结果和 1 个接收页或新根，共 2s+1。前提是普通 B 树、不计额外元数据、每页最后写一次。</p>
+<p>B+ 若用双向叶链，中间叶分裂还可能改旧后继的前驱指针，题目要求维护这种链时单列读写。要取实际数据且索引只含记录地址，再加数据页。对<a href="#plus">上节</a>插入 35 的例子，若旧右叶是最后一页、复用为左半，读根和旧右叶，写两叶和根，2 读 3 写。</p>
+<h3>B 树到底能长几层</h3>
+<p>m 阶，t=⌈m/2⌉，非空。最多每层孩子数都满，关键码数为 (m−1)(1+m+…+mʰ⁻¹)=<strong>mʰ−1</strong>。最少根只放 1 键、2 个孩子，其余每个只放 t−1 键，故最少为 <strong>2tʰ⁻¹−1</strong>。也可从 N 个键有 N+1 个外部空指针推导。</p>
+<pre><code class="language-text">2t^(h−1) − 1 ≤ N ≤ m^h − 1
+最小可能层数  ceil(log_m(N+1))
+最大可能层数  1 + floor(log_t((N+1)/2))       (t≥2)
+</code></pre>
+<p>小心「最少访问」的问法。对于一棵给定的 B 树，成功命中根只访问 1 页，最深成功或失败下到叶；对于任意含 N 键的 B 树，问最矮和最高的全路径才用上面两个式子。</p>
+<h3>4096 B 的页能索引多少记录</h3>
+<p>作业按内部 m 指针、m−1 分界键，指针 8 B，键 16 B，叶另有两个链指针。内部 8m+16(m−1)≤4096，得 <strong>m=171</strong>。叶 24L+16≤4096，得 <strong>L=170</strong>。非根内页至少 86 个孩子，叶至少 85 条。h≥2 时，最多 m^(h−1)L 条，最少 2×86^(h−2)×85 条；独根按叶容量另算。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>B+ 层数</th>
+<th>最少记录</th>
+<th>最多记录</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>2</td>
+<td>170</td>
+<td>29,070</td>
+</tr>
+<tr>
+<td>3</td>
+<td>14,620</td>
+<td>4,970,970</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1,257,320</td>
+<td>850,035,870</td>
+</tr>
+</tbody></table></div>
+<p>所以 100 万条只能是 3 层。冷启动取一条记录共 3 页索引+1 页数据。根和第二层常驻则只需 2 读，按最多 1+171 页预留 688 KiB，实际内存取决于根有几个孩子。查连续 1000 条，满叶从页首开始需 6 张叶页，靠近页尾可能跨 7 页，另算最初两层，共 8 或 9 张索引页，不含数据页。</p>
+<p>若改成 B 树，每键还附记录地址，8m+24(m−1)≤4096，m=128。2 层最多 16,383 键，3 层最多 2,097,151，4 层最少 524,287，5 层最少 33,554,431。所以 100 万键可能 3 或 4 层。二叉树即使满也约 20 层，若每层都需一次读盘，外存代价会大得多。</p>
+<details class="quiz"><summary>讲义最大码复写下，内部每个孩子存 16 B 键和 8 B 指针，4096 B 一页，最大阶仍是 171 吗？</summary><div class="answer"><p>这里要算 24m≤4096，得 170。171 只对应少放一个分界键的那道容量题。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="rb" data-kind="★" data-num="11.6">
+   <div class="tagline"><span class="tag">★ 重点</span><span>11.6</span><a href="#rb" aria-label="定位本节">#</a></div>
+   <h2>红黑树定义、黑高与插入</h2><div class="ref">第 11 章 p.84–99，教学网《红黑树专项练习》第 10、16、17 题</div>
+   <div class="lesson"><p>先当作一棵<a href="#trees">二叉搜索树</a>看。每个实结点有红、黑两种颜色，根黑，所有缺孩子处补上黑色外部叶 NIL。红结点不允许有红孩子。从同一个结点出发，到其下每个 NIL 的路径含相同个数的黑结点。<strong>普通画图可省略 NIL，检查时要补回来</strong>。实叶不一定黑。</p>
+<h3>用黑高做验算</h3>
+<p>本课 rank(x) 不计 x 本身，计末端 NIL，rank(NIL)=0。比如黑根 10 有两个红孩子 5、15，根到 NIL 的两条边只遇到 1 个黑点 NIL，因此根的阶 k=1。若把 5 单独涂黑，左边多一黑就不合法。</p>
+<p>红不能连续，故根到 NIL 的边数在 k 与 2k 之间。黑高 k 至少需要 2ᵏ−1 个实结点，因为每向下一层黑高至多减 1，两边至少各有黑高 k−1 需要的规模。于是最长路径不超过 2log₂(n+1)。红黑树允许左右高度有差，但仍能保证对数级搜索。</p>
+<h3>插入先红，双红才调</h3>
+<p>把新键按 BST 放到空位，涂红不会改变路径上的黑结点数。若它是根就涂黑；父黑直接结束。父红时记新点 x、父 p、祖父 g，p 的兄弟叫叔叔 u。没有叔叔按黑 NIL 算。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>操作</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>父红、叔红</td>
+<td>父叔变黑，祖父变红</td>
+<td>把祖父当新 x 向上查；根最后涂黑</td>
+</tr>
+<tr>
+<td>父红、叔黑，x 与父同侧</td>
+<td>LL 右旋 g，RR 左旋 g</td>
+<td>新局部根黑，原祖父红，停</td>
+</tr>
+<tr>
+<td>父红、叔黑，x 与父异侧</td>
+<td>LR 先左旋 p 后右旋 g；RL 反向</td>
+<td>三者的中间键变黑根，另外两个红，停</td>
+</tr>
+</tbody></table></div>
+<p>如果还没学过「旋」，先看<a href="#avl">旋转的指针图</a>。<strong>换色为什么可能继续向上</strong>，原来经过黑祖父、红父或叔，现在经过红祖父、黑父或叔，路径黑数仍相同。但祖父上面可能还有一个红父。旋转完成时局部根已黑，不会把双红往上送。</p>
+<div class="demo" data-demo="rb"></div>
+<h3>一个需要先换色再旋转的例子</h3>
+<p>用 B 表黑、R 表红。起始为 11B 的左孩子 2R、右孩子 14B。2 的孩子为 1B 与 7B，7 的孩子为 5R 与 8R。插入 4 到 5 左边，5 和 8 都红，先把它们涂黑并把 7 涂红。7 与 2 又双红，叔 14 黑，走向是 11 的左、2 的右。左旋 2，右旋 11，7 升黑，2、11 红。</p>
+<pre><code class="language-text">       11B                11B                    7B
+      /   \              /   \                 /    \
+    2R    14B          2R    14B             2R      11R
+   /  \               /  \                 /   \    /   \
+  1B  7B             1B  7R               1B   5B  8B   14B
+     /  \               /  \                  /
+    5R  8R             5B  8B                4R
+   /                  /
+  4R                 4R
+</code></pre>
+<details class="quiz"><summary>为什么不把每个新结点都涂黑，省掉双红？</summary><div class="answer"><p>只有经过新位置的路径多了一个黑点，其他路径没有，黑高立刻失衡。先红便把问题限制在一处父子冲突。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="rbdel" data-kind="★" data-num="11.7">
+   <div class="tagline"><span class="tag">★ 重点</span><span>11.7</span><a href="#rbdel" aria-label="定位本节">#</a></div>
+   <h2>红黑树删除 · 双黑时只看兄弟和两个侄子</h2><div class="ref">第 11 章 p.100–117，教学网《红黑树专项练习》第 13、18、19 题</div>
+   <div class="lesson"><p>删除前先定位<strong>物理上被移走的结点</strong>。若原目标有两个实孩子，用后继换键值，颜色保留在原位置，再处理后继原位置。后面看的是原后继位置的颜色。</p>
+<ul>
+<li>红色实叶删去，不损失黑数。</li>
+<li>只有一个实孩子，合法红黑树中一定是黑父带一个红孩子。红孩子顶上并改黑。</li>
+<li>黑色实叶删去，这一路少一黑。把接替它的 NIL 暂记为双黑 x，意思是这一侧欠一个黑。若 x 已到根，整树统一少一黑即可结束。</li>
+</ul>
+<h3>固定 x 在左，右侧完全镜像</h3>
+<p>父为 P，兄弟 S 在右。S 的左孩子靠近 x，叫近侄 N；S 的右孩子远离 x，叫远侄 F。<strong>先看兄弟，再看远侄，最后看近侄</strong>。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>观察</th>
+<th>动作</th>
+<th>为何这样做</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S 红</td>
+<td>S 变黑，P 变红，左旋 P</td>
+<td>换得一个黑兄弟，x 仍缺黑，要重看新兄弟</td>
+</tr>
+<tr>
+<td>S 黑，两侄都黑</td>
+<td>S 变红。若 P 红就改黑结束，若 P 黑则让 P 带双黑上移</td>
+<td>让兄弟侧也少一黑，局部两边重新相等</td>
+</tr>
+<tr>
+<td>S 黑，远侄黑、近侄红</td>
+<td>N 变黑、S 变红，右旋 S</td>
+<td>新兄弟有红色远侄，转下一行</td>
+</tr>
+<tr>
+<td>S 黑，远侄红</td>
+<td>S 继承 P 原色，P 和远侄变黑，左旋 P</td>
+<td>从兄弟侧调入一黑，结束</td>
+</tr>
+</tbody></table></div>
+<h3>三次小演算</h3>
+<p><strong>远侄红。</strong> 黑根 10 下为 5B 与 15B，15 右有 20R。删 5，x 在左，兄弟 15 黑且远侄 20 红。左旋 10，得到根 15B，左右 10B、20B。左右经过一个黑实孩子和 NIL。</p>
+<p><strong>只有近侄红。</strong> 把上例的 20R 换成 15 的左孩子 12R。删 5，先把 12 变黑、15 变红，右旋 15。现在 12 是黑兄弟，15 是红远侄。左旋 10 并调色，结果为 12B(10B,15B)。</p>
+<p><strong>兄弟红。</strong> 黑根 10 下为 5B 与 15R，15 下为 12B、18B。删 5，先让 15 黑、10 红，左旋 10。x 仍在 10 左边，新兄弟 12B 两侄都黑。把 12 涂红、10 涂黑，红父接住了缺黑。最后 15B 下是 10B、18B，10 右接 12R。</p>
+<div class="demo" data-demo="rbdel"></div>
+<p>若双黑在右，<strong>交换方向但保留近远关系</strong>。此时兄弟在左，远侄是兄弟的左孩子。每次完成都检查中序、根色、红红、所有 NIL 路径的黑数。插入至多两次单旋，标准删除至多三次，换色和缺黑传播仍可能走到根。</p>
+<details class="quiz"><summary>黑根 10 的孩子 5、15 都是黑实叶，删掉 5 后还有可借的红侄吗？怎么结束？</summary><div class="answer"><p>没有。把 15 涂红，缺黑上移到根后消去。根 10 黑，仅有右孩子 15 红。此时根到每个 NIL 均只再遇到一个黑 NIL。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#asl">←　检索</a>
+  <a href="#matrix">下一章　高级数据结构 →</a></nav></article><article data-ch="12" data-name="高级数据结构">
+  <div class="intro "><div class="eyebrow">CHAPTER　12</div><h1>高级数据结构</h1><p>从矩阵下标到树的旋转，先找出每一步必须保持的性质。</p></div>
+  <section id="matrix" data-kind="基" data-num="12.1">
+   <div class="tagline"><span class="tag">基础</span><span>12.1</span><a href="#matrix" aria-label="定位本节">#</a></div>
+   <h2>多维数组与特殊矩阵 · 地址就是前面有多少项</h2><div class="ref">第 12 章 p.3–18，旧卷一·7</div>
+   <div class="lesson"><p>下标题先在纸上写三行。<strong>下标从几开始，按行还是按列，是否含对角线。</strong> 然后数「前面完整的行或列」加「本行或本列前面的项」。这个数是从 0 起的偏移。若问第几个元素再加 1，若问字节地址就乘单元字节数再加首地址。</p>
+<h3>普通数组</h3>
+<p>m 行 n 列，行列下界分别 Lᵣ、L𝚌。先变成 x=i−Lᵣ、y=j−L𝚌。行优先偏移 xn+y，列优先偏移 ym+x。3×4 的数组从 0 开始，A[1,2] 行优先偏移 6，列优先偏移 7。若每项 4 B，首地址 1000，行优先地址 1024。</p>
+<p>三维 A[X][Y][Z] 从 0 起，行优先算 (iY+j)Z+k。理由是跨第一维一步跳 YZ 项，跨第二维一步跳 Z 项，最后一维一步跳 1 项。列优先顺序相反，算 (kY+j)X+i。</p>
+<h3>对称矩阵只存一半</h3>
+<p>A[i,j]=A[j,i]。下三角含对角线，行长为 1,2,…,n，共 n(n+1)/2 项。把坐标换成 x=max(i,j)、y=min(i,j)。0 起按行，下标是 <strong>x(x+1)/2+y</strong>。用 4 阶矩阵实际标一遍。</p>
+<pre><code class="language-text">列      0     1     2     3
+行 0    0
+行 1    1     2
+行 2    3     4     5
+行 3    6     7     8     9
+</code></pre>
+<p>查 A[1,3] 映到 A[3,1]，得到 6+1=7。若原矩阵、压缩数组都从 1 起，先减一再换回，公式变 x(x−1)/2+y，此时 x,y 也是 1 起。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>0 起，按行优先</th>
+<th>在存储区域内的条件</th>
+<th>一维偏移</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>下三角含对角</td>
+<td>i≥j</td>
+<td>i(i+1)/2+j</td>
+</tr>
+<tr>
+<td>下三角不含对角</td>
+<td>i&gt;j</td>
+<td>i(i−1)/2+j</td>
+</tr>
+<tr>
+<td>上三角含对角</td>
+<td>i≤j</td>
+<td>in−i(i−1)/2+(j−i)</td>
+</tr>
+<tr>
+<td>上三角不含对角</td>
+<td>i&lt;j</td>
+<td>i(n−1)−i(i−1)/2+(j−i−1)</td>
+</tr>
+</tbody></table></div>
+<p>上三角首行 n 项，第二行 n−1 项，所以前 i 行是 in−i(i−1)/2。按列存下三角时交换 i,j 再套上三角的按行公式。<strong>三角矩阵不必对称</strong>，若另半边是同一常数且需保留它，只需另加一个公共槽，不能把坐标翻过去当镜像。</p>
+<p>三对角矩阵只有 |i−j|≤1 的带，n≥2 时行长 2,3,…,3,2，共 3n−2。0 起按行，内部第 i 行前共 2+3(i−1) 项，行内偏移 j−(i−1)，相加得 2i+j，首尾行也成立。带外先返回 0，不能照套。</p>
+<details class="quiz"><summary>5 阶对称矩阵改存上三角，0 起按行，A[4,1] 的偏移是多少？</summary><div class="answer"><p>映到 (1,4)，前面第 0 行 5 项，本行从列 1 开始，列 4 前面 3 项，所以是 8。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="sparse" data-kind="基" data-num="12.2">
+   <div class="tagline"><span class="tag">基础</span><span>12.2</span><a href="#sparse" aria-label="定位本节">#</a></div>
+   <h2>稀疏矩阵 · 三元组、CSR 与转置</h2><div class="ref">第 12 章 p.19–26</div>
+   <div class="lesson"><p>矩阵中绝大多数元素为 0 时，存下非零值及其坐标可能更省。规则分布的特殊矩阵可以直接算位置，任意分布的稀疏矩阵还得记录位置。</p>
+<pre><code class="language-text">A =  0  5  0  8
+     0  0  0  0
+     3  0  7  0
+</code></pre>
+<p><strong>三元组</strong>按行、列排序写 (0,1,5)、(0,3,8)、(2,0,3)、(2,2,7)，另记行数 3、列数 4、非零数 4。若坐标和值都占 4 B，完整数组用 48 B，三元组光数据就要 48 B，这个小例子并不省。一般有 t 个非零项，同宽且忽略表头时需 3t&lt;mn 才划算。</p>
+<p><strong>CSR</strong> 把相同行号合在一起。val=[5,8,3,7]，col=[1,3,0,2]，rowPtr=[0,2,2,4]。第 i 行在 [rowPtr[i],rowPtr[i+1])，末项一定是非零数，两指针相等说明该行全 0。查 A[2,2]，只在下标 2、3 中找列号 2，得到 7。</p>
+<h3>转置与乘法怎么按非零项做</h3>
+<p>转置先交换行列，但交换后可能不再按新行有序。快速转置先数每一旧列有几项，本例为 [1,1,1,1]。前缀累加得每个新行的起始位置 [0,1,2,3]。顺扫旧三元组，把 (i,j,v) 放到新表 next[j]，写成 (j,i,v)，再令 next[j] 加一。最后得到 (0,2,3)、(1,0,5)、(2,2,7)、(3,0,8)。时间 O(列数+t)。</p>
+<p>矩阵乘法 C[i,j]=Σₖ A[i,k]B[k,j]。对每个非零 A[i,k]，只取 B 第 k 行的非零项 B[k,j]，把乘积加进 C[i,j]。例如 A 第一行是 5 倍 B 第 1 行加 8 倍 B 第 3 行。若题目改给 B 的列索引，可让 A 的行与 B 的列按共同下标 k 做双指针匹配。</p>
+<details class="quiz"><summary>CSR 的 rowPtr 长度为什么要多 1？最后一行为空时末两项怎样？</summary><div class="answer"><p>行 i 的结尾要靠下一项给出。末尾额外放总非零数，最后一行为空时末两项相同。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="glist" data-kind="★" data-num="12.3">
+   <div class="tagline"><span class="tag">★ 重点</span><span>12.3</span><a href="#glist" aria-label="定位本节">#</a></div>
+   <h2>广义表 · 读括号、画引用、取表头表尾</h2><div class="ref">第 12 章 p.27–39，旧卷二·7</div>
+   <div class="lesson"><p>普通表里每个位置放一个原子，广义表允许一个位置本身又是一张表。先只看最外层逗号。例如 P=(a,(b,c),(),d) 有 <strong>4 个直接元素</strong>。第二个元素是 (b,c) 这整张子表，第三个元素是空表，依然占一个位置。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>结果</th>
+<th>易错点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Head(P)</td>
+<td>a</td>
+<td>取一个元素，可能是原子也可能是表</td>
+</tr>
+<tr>
+<td>Tail(P)</td>
+<td>((b,c),(),d)</td>
+<td>去掉第一个元素，剩下的仍包一层括号</td>
+</tr>
+<tr>
+<td>Head(Tail(P))</td>
+<td>(b,c)</td>
+<td>只到第二个元素，尚未进入子表</td>
+</tr>
+<tr>
+<td>Tail((d))</td>
+<td>()</td>
+<td>单元素表的尾为空表</td>
+</tr>
+<tr>
+<td>Head(())</td>
+<td>无定义</td>
+<td>空表没有第一个元素</td>
+</tr>
+</tbody></table></div>
+<p>想取 c，先做 X=Head(Tail(P)) 得 (b,c)，再 Head(Tail(X)) 得 c。<strong>先定位第几个，再决定要不要再进一层</strong>。第 k 个元素从 1 起，用 k−1 次 Tail 和 1 次 Head。</p>
+<h3>长度、深度与图形</h3>
+<p>原子深度记 0，空表深度记 1，非空表深度是 1+所有直接元素中最大的深度。例子中 P 的深度为 2；((())) 只有一个直接元素，深度却是 3。遇到命名子表，要看沿引用展开以后的层数。</p>
+<ul>
+<li><strong>纯表</strong>像树，从根到一个元素的路径唯一。</li>
+<li><strong>再入表</strong>允许共享。若 X=(b,c)，Y=(X,a,X)，两个 X 画两条箭头到同一张子表，深度仍是 2。按出现次数输出时读作 b c a b c。</li>
+<li><strong>循环表</strong>存在可达回路，例如 Z=(a,Z)，沿子表不断回到自己，展开深度无穷。仅仅有两个同名引用不代表有环。</li>
+</ul>
+<h3>按讲义链式结构画一遍</h3>
+<pre><code class="language-text">Y  头 → [子表指针] → [原子 a] → [子表指针] → NIL
+             │                        │
+             └─────────┬──────────────┘
+                       ↓
+X                     头 → [原子 b] → [原子 c] → NIL
+</code></pre>
+<p>结点 tag=0 存原子，tag=1 存子表指针 sublist，next 走向同层的下一个。带头结点时 tag=−1，头不算元素，可记引用数，便于维护共享。引用计数直接处理环时会遇到彼此引用不归零的问题。</p>
+<h3>周游的第一句要问「同一张表要走几次」</h3>
+<pre><code class="language-text">walk(L):
+    若 L 已在当前递归路径上，报告循环并停止这一支
+    把 L 加入当前路径
+    p ← L 的第一个元素
+    while p 非空:
+        若 p 存原子: 输出它的值
+        否则: walk(p.sublist)
+        p ← p.next
+    从当前路径移除 L
+</code></pre>
+<p>若题目要每个物理结点只访问一次，用全局 visited，访问后不撤销。若按展开顺序数原子，用上面的路径集合，退出时撤销。求有限深度可再记每张子表已算好的深度。无环共享图按结点记忆化可做到 O(结点+边)，按出现次数完整展开有可能远大于图本身。</p>
+<details class="quiz"><summary>Y=(X,X)，X=(a,())。Y 的长度、深度、展开后原子个数分别是多少？</summary><div class="answer"><p>Y 有 2 个直接元素，X 深度 2，Y 深度 3。每次走 X 输出一个 a，按出现次数计 2 个，按共享的原子结点计只有 1 个。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="trie" data-kind="基" data-num="12.4">
+   <div class="tagline"><span class="tag">基础</span><span>12.4</span><a href="#trie" aria-label="定位本节">#</a></div>
+   <h2>Trie 和 Patricia · 认得路径就够了</h2><div class="ref">第 12 章 p.58–68，作业 12 第 1 题，大纲标明只做了解</div>
+   <div class="lesson"><p>Trie 字符树让共享前缀的词走同一条路。每条边取下一个字符，end 表示恰在此处有词结束，pass 表示经过这里的单词数，包含在这里结束的。以 he、her、hers、his、she、shed 为例，星号表示词尾。</p>
+<pre><code class="language-text">根
+├─ h(4)
+│  ├─ e(3)* ─ r(2)* ─ s(1)*
+│  └─ i(1)  ─ s(1)*
+└─ s(2) ─ h(2) ─ e(2)* ─ d(1)*
+</code></pre>
+<p>hi 路径存在，但没有 end，所以只能说有此前缀。he 的 pass 是 3。查 hero 的最长已存前缀时，一路记住最后遇见的词尾，到 o 走不通，返回 her。删除 he 清掉相应 end、减路径 pass，仍要保留通往 her 的分支。固定字符集且孩子可直接索引时，查长 L 的词用 O(L)，代价是空指针可能很多。</p>
+<p><strong>二叉 Trie</strong> 每次按一个二进制位走左 0、右 1。Patricia 压掉只有一个孩子的分支点，改记「下次要比哪一位」。例如 40=101000、41=101001，区分它们只需末位。若一个被跳过的位不同，43=101011 也可能走到 41，所以<strong>到叶子还要核对完整关键码</strong>。</p>
+<details class="quiz"><summary>六个不同的键全部在叶子，压缩后每个内部结点都恰有两个孩子，有几个内部结点？</summary><div class="answer"><p>5 个。设内部结点数 I，总边数既是 2I 又是 I+6−1，解得 I=5。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="obst" data-kind="基" data-num="12.5">
+   <div class="tagline"><span class="tag">基础</span><span>12.5</span><a href="#obst" aria-label="定位本节">#</a></div>
+   <h2>最佳二叉搜索树 · 让常查的路径更短</h2><div class="ref">第 12 章 p.75–91</div>
+   <div class="lesson"><p>BST 的中序已经固定，根可以选不同的键。<strong>最佳</strong>指在给定检索频率下平均代价最低，和最高的那条路径多长是两个问题。根深度 0，命中内部键的比较数是深度加 1。失败走到外部空结点，比较数就是该空结点深度。</p>
+<p>举例，三个有序键 A&lt;B&lt;C 的成功概率是 0.8、0.1、0.1，不考虑失败。以 B 为根，平均 0.8×2+0.1×1+0.1×2=1.9。换 A 为根、右孩子 B、B 右孩子 C，平均 0.8×1+0.1×2+0.1×3=1.3。后一棵更高，但更合算。</p>
+<h3>为什么可以用区间动态规划</h3>
+<p>根若选第 r 个键，左边较小键和右边较大键分别构成两个连续区间。若其中一边有代价更小的合法子树，替换进去会让整树更好，所以两边也必须最优。</p>
+<p>按讲义用 C(i,j) 表示键 i+1 到 j 的最小<strong>加权比较总数</strong>，p 是各键命中频率，q 是各间隙失败频率。空区间 C(i,i)=0，因为到空指针不再比键。W(i,j) 为 pᵢ₊₁ 到 pⱼ 与 qᵢ 到 qⱼ 的权重和。</p>
+<pre><code class="language-text">C(i,j) = W(i,j) + min { C(i,r−1) + C(r,j) }    i &lt; r ≤ j
+</code></pre>
+<p>W 代表区间里每次查询都要先和根比一次。按区间从短到长填表，记住最小值对应的 r 就能还原树。权重若未归一，将最小加权比较总数除以总频率，即 <strong>ASL=C(0,n)/W(0,n)</strong>。</p>
+<details class="quiz"><summary>可不可以每次直接挑最高频的键做根？</summary><div class="answer"><p>不能保证最优。三个键频率为 4、3、3，最高频 A 做根的最好总成本是 4+6+9=19；B 做根为 8+3+6=17。左右区间的整体成本也会改变。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="avl" data-kind="★" data-num="12.6">
+   <div class="tagline"><span class="tag">★ 重点</span><span>12.6</span><a href="#avl" aria-label="定位本节">#</a></div>
+   <h2>AVL · 从插入点向上找第一个失衡结点</h2><div class="ref">第 12 章 p.92–124，作业 12 第 2 题</div>
+   <div class="lesson"><p>AVL 是每个结点的左右子树高度差都不超过 1 的 BST。沿用本学期作业，<strong>空树高 0，单点高 1，bf=右高−左高</strong>。负数左重，正数右重。讲义 p.93 的最少结点例子按边计高，单点是 0。先把题设高度换成同一单位，再比公式。</p>
+<h3>旋转只改变父子关系，不能改变中序</h3>
+<p>右旋 z 时把左孩子 y 提起来。y 原来的右子树 B 比 y 大、比 z 小，恰好接到 z 左边。左旋就是逆动作。若 z 上面还有父亲，要把原先指向 z 的指针改向 y。</p>
+<pre><code class="language-text">          z                 y
+         / \   右旋 z       / \
+        y   C  ─────→      A   z
+       / \     ←─────         / \
+      A   B     左旋 y         B   C
+
+两边中序都是 A, y, B, z, C
+</code></pre>
+<h3>四种失衡只看两步</h3>
+<p>像普通 BST 一样插到空位，沿路径从下往上更新高度。遇到<strong>第一个</strong> |bf|=2 的结点 z，从 z 朝新点走两步得到两个字母。它们描述的是走向，旋转时要把重的那侧提起来。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>插入例</th>
+<th>怎么做</th>
+<th>最后局部根</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>LL</td>
+<td>30,20,10</td>
+<td>右旋 30</td>
+<td>20</td>
+</tr>
+<tr>
+<td>RR</td>
+<td>10,20,30</td>
+<td>左旋 10</td>
+<td>20</td>
+</tr>
+<tr>
+<td>LR</td>
+<td>30,10,20</td>
+<td>左旋 10，再右旋 30</td>
+<td>20</td>
+</tr>
+<tr>
+<td>RL</td>
+<td>10,30,20</td>
+<td>右旋 30，再左旋 10</td>
+<td>20</td>
+</tr>
+</tbody></table></div>
+<div class="demo" data-demo="avl"></div>
+<h3>一道把四种类型都用到的插入题</h3>
+<p>顺序为 40,20,10,25,30,22,50,60。用 根(左,右) 写局部树，空位写 ·。每次调整保留中序，更低的子树也要接回去。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>刚插入</th>
+<th>最近的失衡点与方向</th>
+<th>调整后整树</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>40、20</td>
+<td>无</td>
+<td>40(20,·)</td>
+</tr>
+<tr>
+<td>10</td>
+<td>40，LL</td>
+<td>20(10,40)</td>
+</tr>
+<tr>
+<td>25</td>
+<td>无</td>
+<td>20(10,40(25,·))</td>
+</tr>
+<tr>
+<td>30</td>
+<td>40，LR</td>
+<td>20(10,30(25,40))</td>
+</tr>
+<tr>
+<td>22</td>
+<td>20，RL</td>
+<td>25(20(10,22),30(·,40))</td>
+</tr>
+<tr>
+<td>50</td>
+<td>30，RR</td>
+<td>25(20(10,22),40(30,50))</td>
+</tr>
+<tr>
+<td>60</td>
+<td>无</td>
+<td>25(20(10,22),40(30,50(·,60)))</td>
+</tr>
+</tbody></table></div>
+<p>最终根 25 的左子树高 2，右子树高 3，bf=+1。40 与 50 也为 +1，其他点为 0。插入时第一次修好失衡子树就能恢复到插入前高度，祖先不会因这次插入再失衡。因此至多一次重构，可能由两次单旋组成。<strong>大纲不考 AVL 删除算法</strong>，要记删除可能让子树继续变矮，导致多处祖先都要修。</p>
+<h3>高度题从最瘦的形状推</h3>
+<p>设 N(h) 是高 h 的 AVL 最少实结点数。一侧至少 h−1，另一侧为尽量省结点取 h−2。N(0)=0，N(1)=1，N(h)=1+N(h−1)+N(h−2)。高度 1 至 6 对应 1、2、4、7、12、20。它像 Fibonacci 一样指数增长，反过来高度为 O(log n)。20 个点最矮需要 5 层，因为 4 层至多 15 个；最高 6 层，因为 7 层至少 33 个。</p>
+<details class="quiz"><summary>插入方向是左、右、右，最近失衡点为 z，应叫哪一种？要做三次旋转吗？</summary><div class="answer"><p>只看从 z 开始的前两步，是 LR。先左旋 z 的左孩子，再右旋 z，第三步不决定类型。还要检查新点是否真是从 z 的这条路径插入。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="splay" data-kind="★" data-num="12.7">
+   <div class="tagline"><span class="tag">★ 重点</span><span>12.7</span><a href="#splay" aria-label="定位本节">#</a></div>
+   <h2>伸展树与半伸展 · 看当前点、父亲和祖父</h2><div class="ref">第 12 章 p.125–143、152–158，作业 12 第 3 题</div>
+   <div class="lesson"><p>伸展树 Splay 仍然遵守 BST 的中序次序。访问或插入 x 后，把 x 逐步旋到根，常被访问的点因此有机会靠近根。没有额外的平衡因子或颜色。<strong>每次访问都可能改树形</strong>，第二问要从上一问的结果接着做。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>名字</th>
+<th>动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>x 已在根</td>
+<td>完成</td>
+<td>不动</td>
+</tr>
+<tr>
+<td>父 y 是根</td>
+<td>单旋 Zig</td>
+<td>x 在左就右旋 y，在右就左旋 y</td>
+</tr>
+<tr>
+<td>x、y 都是左孩子或都是右孩子</td>
+<td>一字形 Zig-Zig</td>
+<td>先围绕祖父 z 把 y 提上去，再围绕 y 把 x 提上去</td>
+</tr>
+<tr>
+<td>x、y 一左一右</td>
+<td>之字形 Zig-Zag</td>
+<td>先围绕 y 把 x 提上去，再围绕 z 把 x 提上去</td>
+</tr>
+</tbody></table></div>
+<h3>比较两种双旋</h3>
+<pre><code class="language-text">一字形，x 在 y 左，y 在 z 左
+      z                y               x
+     / \              / \             / \
+    y   D     →      x   z     →     A   y
+   / \              / \ / \             / \
+  x   C            A  B C  D           B   z
+ / \                                      / \
+A   B                                    C   D
+
+之字形，x 在 y 右，y 在 z 左
+      z                z                 x
+     / \              / \               / \
+    y   D     →      x   D      →      y   z
+   / \              / \               / \ / \
+  A   x            y   C             A  B C  D
+     / \          / \
+    B   C        A   B
+</code></pre>
+<div class="demo" data-demo="splay"></div>
+<p><strong>同一条链 30→20→10</strong>。AVL 插入 10 后只需让 20 当根。标准 Splay 访问 10 要旋两下，最后 10 为根、20 是右孩子、30 是 20 的右孩子。若先提 10 再提 10，会得到 10 的右孩子 30、30 左挂 20，这是另一个结果。</p>
+<p><strong>讲义的半伸展</strong>在一字形情形只做第一下，先让父亲 y 上来，下一轮从 y 继续，而不是继续追原来的 x。上图第一行中间的树就是这一步结果。之字形沿用双旋。若数据只存在外部叶，讲义 p.155 从被访问叶的内部父结点开始调整。题目若自定义变种，按给定的当前点更新规则。</p>
+<h3>插入与复杂度</h3>
+<p>插 25 到根 30、左孩子 20 的树。按 BST 比较，25 进入 20 的右边。它与父亲方向相反，左旋 20 后右旋 30，成为 25(20,30)。若还没到根，重新观察此刻的父和祖父。按讲义的普通按键删除，先按 BST 删除，再伸展相应父结点。下节删整个区间要用另一种接口。</p>
+<p>一次访问一条长链可能花 Θ(n)，从空树开始的一串正常操作均摊 O(log n)。均摊允许某一次很慢，和对随机输入取期望是不同概念。想保证每次都对数级可用 AVL 或红黑树。需要按访问调整或做序列区间操作时，伸展树特别方便。</p>
+<details class="quiz"><summary>对 7→6→5→4→3→2→1 的纯左链访问 1，标准伸展每轮围绕谁旋？</summary><div class="answer"><p>依次对 (3,2)、(5,4)、(7,6) 做两次右旋。最后根 1，右为 6，6 的左右为 4、7，4 的左右为 2、5，2 的右为 3。按层计高 5。每次只把 1 提一层会得到根 1、右孩子 7、7 下仍是到 2 的左链，高 7。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="range" data-kind="★" data-num="12.8">
+   <div class="tagline"><span class="tag">★ 重点</span><span>12.8</span><a href="#range" aria-label="定位本节">#</a></div>
+   <h2>Splay 区间操作 · 两个边界把中间夹出来</h2><div class="ref">第 12 章 p.144–151，旧 PPT 第 12 章 p.136–139，旧卷四·2</div>
+   <div class="lesson"><p>字符串会增删，若结点永久写死「第 5 个」，前面一删它就过期。把字符按<strong>中序</strong>放进树，每个结点维护 size=左子树大小+右子树大小+1，空树 size=0。所谓第几个由当前位置决定，这叫隐式按秩维护序列。</p>
+<h3>先会找第 k 个</h3>
+<p>按 1 起的秩，设左子树有 s 个结点。若 k=s+1，就是当前根；k≤s 就向左，k 不变；否则向右，把 k 减去 s+1。若存在待翻转标记，要先下传再判断左右。旋转后先更新降下去的旧根，再更新升上来的新根。</p>
+<h3>从插入一个键到插入一段字符</h3>
+<p>按键插入和按位置插入先分清。普通伸展搜索树按键比较，小往左、大往右，找到空位挂上新叶 x，再伸展 x 到根。若题目禁止重复，遇已有键就伸展已有点并结束。序列伸展树则用中序的第几个来确定位置，不按字符大小排。下面是将 x 提到指定祖先 f 正下方的通用写法，f 为空时提到根。rotate(v) 表示<strong>把 v 提过父亲一层</strong>，v 是左孩子时对父亲右旋，反之左旋。</p>
+<pre><code class="language-text">Splay(x,f):
+    将从根到 x 的路径上的待翻转标记自上而下传完
+    while parent[x] != f:
+        y ← parent[x]
+        z ← parent[y]
+        if z != f:
+            if (x 是 y 的左孩子) == (y 是 z 的左孩子):
+                rotate(y)        # 同侧，先提父亲
+            else:
+                rotate(x)        # 异侧，先提自己
+        rotate(x)
+    if f 为空: root ← x
+</code></pre>
+<p>手算 rotate 时把祖父原来指向父亲的指针也改好。父指针、两边的孩子指针都要对应。上面假定 f 是 x 的严格祖先或空，x 是实际存在的结点。</p>
+<h3>为什么需要前驱和后继</h3>
+<p>在字符串首尾各加一个不参与答案的哨兵。<strong>真实位置和整棵树里的秩要分开写</strong>。下面要把 abcdef 中按 1 起的 [2,4] 也就是 bcd 取出来。</p>
+<pre><code class="language-text">中序         左哨兵   a   b   c   d   e   f   右哨兵
+整树秩          1     2   3   4   5   6   7     8
+真实位置              1   2   3   4   5   6
+</code></pre>
+<p>真实区间 [l,r] 的前一项在整树秩 l，后一项在秩 r+2。先把 a 旋为根，再把 e 旋为 a 的右孩子，第二次必须<strong>停在 a 下方</strong>。因为中序不变，严格夹在 a、e 之间的全部结点恰是 e 的左子树。</p>
+<pre><code class="language-text">                 a  ← 前驱 L
+                / \
+           左哨兵   e  ← 后继 R
+                  / \
+                bcd  f 与右哨兵
+                 ↑
+             整棵目标子树
+</code></pre>
+<ul>
+<li><strong>删除</strong>。断开 R.left，按题设回收目标子树，更新 R、L 的 size，得到 aef。若逐个释放 k 个结点，另有 Θ(k) 的费用。</li>
+<li><strong>翻转</strong>。把目标根的左右孩子交换，rev 标志异或 1，得到逻辑序列 adcbef。以后向下走时把同样操作传给两个孩子，清掉当前标记。只交换一次左右而不处理子树内部不能完成中序逆转。</li>
+<li><strong>插入</strong>。在第 p 个字符之后插一段，p=0 表示最前。找整树秩 p+1 和 p+2 两个相邻边界，分别旋到根和根右，把新段按中序建成的树接到右边界的空左孩子，再向上更新。</li>
+<li><strong>求和等聚合</strong>。每个结点额外记子树总和。隔离后读目标根的 sum，像维护 size 那样在旋转后更新。</li>
+</ul>
+<div class="demo" data-demo="range"></div>
+<h3>懒标记怎样下传</h3>
+<p>把一段序列的中序写成「左段、根、右段」。逆序结果应为「逆右段、根、逆左段」。所以只把两棵子树换位还差各自内部的逆序。下列 apply 先完成当前层，rev 记下孩子们尚未完成的部分，连续翻两次会互相抵消。</p>
+<pre><code class="language-text">apply(x):
+    若 x 为空: 返回
+    swap(x.left, x.right)
+    x.rev ← not x.rev
+
+push(x):
+    若 x 非空且 x.rev:
+        apply(x.left)
+        apply(x.right)
+        x.rev ← false
+
+expose(l,r):                    # 真实位置从 1 起
+    L ← kth(l)
+    Splay(L,NIL)
+    R ← kth(r+2)
+    Splay(R,L)
+    返回 (L,R,R.left)
+</code></pre>
+<p>两次选秩并伸展的摊还代价为 O(log n)。若题目用 <strong>0 起</strong>真实下标 [m,n]，先换成 1 起 [m+1,n+1]，两个整树秩就是 m+1 和 n+3。若没有哨兵或 kth 从 0 起，公式会变，最保险是先写一行带哨兵的字符。</p>
+<details class="quiz"><summary>翻转讲义例子 1 到 10 的第 4 至 8 项，前后边界的值、整树秩和结果各是什么？</summary><div class="answer"><p>前驱值 3，后继值 9。带两个哨兵后它们的秩为 4 和 10。翻转结果为 1 2 3 8 7 6 5 4 9 10。边界本身未被翻转。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#index">←　索引技术</a>
+  <a href="#past1">下一章　2021–22 逐题复盘 →</a></nav></article><article data-ch="paper" data-name="2021–22 逐题复盘">
+  <div class="intro "><div class="eyebrow">PRACTICE　/　17</div><h1>2021–22 逐题复盘</h1><p>17 道题，先独立做，再展开推导。题号对应原卷 PDF 第 2–5 页。</p></div>
+  <section id="past1" data-kind="练" data-num="1">
+   <div class="tagline"><span class="tag">真题</span><span>01</span><a href="#past1" aria-label="定位本节">#</a></div>
+   <h2>一 · 选择与填空的七个判断</h2><div class="ref">2021–22 期末卷 PDF p.2，题面按考点转述</div>
+   <div class="lesson"><p>请配合手里的原卷作答。先独立写，再展开对应小题看推导。此处是<strong>自行推导的参考解法</strong>，不代表官方答案，也不把旧卷题量、分值当作今年的安排。原 PDF 第一页为说明，实际习题从第二页起。</p>
+<details class="quiz"><summary>一·1　a 在最前，b、c、d 汇到 e，再从 e 指向 f、g。共有多少种拓扑序？</summary><div class="answer"><p>a 之后 b、c、d 任意排列，有 3!=6 种。全齐以后才能放 e。最后 f、g 可交换，共 6×2=<strong>12</strong> 种。只有这几层之间有完全的先后限制，才能直接乘阶乘。遇到部分依赖就用<a href="#topo">逐层试零入度点</a>。</p>
+</div></details>
+<details class="quiz"><summary>一·2　稠密图的 DFS、消除负边、堆优化与生成树，原题哪些说法错误？</summary><div class="answer"><p>按本课的二叉堆和常规复杂度比较，选 <strong>B、C</strong>。</p>
+<ul>
+<li>A 说稠密图邻接表未必更快，成立。m 同阶于 n² 时两种存储的完整 DFS 同阶。</li>
+<li>B 的统一加常数会按边数给不同路径加上不同代价。例 s→a 为 2，s→b 为 5，b→a 为 −4。原来绕路 1 更短，每边加 4 后直达 6、绕路 9，优劣反转。</li>
+<li>C 说稠密图中用堆复杂度更低，错误。扫描为 O(n²)，二叉堆标准上界 O((n+m)log n)，不能得出更低。</li>
+<li>D 的经典搭配成立，Kruskal 适合稀疏图，矩阵 Prim 适合稠密图。</li>
+</ul>
+</div></details>
+<details class="quiz"><summary>一·3　对 98,36,−9,0,47,23,1,8,10,7 使用增量 4、2、1。调用次数和第一趟结果是什么？</summary><div class="answer"><p>课件外层每个增量再循环组号，按组调用 4+2+1=<strong>7 次</strong>，共 3 趟。第一趟把四个子序列排好后填回各自下标。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>原数</th>
+<th>组内有序后</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0,4,8</td>
+<td>98,47,10</td>
+<td>10,47,98</td>
+</tr>
+<tr>
+<td>1,5,9</td>
+<td>36,23,7</td>
+<td>7,23,36</td>
+</tr>
+<tr>
+<td>2,6</td>
+<td>−9,1</td>
+<td>−9,1</td>
+</tr>
+<tr>
+<td>3,7</td>
+<td>0,8</td>
+<td>0,8</td>
+</tr>
+</tbody></table></div>
+<p>第一趟 <strong>10,7,−9,0,47,23,1,8,98,36</strong>。第二趟 −9,0,1,7,10,8,47,23,98,36。第三趟 −9,0,1,7,8,10,23,36,47,98。</p>
+</div></details>
+<details class="quiz"><summary>一·4　冒泡、插入、快排、Shell、基数、堆排中哪些通常不稳定？</summary><div class="answer"><p><strong>C、D、F</strong>，即快速排序、希尔排序、堆排序。相邻严格逆序才换的冒泡和直接插入是稳定的；基数按稳定分配收集来判断。直接选择虽然也常不稳定，但没在此题选项中。</p>
+</div></details>
+<details class="quiz"><summary>一·5　250 条记录，工作区 25 条，用最小堆置换选择。严格降序和严格升序各得多少串？</summary><div class="answer"><p>降序时每补一项都要冻结，250/25=<strong>10 串</strong>。升序每次都能接到当前串，<strong>1 串</strong>。平均约 2M 是随机输入的估计。</p>
+</div></details>
+<details class="quiz"><summary>一·6　25,000 条记录，块长 1024 B，索引项 8 B。二级索引一共占多少块？</summary><div class="answer"><p>按讲义第 11 章 p.14 的一级稠密、二级每个一级块一项。容量 1024/8=128。一级 ⌈25000/128⌉=196 块，二级 ⌈196/128⌉=2 块。合 <strong>198 块</strong>，没有再为这 2 块加第三级。</p>
+</div></details>
+<details class="quiz"><summary>一·7　64 阶对称矩阵，0 起按行存下三角含主对角线。多长？A[21,20] 在哪里？</summary><div class="answer"><p>长度 64×65/2=<strong>2080</strong>。第 21 行之前有 1 到 21 项的各行，共 21×22/2=231。列 20 前面再放 20 项，所以是 <strong>T[251]</strong>，即第 252 个位置。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="past2" data-kind="练" data-num="2">
+   <div class="tagline"><span class="tag">真题</span><span>02</span><a href="#past2" aria-label="定位本节">#</a></div>
+   <h2>二 · 图、Top K、散列与 B 树</h2><div class="ref">2021–22 期末卷 PDF p.3，二·1–4</div>
+   <div class="lesson"><details class="quiz"><summary>二·1　有向带权图从 0 起做 BFS，求后序区间。区间包含是否足以推出可达？</summary><div class="answer"><p>权只用于给树边加注，BFS 不按权挑点。0 先发现 1、3。出队 1 时发现 2、4。出队 3 时 1、4 已经发现，所以不再画边。出队顺序 0,1,3,2,4。</p>
+<pre><code class="language-text">             0
+        3 ↙     ↘ 9
+         1       3
+    18 ↙   ↘ 4
+      2     4
+</code></pre>
+<p>按图从左到右做后序得 2,4,1,3,0，从 1 编号。每个点的区间是「其子树内最小编号，到它自己的编号」。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>点</th>
+<th>0</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>区间</td>
+<td>[1,5]</td>
+<td>[1,3]</td>
+<td>[1,1]</td>
+<td>[4,4]</td>
+<td>[2,2]</td>
+</tr>
+</tbody></table></div>
+<p><strong>充分</strong>。后序遍历会连续地走完一棵子树再离开，所以 Iᵤ 包含 Iᵥ 且 u≠v 时，v 是 u 的后代。沿 BFS 树的有向发现边就能从 u 到 v。<strong>并非必要</strong>，原图有 2→3，两个区间却不包含。不要把反例拿去否定充分性。</p>
+</div></details>
+<details class="quiz"><summary>二·2　10,000 个数中要排好最大的 10 个。用提前停止的非递归排序和建堆分别怎样数比较？</summary><div class="answer"><p><strong>按基础排序题的常见口径</strong>，用直接选择，每趟从剩余数中找最大放到前端。做完 10 趟即可停。第 i 趟比较 n−i 次，总数 kn−k(k+1)/2=<strong>99,945</strong>。从相应方向冒泡 10 趟的最坏比较数也相同。</p>
+<p>原题说「比较次数最小」，没有明确限定候选算法。上面的数只对应逐趟扫描，不能当作所有非递归算法的最小值。若允许复用锦标赛树，初建 n−1 次，已输出第一个最大值，之后只需再选 k−1 次。平衡比赛树每次至多 ⌈log₂n⌉ 层比较，可给出 <strong>9999+9×14=10125</strong> 的安全上界。这说明为何必须把假设写出来，也没有证明该上界是精确最优值。</p>
+<p><strong>建最大堆并 pop 10 次</strong>。采用自底向上建堆。1 起下标 i 的子树最多下行 ⌊log₂(n/i)⌋ 层，每层至多两次键比较。删除第 j 个最大值后堆长 n−j。于是一个可推导的比较上界为</p>
+<pre><code class="language-text">2 Σ(i=1..⌊n/2⌋) ⌊log₂(n/i)⌋ + 2 Σ(j=1..k) ⌊log₂(n−j)⌋
+≤ 19990 + 260 = 20250      （本题代入）
+</code></pre>
+<p>这给出 O(n+k log n)。若题目指定逐项插入建堆，则须另算。</p>
+<p><strong>进阶核对 · 常规下筛的精确最坏值。</strong> 假定先在存在的孩子中挑大者，再拿它和父项比，单孩子只比较一次，不计下标判断。上式 20,250 是方便的上界。按这个实现，实际最大是 <strong>19,986+260=20,246</strong>。</p>
+<ul>
+<li>建堆时每个点的最大下行层数之和为 ⌊10000/2⌋+⌊10000/4⌋+…=9,995。若每层都比较两次就是 19,990。</li>
+<li>但 5000 只有左孩子 10000。从 5000、2500、1250、625 四个起点向下走到最深处，都只能走到 10000，最后一级少比一次。其他起点都可选一条完整的最深路径。因此建堆最多 19,990−4=19,986。后续十次删除的堆高都允许下行 13 层，每次至多 26 次。</li>
+<li>两部分可同时取到。一个可复算的构造是先画一个 1 起最大堆，让根、下标 2、下标 4 的整棵子树优先获得从大到小的键，组内按下标递增分配，再把其余键也按下标递增分配。然后逆向还原建堆输入，按 i=1 到 5000，把 i 到其最左最深叶的路径末项提到 i，其余沿路下移一格。正向建堆会逐步复原这些路径。对此构造逐次模拟，建堆 19,986 次，之后十次取顶各 26 次。</li>
+</ul>
+</div></details>
+<details class="quiz"><summary>二·3　按 (5k) mod 7 散列，装填因子 0.7，二次探测。成功与失败 ASL 的分母各是什么？</summary><div class="answer"><p>七个键，所以 M=7/0.7=10。基地址按 7 取余，冲突后按表长 10 回绕。课件第 10 章 p.80 按 +1,−1,+4,−4,+9,−9… 相对<strong>原基址</strong>探测。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>键</th>
+<th>7</th>
+<th>8</th>
+<th>30</th>
+<th>11</th>
+<th>18</th>
+<th>9</th>
+<th>14</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>经过的槽</td>
+<td>0</td>
+<td>5</td>
+<td>3</td>
+<td>6</td>
+<td>6→7</td>
+<td>3→4</td>
+<td>0→1</td>
+</tr>
+</tbody></table></div>
+<pre><code class="language-text">槽号       0   1   2   3   4   5   6   7   8   9
+记录       7  14   ·  30   9   8  11  18   ·   ·
+</code></pre>
+<p>成功按有效键，ASL=(4×1+3×2)/7=<strong>10/7</strong>。失败按 0 到 6 的七个等概率基地址，包含最终空槽。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>起点</th>
+<th>探测至空的全过程</th>
+<th>次数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>0,1,9</td>
+<td>3</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1,2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>2</td>
+<td>1</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3,4,2</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>4,5,3,8</td>
+<td>4</td>
+</tr>
+<tr>
+<td>5</td>
+<td>5,6,4,9</td>
+<td>4</td>
+</tr>
+<tr>
+<td>6</td>
+<td>6,7,5,0,2</td>
+<td>5</td>
+</tr>
+</tbody></table></div>
+<p>故失败 ASL=<strong>22/7</strong>。若另有题目明示 10 个物理槽等概率作为起点，则还要计 7、8、9 的 2、1、1 次，才会变成 26/10。本题 h 的实际值域只有前 7 个。</p>
+</div></details>
+<details class="quiz"><summary>二·4　n 个键的 m 阶 B 树，一次检索最多、最少涉及多少个结点？</summary><div class="answer"><p>先说按实结点计数，树非空，无缓存。令 t=⌈m/2⌉，h 为层数。最稀时根 1 键，第二层起至少 2、2t、2t²… 个结点，各 t−1 键，合计 2t^(h−1)−1≤n。故最深至多 <strong>1+⌊logₜ((n+1)/2)⌋</strong> 个结点。</p>
+<p>若问一次成功检索，最少命中根，<strong>1 个</strong>。若指必须下到叶子的路径最短能有几层，则满树至多 mʰ−1 个键，推出至少 <strong>⌈logₘ(n+1)⌉</strong> 层。把两个口径同时交代，就不会把树高和一次提前命中混淆。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="past3" data-kind="练" data-num="3">
+   <div class="tagline"><span class="tag">真题</span><span>03</span><a href="#past3" aria-label="定位本节">#</a></div>
+   <h2>二 · 红黑树、AVL 与循环广义表</h2><div class="ref">2021–22 期末卷 PDF p.3–4，二·5–7</div>
+   <div class="lesson"><details class="quiz"><summary>二·5　依次插入 13、11、3、7、5、2、10、9，逐步画红黑树。</summary><div class="answer"><p>原题用黑圆、红方。下方逐步图用圆形黑点和方形红点，并在文字中保留 B、R 标识，· 是空。每次先画插入位置，再按父和叔判断。</p>
+<div class="demo" data-demo="rbpaper"></div>
+<pre><code class="language-text">13   13B
+11   13B(11R,·)
+ 3   11B(3R,13R)
+ 7   11B(3B(·,7R),13B)
+ 5   11B(5B(3R,7R),13B)
+ 2   11B(5R(3B(2R,·),7B),13B)
+10   11B(5R(3B(2R,·),7B(·,10R)),13B)
+ 9   11B(5R(3B(2R,·),9B(7R,10R)),13B)
+</code></pre>
+<p>插 3 是 LL，右旋 13。插 7 父叔红。插 5 是 3→7→5 的 RL。插 2 父叔红，5 变红但 11 黑，停止。插 10 父黑。插 9 是 7→10→9 的 RL。最终从根到任意 NIL 都再经过一个黑实点与一个 NIL，根阶为 2。</p>
+</div></details>
+<details class="quiz"><summary>二·6　从旧卷原图先插 2 再插 11，为什么第二次旋转的位置不是根？</summary><div class="answer"><p>起始 4 的左子树为 1(·,3)，右子树为 8(7,10(9,12))。插 2 在 3 的左边，最近失衡点是 1，方向 RL。先右旋 3，再左旋 1。</p>
+<pre><code class="language-text">          4                       4
+        /   \                   /   \
+       2     8                 2     10
+      / \   / \               / \   /  \
+     1   3 7   10            1   3 8    12
+              /  \                / \   /
+             9   12              7   9 11
+      插入 2 后                 再插入 11 后
+</code></pre>
+<p>插 11 在 12 左边。向上看 12、10 的 bf 分别为 −1、+1，直到 8 才为 +2。由 8 走向 10、12 是 RR，单次左旋 8。9 必须接到 8 的右侧，最后一段向左并不改变 RR 分类。</p>
+</div></details>
+<details class="quiz"><summary>二·7　P 里 L₁、L₂ 互相指向，L₃ 含 d。怎样画、求深度和取 d？</summary><div class="answer"><p>先为每个命名子表画且只画一个表头。下方 @ 表示指向对应表头的引用，同行从左往右是 next。</p>
+<pre><code class="language-text">P   → @L₁ → @L₂ → @L₃ → NIL
+L₁  →  a  →  b  → @L₂ → NIL
+L₂  → @L₁ →  b  →  c  → NIL
+L₃  →  c  →  d  → @L₂ → NIL
+</code></pre>
+<p>沿 L₁→L₂→L₁ 会无限展开，所以深度 <strong>∞</strong>，与外层长度 3 无关。取 d 不必进入环。先令 X=Head(Tail(Tail(P)))，拿到第三个元素 L₃，再取 Head(Tail(X))。合成 <strong>Head(Tail(Head(Tail(Tail(P)))))</strong>。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="fill" data-kind="练" data-num="4">
+   <div class="tagline"><span class="tag">真题</span><span>04</span><a href="#fill" aria-label="定位本节">#</a></div>
+   <h2>三 · 算法填空的五个空</h2><div class="ref">2021–22 期末卷 PDF p.4，第三题</div>
+   <div class="lesson"><p>冒泡最少相邻交换数等于严格逆序对数。翻回原卷先用笔圈两处不同寻常的地方。左半 [left,mid] 正向复制，右半 [mid+1,right] <strong>反向</strong>复制到临时数组，两个最小的未取元素恰好在两端。index1 向右，index2 向左。</p>
+<details class="quiz"><summary>先自己写出比较条件、右边出列、跨段计数、合并函数和总返回值，再核对五空。</summary><div class="answer"><p>下面给一版显式处理耗尽和重复值的填法。两个下标只在所属半段还有元素时才参与比较。</p>
+<pre><code class="language-cpp">(1) index1 &lt;= mid &amp;&amp; (index2 &lt;= mid || temp[index1] &lt;= temp[index2])
+(2) array[k] = temp[index2--];
+(3) result += mid - index1 + 1;
+(4) count_swap_left_right(array, left, right);
+(5) l_result + r_result + lr_result;
+</code></pre>
+<p>第一空表示左边还有货，且右边用完或左边不大于右边。若左边用尽，index1 恰为 mid+1，走右边分支时加 0。若右边用尽，index2 已退到 mid，必须取左。等值时取左不算逆序。第 2、3 空互换也可，因为第 3 空只用左指针。</p>
+<p>手算 [3,1,2,1]。左段排为 [1,3]，右段排为 [1,2]，各贡献 1。临时数组变 [1,3,2,1]。先取左 1，再取右 1 加 1，右 2 再加 1，最后取左 3。总数 1+1+2=<strong>4</strong>。</p>
+<p><strong>证明</strong>每对原下标只可能同在左、同在右、横跨中线三者之一。前两类递归解决，跨段逆序在右元素出列时一次计入。每层工作 Θ(n)，时间 Θ(n log n)，辅助数组 Θ(n)。若题目允许改函数，空区间用 left≥right，计数上限 n(n−1)/2，大数组需要 64 位。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="design" data-kind="练" data-num="5">
+   <div class="tagline"><span class="tag">真题</span><span>05</span><a href="#design" aria-label="定位本节">#</a></div>
+   <h2>四 · 两道设计与证明题</h2><div class="ref">2021–22 期末卷 PDF p.5，第四题</div>
+   <div class="lesson"><details class="quiz"><summary>四·1　稀疏无向连通图，权值只有 1、2，求 s 到 t 的最短距离。能否做到线性时间？</summary><div class="answer"><p><strong>思想</strong>　把每条权 2 的无向边 u—v 换成 u—x—v，x 是这一条边独占的新点，两条新边均为 1；权 1 保持原样。不能让不同的边共用中间点，否则会出现原图不存在的捷径。</p>
+<p><strong>接口</strong>　邻接表 add(u,v) 加入一条无向单位边，记录两个方向；neighbors(u) 返回相邻点。队列 push(x) 尾插、pop() 移除并返回队首、empty() 判断是否为空。函数输入原图 G 和 s,t，输出整数距离。</p>
+<pre><code class="language-text">建立包含原顶点的新邻接表 H
+对每条原无向边 (u,v,w) 只处理一次:
+    若 w=1: H.add(u,v)
+    否则: 新建 x，H.add(u,x)，H.add(x,v)
+所有 d 置 −1，d[s] ← 0，s 入队
+while 队非空:
+    u ← 出队
+    if u == t: return d[u]
+    for v in H.neighbors(u):
+        if d[v] == −1:
+            d[v] ← d[u]+1
+            v 入队
+return −1
+</code></pre>
+<p><strong>正确性</strong>　任何原路径展开后，边数等于原权和，所以新最短距离不大于原最短距离。反过来，新图最短路可取简单路径，虚点度数为 2、两端点都是原点，故经过虚点必穿过对应的整条原边，可缩回同权原路径。两边距离相等。单位边 BFS 按层发现，返回该最小边数。</p>
+<p><strong>代价</strong>　设有 q 条权 2 边，新图 n+q 个点、m+q 条边，q≤m，构图与 BFS 合计 O(n+m) 时间，额外 O(n+m) 空间。s=t 时返回 0。</p>
+</div></details>
+<details class="quiz"><summary>四·2　文本编辑器要删除或翻转闭区间，如何只定位两次？为什么不能照搬原下标？</summary><div class="answer"><p><strong>表示与接口</strong>　用中序表示当前字符顺序，存 size、rev、父指针和左右孩子。两端放哨兵。kth(k) 返回含哨兵的第 k 个结点，秩从 1 起。Splay(x,f) 把 x 旋至 f 的孩子，f 为空时旋到根。Delete(x) 回收 x 的整棵子树。pull(u) 从孩子重算 size。索引随编辑而变，结点的固定 key 不能继续代表当前名次。</p>
+<p><strong>隔离</strong>　以下用 1 起真实位置 [l,r]，若原题字符下标从 0 开始先各加 1。直接写出两个边界与目标子树。</p>
+<pre><code class="language-text">L ← kth(l)
+Splay(L, NIL)
+R ← kth(r+2)
+Splay(R, L)
+X ← R.left
+</code></pre>
+<p><strong>删除</strong>　断开 R.left，按需把 X 的父指针置空，调用 Delete(X)，再 pull(R)、pull(L)。<strong>翻转</strong>　令 apply(X) 交换 X 的左右孩子并对 X.rev 取反。以后访问一个带标记的结点，把 apply 分别传给非空孩子再清本点标记；选秩、旋转前都要从上向下处理路径标记。旋转后从下向上重算 size。</p>
+<p><strong>证明</strong>　旋转不改变中序。L 是区间的直接前驱，R 为直接后继。R 是根 L 的右孩子，所以 R 的左子树恰含所有严格夹在 L 与 R 间的字符。删除不会影响两端；递归交换左右让原中序的「左、根、右」成为「逆右、根、逆左」，所以懒标记正确。</p>
+<p><strong>代价</strong>　长度为 N 的序列，定位加断开或打标记均摊 O(log N)。若 Delete 实际回收 k 个结点，删除另加 O(k)。不用懒标记而立即翻转整棵目标树，也要另加 O(k)。<a href="#range">带哨兵的逐格示例</a></p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#matrix">←　高级数据结构</a>
+  <a href="#sprint">下一章　合卷速查与计划 →</a></nav></article><article data-ch="recap" data-name="合卷速查与计划">
+  <div class="intro "><div class="eyebrow">REVIEW　/　06</div><h1>合卷速查与计划</h1><p>看题眼，回忆第一步。需要重学的地方可以直接跳回讲解。</p></div>
+  <section id="sprint" data-kind="读" data-num="1">
+   <div class="tagline"><span class="tag">导读</span><span>01</span><a href="#sprint" aria-label="定位本节">#</a></div>
+   <h2>最后一轮 · 六章合卷速查</h2><div class="ref">2026 秋复习大纲及本页链接的各章讲义，考前自测建议</div>
+   <div class="lesson"><p>先遮住右列，看到左列就在纸上写。某行答不出，点左侧回到具体例题。此页可以单独打印用于考前练习，考试闭卷。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>看到的题眼</th>
+<th>立刻写下的第一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#visit">DFS / BFS</a></td>
+<td>定起点、邻接次序。DFS 入栈即标，BFS 入队即标。首次发现边才进树。n 点 c 棵树共 n−c 边</td>
+</tr>
+<tr>
+<td><a href="#topo">全部拓扑序</a></td>
+<td>列零入度集合，每个候选开一支，回来恢复入度。全部点能取完 ⇔ DAG</td>
+</tr>
+<tr>
+<td><a href="#dij">最短路</a></td>
+<td>单位边 BFS，非负单源 Dijkstra，更新 d[u]+w。多源点对 Floyd 先枚举中转 k，再枚举 i,j</td>
+</tr>
+<tr>
+<td><a href="#mst">最小生成树</a></td>
+<td>无向连通。Prim 看跨割单边，Kruskal 按边权排序并查集避圈。安全性用加边成环再换边</td>
+</tr>
+<tr>
+<td><a href="#cost">内排序</a></td>
+<td>写稳定条件。插、冒、归、基通常稳。希、快、选、堆通常不稳。直接插入右移和冒泡交换都数逆序</td>
+</tr>
+<tr>
+<td><a href="#shell">Shell</a> / <a href="#quick">快排</a></td>
+<td>g 组按下标余数，组内插入，最后 g=1。快排写轴值、坑位、扫描方向、等号、左右区间</td>
+</tr>
+<tr>
+<td><a href="#merge">归并</a> / <a href="#radix">基数</a></td>
+<td>归并相等取左，取右时加左余量。LSD 从低到高每趟稳定，MSD 高位分桶后桶内递归</td>
+</tr>
+<tr>
+<td><a href="#run">置换选择</a></td>
+<td>新读值小于刚输出值才冻结。活跃空了才换串。最多 ⌈N/M⌉ 串，随机平均长度约 2M</td>
+</tr>
+<tr>
+<td><a href="#loser">败者树</a></td>
+<td>内部记败者路号，0 号存冠军。耗尽补 ∞，仅沿原冠军到根重赛</td>
+</tr>
+<tr>
+<td><a href="#optimal">归并成本</a></td>
+<td>b 个缓冲区最多 b−1 路。kᵖ≥m 求趟数。最佳树补零至 (m−1) mod (k−1)=0。块 I/O=2×内部权和</td>
+</tr>
+<tr>
+<td><a href="#binary">成功与失败 ASL</a></td>
+<td>先列样本空间，再列检查次数。二分成功 n 个键，失败 n+1 个间隙。散列失查按可能基址</td>
+</tr>
+<tr>
+<td><a href="#tomb">冲突处理</a></td>
+<td>先算 h，再按 M 回绕。双散列步长与 M 互素。墓碑继续，真空才停，查重后复用首墓碑，至多 M 步</td>
+</tr>
+<tr>
+<td><a href="#index">索引页数</a></td>
+<td>页长除以项长向下取整，项数除以容量向上取整。上层项数取下层页数。别漏主文件</td>
+</tr>
+<tr>
+<td><a href="#btree">B 树</a></td>
+<td>t=⌈m/2⌉，非根 t−1 到 m−1 个键。提升中位，删内部换后继，借要经过父键，不能借再并</td>
+</tr>
+<tr>
+<td><a href="#plus">B+ 树</a></td>
+<td>叶保留全集。先辨 k 或 k−1 导航键。叶分裂复制，借并修边界和叶链。读路径，写改过的页</td>
+</tr>
+<tr>
+<td><a href="#rb">红黑插入</a></td>
+<td>根和 NIL 黑，不连红，黑高相同。红叔变色上移，黑叔三点重构，中间黑两边红</td>
+</tr>
+<tr>
+<td><a href="#rbdel">红黑删除</a></td>
+<td>看实际移走的颜色。红兄先转，黑兄双黑侄上移或红父吸收，近红先转兄，远红转父结束</td>
+</tr>
+<tr>
+<td><a href="#matrix">矩阵</a></td>
+<td>统一成 0 起。数完整行再加行内偏移。对称下三角 x=max(i,j)，y=min(i,j)，下标 x(x+1)/2+y</td>
+</tr>
+<tr>
+<td><a href="#glist">广义表</a></td>
+<td>Head 取首元素，Tail 仍是表。共享可画多条箭头指向同一处，沿路径见环深度无穷</td>
+</tr>
+<tr>
+<td><a href="#trie">Trie</a> / <a href="#obst">最佳 BST</a></td>
+<td>查词看 end，Patricia 在叶复核整键。最佳树目标是频率加权的平均比较次数最少</td>
+</tr>
+<tr>
+<td><a href="#avl">AVL</a></td>
+<td>右高减左高。从下往上第一个失衡点，向插入处看两步。LL 右，RR 左，LR 左右，RL 右左</td>
+</tr>
+<tr>
+<td><a href="#splay">Splay</a></td>
+<td>同侧先祖后父，异侧先父后祖。半伸展同侧先提父，改从父继续。单次可线性，均摊对数</td>
+</tr>
+<tr>
+<td><a href="#range">区间</a></td>
+<td>两哨兵、真实位置和秩都 1 起，选 l 和 r+2。前驱到根，后继到根右，目标是右孩子的左子树</td>
+</tr>
+</tbody></table></div>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="plan" data-kind="读" data-num="2">
+   <div class="tagline"><span class="tag">导读</span><span>02</span><a href="#plan" aria-label="定位本节">#</a></div>
+   <h2>从现在到考试 · 按天安排与卷面检查</h2><div class="ref">个人复习建议，考试安排以大纲与学校通知为准</div>
+   <div class="lesson"><p>每天先用十分钟重做「再练」里的题。新学时先画一遍，合上页面再画一遍，第二遍能解释每次改动才算掌握。时间紧就优先选星标，旧卷至少留一次完整作答。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>日期</th>
+<th>学习内容</th>
+<th>当天交给自己的检查结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12/20</td>
+<td>先修、图存储、周游、拓扑</td>
+<td>从同一边集画矩阵和两种搜索树，列出 5 种拓扑序</td>
+</tr>
+<tr>
+<td>12/21</td>
+<td>最短路、最小生成树</td>
+<td>默写两条不同的更新式，重算距离表和权值 18 的树</td>
+</tr>
+<tr>
+<td>12/22</td>
+<td>内排序</td>
+<td>不看答案完成三趟 Shell、两种分割，解释 4 种不稳定算法</td>
+</tr>
+<tr>
+<td>12/23</td>
+<td>外排序</td>
+<td>写出冻结表、败者树前三次更新，并算出最佳归并的读写数</td>
+</tr>
+<tr>
+<td>12/24</td>
+<td>检索</td>
+<td>独立画 12 键判定树，模拟墓碑，闭卷写 locate</td>
+</tr>
+<tr>
+<td>12/25</td>
+<td>索引、B 与 B+ 树</td>
+<td>完成连续分裂和降高，每个改动旁标读写次数</td>
+</tr>
+<tr>
+<td>12/26</td>
+<td>红黑树、AVL</td>
+<td>对比四种旋转，完成双红和双黑各一题，逐路检查黑高</td>
+</tr>
+<tr>
+<td>12/27</td>
+<td>矩阵、广义表、Trie、最佳 BST、伸展树</td>
+<td>取出循环表中的 d，手画双旋，默写区间边界</td>
+</tr>
+<tr>
+<td>12/28</td>
+<td>旧卷 120 分钟</td>
+<td>先独立作答，再展开解法。把错误归为概念、步骤、边界或计数</td>
+</tr>
+<tr>
+<td>12/29</td>
+<td>重做错题，按速查表自测</td>
+<td>只看题眼复述做法，核对地点、证件和计算器</td>
+</tr>
+<tr>
+<td>12/30</td>
+<td>8:30 开考前</td>
+<td>预留到场时间，检查签名要求，不临时切换树高和下标约定</td>
+</tr>
+</tbody></table></div>
+<h3>交卷前的四个检查</h3>
+<ol>
+<li>每题先读限制词。写的是「一次」「一趟」「总数」「最多」还是「等概率」？</li>
+<li>图与树有没有漏顶点、漏子树？有向边方向、边权、红黑颜色和树高口径是否标出？</li>
+<li>算法题有没有说明接口、输入输出、终止、正确性、时间与额外空间？同名符号是否前后一致？</li>
+<li>磁盘题读写有没有拆开？下标是 0 起还是 1 起？身份证明、姓名学号和答题宣言签名都确认了吗？</li>
+</ol>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#past1">←　2021–22 逐题复盘</a>
+  <a href="#map">回到导读 ↑</a></nav></article></main>
+</div>
+<dialog id="finder"><form method="dialog"><strong id="label">搜索全书</strong><button>关闭</button></form>
+ <input id="term" type="search" autocomplete="off" placeholder="试试「墓碑」「分裂」「中转」" aria-label="搜索笔记">
+ <div id="results"></div></dialog>
+<dialog id="printing"><form method="dialog"><strong>打印或另存 PDF</strong><button>关闭</button></form>
+ <p>打印时会自动展开答案。选择打印范围后，在系统对话框中选择打印机或另存为 PDF。也可以<a style="color:var(--red)" href="review.pdf" download="数算A-2026秋-期末复习笔记.pdf">下载排好版的全书</a>。</p>
+ <div class="options"><button id="current">本章</button><button id="entire">全书</button></div></dialog>
+<a id="up" href="#map" aria-label="回到本章开头">↑</a>
+<script>// Each frame shows the state after the action in its caption.
+const labs = {}
+const cells=(arr,hot=[])=>'<div class="cells">'+arr.map((v,i)=>`<div class="cell ${hot.includes(i)?'hot':''}"><small>${i}</small><b>${v}</b></div>`).join('')+'</div>'
+function series(key,title,rows){
+  labs[key]={title,steps:rows.map(([a,h,text])=>[cells(a,h),text])}
+}
+series('shell','增量与分组',[
+ [['36甲',82,15,67,49,23,91,58,'36乙',7],[0,5],'g=5 时先看下标 0、5。36甲 与 23 要换位。'],
+ [[23,82,15,'36乙',7,'36甲',91,58,67,49],[3,5],'g=5 结束。36乙 已越过 36甲。'],
+ [[7,'36乙',15,'36甲',23,49,67,58,91,82],[0,2,4,6,8],'g=2 结束，偶数格读作 7、15、23、67、91。奇数格也已各自有序。'],
+ [[7,15,23,'36乙','36甲',49,58,67,82,91],[3,4],'g=1 结束。最后一趟稳定，但已经颠倒的 36 不会自动换回来。']
+])
+{
+ const a=[43,18,65,27,52,9,34,71,26,60,15,40]
+ const rows=[[[...a],[11],'轴值 40 暂居末尾，扫描前 11 个位置。']]
+ let b=0
+ for(let j=0;j<a.length;j++){
+    if(a[j]>40)continue
+    const v=a[j]
+    ;[a[j],a[b]]=[a[b],a[j]]
+    rows.push([[...a],[b,j],j===11?'交换轴值与下标 6 的记录。左边 6 项，右边 5 项，两边内部仍可无序。':`扫描到下标 ${j} 的 ${v}，与下标 ${b} 交换。现在最左边 ${b+1} 项均不大于 40。`])
+    b++
+ }
+ series('quick','Lomuto 实际交换',rows)
+}
+series('loser','败者树数组 L',[
+ [[6,2,4,8,1,3,5,7],[0],'L[0]=6，冠军 R6 的队首为 4。其他格存败者的路号。'],
+ [[2,8,4,6,1,3,5,7],[6,3,1,0],'输出 4，补 15。沿 6→3→1 重赛，下一位冠军 R2，值 7。'],
+ [[8,4,1,6,2,3,5,7],[4,2,1,0],'输出 7，补 19。沿 4→2→1 重赛，18 胜 19、11 胜 18、9 胜 11。'],
+ [[4,6,1,8,2,3,5,7],[7,3,1,0],'输出 9，补 24。沿 7→3→1 重赛，24 胜 30、15 胜 24、11 胜 15。']
+])
+{
+ const a=[22,67,'·','·',33,44,55,'·','·',89,78],b=[...a]
+ b[0]='墓'
+ series('tomb','墓碑与重复键',[
+ [a,[0],'起始状态。点号表示 EMPTY。22 的原地址是 0。'],
+ [b,[0],'删除 22，槽 0 改为墓碑。'],
+ [b,[1,0,10,9],'查找或尝试插入 89，沿 1→0→10→9 命中。保留槽 0 的墓碑。'],
+ [b,[1,0,10,9,8],'插入 199，第 2 步记下首个墓碑 0，第 5 步看到槽 8 是真空，确定没有重复键。'],
+ [[199,...a.slice(1)],[0],'把 199 写回第一个墓碑 0，槽 8 仍是空的。']
+ ])
+}
+function svg(w,h,label,body){
+ return `<svg viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${label}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`
+}
+function graphFrame(k){
+ const coords=[[50,99],[172,35],[314,35],[172,164],[314,164],[453,97]]
+ const edges=[[0,1],[0,3],[1,2],[1,4],[2,5],[3,4],[4,2],[4,5],[5,0]]
+ const bfs=[0,1,3,2,4,5], parent=[-1,0,1,0,1,2]
+ const active=bfs.slice(0,k+1)
+ let body=''
+ for(const [a,b] of edges){
+    const [x,y]=coords[a],[u,v]=coords[b],t=Math.atan2(v-y,u-x)
+    const on=active.includes(b)&&parent[b]===a
+    const col=on?'var(--red)':'var(--light)'
+    const len=Math.hypot(v-y,u-x)
+    body+=`<g transform="translate(${x} ${y}) rotate(${t*180/Math.PI})" opacity="${on?1:.52}"><path stroke="${col}" stroke-width="${on?3:1.7}" d="M22 0 H${len-30}"/><path d="M${len-32} -5 l10 5 -10 5Z" fill="${col}"/></g>`
+ }
+ coords.forEach(([x,y],i)=>{
+    const on=active.includes(i)
+    body+=`<circle cx="${x}" cy="${y}" r="20" stroke="${on?'var(--red)':'var(--light)'}" stroke-width="2" fill="${on?'var(--red)':'var(--paper)'}"/><text x="${x}" y="${y+6}" font-size="18" text-anchor="middle" fill="${on?'var(--paper)':'var(--ink)'}">${i}</text>`
+ })
+ return svg(504,201,'广度优先发现序列 '+active.join('、'),body)
+}
+labs.graph={title:'BFS 首次发现的边',steps:[
+ '0 入队并标记，从编号小的邻点开始。',
+ '扫描 0 的第一条出边，发现 1，父亲是 0。',
+ '继续扫 0，发现 3。队列 [1,3]。',
+ '1 出队，先发现 2。队列 [3,2]。',
+ '1 又发现 4。接下来 3 虽能到 4，但它已经被发现，父亲仍是 1。',
+ '2 发现 5。余下的边都指向已发现点。六点五条树边，5→0 不入树。'
+].map((s,i)=>[graphFrame(i),s])}
+// Trees are nested tuples of label, left and right (or more children for B-trees).
+function drawTree(data){
+ const edges=[],pts=[]
+ let cursor=0,depth=0
+ const isB=Array.isArray(data)&&String(data[0]).includes('[')
+ const dx=isB?120:63,dy=isB?57:62
+ function walk(row,d){
+    if(row==null){cursor++;return null}
+    const [value,...kids]=Array.isArray(row)?row:[row]
+    const children=kids.map(child=>walk(child,d+1))
+    const x=kids.length?(children[0]?.x??children[1].x-dx)/2+(children.at(-1)?.x??children[0].x+dx)/2:(cursor++ +.5)*dx
+    const p={x,y:27+dy*d,value:String(value)}
+    depth=Math.max(depth,d)
+    for(const c of children)if(c)edges.push([p,c])
+    pts.push(p);return p
+ }
+ walk(data,0)
+ const lines=edges.map(([a,b])=>`<line x1="${a.x}" y1="${a.y}" x2="${b.x}" y2="${b.y}" stroke="var(--light)" stroke-width="2"/>`).join('')
+ const nodes=pts.map(({x,y,value})=>{
+    const red=value.endsWith('R'),black=value.endsWith('B'),width=isB?Math.max(56,14+value.length*8):40
+    const fill=red?'#ad2531':black?'#242933':'var(--paper)'
+    return `<g transform="translate(${x} ${y})"><rect x="${-width/2}" y="-19" width="${width}" height="38" rx="${red||isB?5:19}" stroke="${red||black?'var(--light)':'var(--green)'}" stroke-width="1.6" fill="${fill}"/><text text-anchor="middle" y="5" font-size="15" font-family="Consolas, monospace" fill="${red||black?'white':'var(--ink)'}">${value}</text></g>`
+ }).join('')
+ return svg(cursor*dx,54+dy*depth,'树形 '+JSON.stringify(data).replaceAll('"',''),lines+nodes)
+}
+function trees(key,title,frames){labs[key]={title,steps:frames.map(([t,c])=>[drawTree(t),c])}}
+trees('btree','四阶 B 树的分裂',[
+ ['[10,25,40]','三个键已满，下一次插入才上溢。'],
+ [['[25]','[5,10]','[40]'],'插 5，第 3 键 25 提升，树高变 2。'],
+ [['[15,25]','[5,10]','[20]','[30,40,50]'],'补入 15、30、50 后再插 20。左页分裂，提升 15。'],
+ [['[15,25,40]','[5,10]','[20]','[30,35]','[50]'],'插 35，右页分裂，提升 40。'],
+ [['[15,25,40]','[5,10]','[20]','[30,35]','[45,50,55]'],'顺次插 45、55。最右页和根都满了。'],
+ [['[15,25,40,55]','[5,10]','[20]','[30,35]','[45,50]','[60]'],'插 60，55 上升。此时根有 4 个键，这是尚未修好的临时状态。'],
+ [['[40]',['[15,25]','[5,10]','[20]','[30,35]'],['[55]','[45,50]','[60]']],'根再提升 40，新树有 3 层。各叶一样深。']
+])
+trees('avl','AVL 双旋 · LR',[
+ [[30,10,null],'插入前。根 30 的平衡因子是 −1。'],
+ [[30,[10,null,20],null],'插入 20 后，30 左高 2、右高 0，路径左右，判为 LR。'],
+ [[30,[20,10,null],null],'先左旋 10，把折线变成直线。'],
+ [[20,10,30],'再右旋 30。三个结点的平衡因子都变为 0。']
+])
+trees('rb','红黑树 · 双红上移',[
+ [['11B',['2R','1B',['7B',['5R','4R',null],'8R']],'14B'],'插入 4，父 5 和叔 8 都是红色。'],
+ [['11B',['2R','1B',['7R',['5B','4R',null],'8B']],'14B'],'5、8 黑，7 红。现在 7 和 2 冲突，叔 14 黑。'],
+ [['11B',['7R',['2R','1B',['5B','4R',null]],'8B'],'14B'],'左旋 2，7 上来，5 接到 2 的右边。暂未调色。'],
+ [['7B',['2R','1B',['5B','4R',null]],['11R','8B','14B']],'右旋 11，7 黑、11 红。检查所有路径黑高。']
+])
+trees('rbdel','删除 5 · 兄弟红',[
+ [['10B','5B',['15R','12B','18B']],'5 是黑色实叶，删除后左侧少一黑。'],
+ [['10B','缺黑',['15R','12B','18B']],'兄弟 15 为红，先转化为黑兄弟的情况。'],
+ [['15B',['10R','缺黑','12B'],'18B'],'左旋 10 并换色。新兄弟 12 为黑，两个侄子都是黑 NIL。'],
+ [['15B',['10B',null,'12R'],'18B'],'12 变红，10 变黑，红父吸收缺黑。']
+])
+trees('rbpaper','真题 · 每次插入后的树',[
+ ['13B','根涂黑。'],
+ [['13B','11R',null],'11 红，父黑。'],
+ [['11B','3R','13R'],'3 触发 LL，右旋 13 并调色。'],
+ [['11B',['3B',null,'7R'],'13B'],'7 的父叔红，换色。'],
+ [['11B',['5B','3R','7R'],'13B'],'5 触发 RL，右旋 7，再左旋 3。'],
+ [['11B',['5R',['3B','2R',null],'7B'],'13B'],'2 的父叔红，换色。'],
+ [['11B',['5R',['3B','2R',null],['7B',null,'10R']],'13B'],'10 插入，父 7 黑。'],
+ [['11B',['5R',['3B','2R',null],['9B','7R','10R']],'13B'],'9 触发 RL，右旋 10，再左旋 7。']
+])
+trees('splay','同一条链 · 访问 10',[
+ [[30,[20,10,null],null],'10 与 20 都是左孩子，属于一字形。'],
+ [[20,10,30],'先把 20 提到 30 上方。半伸展下一轮从 20 开始，本例已经到根。'],
+ [[10,null,[20,null,30]],'标准伸展还要把 10 提过 20。最后 10 在根，仍保持中序 10、20、30。']
+])
+trees('range','隔离与翻转 bcd',[
+ [['a','左',['e',['c','b','d'],['f',null,'右']]],'L=a 提到根、R=e 提到根的右孩子。左右两端各有哨兵。目标是 c 的整棵子树。'],
+ [['a','左',['e',['c','d','b'],['f',null,'右']]],'翻转分支。交换 c 的孩子，标记待传。中序跳过哨兵为 adcbef。'],
+ [['a','左',['e',null,['f',null,'右']]],'若原题改问删除，直接断开 e 的左侧，先更新 e 再更新 a。得到 aef。']
+])
+trees('plus','B+ 叶分裂、借与并',[
+ [['[20,50]','[10,20]','[30,40,50]'],'按子树最大码复写。根内的 20 和 50 也在叶子里。'],
+ [['[20,35,50]','[10,20]','[30,35]','[40,50]'],'插 35 后分裂，叶层多一页。上层把原 50 替换成 35 和 50。'],
+ [['[20,35,50]','[10,20]','[30,35]','[40,45,50]'],'插 45 不改变最大码。'],
+ [['[20,40,50]','[10,20]','[35,40]','[45,50]'],'删除 30，中间页向右借 40，更新父亲的中间键。'],
+ [['[40,50]','[10,20,40]','[45,50]'],'再删 35，左右都不能借。并入左叶，重连叶链并更新根。']
+])
+{
+ const ds=[[0,'∞','∞','∞','∞','∞'],[0,7,2,9,'∞','∞'],[0,5,2,6,10,'∞'],[0,5,2,6,10,'∞'],[0,5,2,6,7,12],[0,5,2,6,7,9],[0,5,2,6,7,9]]
+ const tips=['从 A 出发。先预测下一步最小的未确定点。','确定 A，读 A 的直接出边。下一步会圈谁？','圈 C。经 C 到 B、D 变短，还发现了 E。','圈 B。它到 D 和 E 的方案都没有更短。','圈 D。经它到 E 只需 7，还能用 12 到 F。','圈 E。把 F 的 12 改成 9。','圈 F。所有距离确定。']
+ labs.dij={title:'距离表 · 着色表示确定',steps:ds.map((a,i)=>[cells(a,[0,2,1,3,4,5].slice(0,i)).replace(/<small>(\d)<\/small>/g,(_,n)=>'<small>'+('ABCDEF'[n])+'</small>'),tips[i]])}
+}
+{
+ let active=[13,23,5,8,18],frozen=[],round=1
+ const inputs=[11,29,7,14,10,16,19,24,17,9]
+ const steps=[]
+ function showRun(text){
+    const values=[...active.sort((a,b)=>a-b),...frozen].concat(Array(5-active.length-frozen.length).fill('·'))
+    steps.push([cells(values,frozen.map((_,j)=>j+active.length)),'第 '+round+' 串。'+text])
+ }
+ showRun('初始 5 个候选，按大小列出。着色表示被冻结，点表示空位。')
+ while(active.length||frozen.length){
+    if(!active.length){round++;active=frozen;frozen=[];showRun('解冻，开始新的顺串。')}
+    const x=active.shift(),y=inputs.shift()
+    if(y!==undefined)(y<x?frozen:active).push(y)
+    showRun('输出 '+x+'。'+(y===undefined?'输入已读完。':'读入 '+y+(y<x?'，太小，冻结。':'，仍可参加本串。')))
+ }
+ labs.run={title:'置换选择 · 工作区',steps}
+}
+function initDemo(el){
+ const {title,steps}=labs[el.dataset.demo]
+ let pos=0
+ el.innerHTML=`<div class="step"><strong>${title}</strong><div class="stepbtn"><button>上一步</button><button>下一步</button></div></div><div class="plot"></div><div class="caption" aria-live="polite"></div>`
+ const [prev,next]=el.querySelectorAll('button')
+ function paint(){
+    const [visual,explain]=steps[pos]
+    el.querySelector('.plot').innerHTML=visual
+    el.querySelector('.caption').innerHTML=`<b>${pos+1} / ${steps.length}</b>${explain}`
+    prev.disabled=!pos
+    next.textContent=pos===steps.length-1?'重来':'下一步'
+ }
+ prev.onclick=()=>{pos=Math.max(0,pos-1);paint()}
+ next.onclick=()=>{pos=(pos+1)%steps.length;paint()}
+ paint()
+}
+const one=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
+const articles=all('article'),lessons=all('section'),toc=one('#contents'),side=one('#side'),modal=one('#finder'),term=one('#term'),out=one('#results')
+const title=s=>s.querySelector('h2').textContent, pick=id=>lessons.find(s=>s.id===id)
+const storeKey='dsa-final-2026-v1'
+let state={marks:{}}
+try{const old=JSON.parse(localStorage.getItem(storeKey));if(old?.marks)state=old}catch{}
+function save(){
+ try{localStorage.setItem(storeKey,JSON.stringify(state))}
+ catch{one('.sidetip').textContent='浏览器未允许保存，进度本次有效'}
+}
+function theme(){
+ document.documentElement.classList.toggle('dark',!!state.dark)
+ one('#mode').textContent=state.dark?'浅色':'深色'
+}
+one('#mode').onclick=()=>{state.dark=!state.dark;theme();save()}
+theme()
+all('.demo').forEach(initDemo)
+let article,visible=[],anchor
+function showMarks(){
+ for(const s of lessons){
+   const now=state.marks[s.id]
+   s.querySelectorAll('[data-state]').forEach(b=>b.setAttribute('aria-pressed',String(now===b.dataset.state)))
+   const badge=toc.querySelector('a[href="#'+s.id+'"] b')
+   if(badge)badge.textContent=now==='retry'?'↺':now==='done'?'✓':''
+ }
+ const done=lessons.filter(s=>state.marks[s.id]==='done').length
+ one('#progress').textContent=`全书已掌握　${done} / ${lessons.length} 节`
+ one('progress').value=done
+ one('#again').textContent='再练 '+lessons.filter(s=>state.marks[s.id]==='retry').length
+}
+function track(){
+ const offset=one('header').offsetHeight+45
+ const current=visible.filter(s=>s.getBoundingClientRect().top<=offset).at(-1)||visible[0]
+ if(anchor!==current){
+   anchor=current
+   toc.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+anchor.id))
+ }
+ one('#up').hidden=scrollY<400
+}
+function render(){
+ const s=pick(location.hash.slice(1))||lessons[0]
+ article=s.closest('article')
+ visible=[...article.querySelectorAll('section')]
+ articles.forEach(a=>a.hidden=a!==article)
+ one('#sideHead strong').textContent=article.dataset.name+'　/　'+visible.length+' 节'
+ toc.innerHTML=visible.map(a=>`<a href="#${a.id}"><small>${a.dataset.num.padStart(2,'0')}</small><span>${a.dataset.kind==='★'?'<i>★ </i>':''}${title(a)}</span><b></b></a>`).join('')
+ for(const link of all('#tabs a')){
+    const active=link.dataset.ch===article.dataset.ch
+    link.classList.toggle('active',active)
+    if(active){
+      link.setAttribute('aria-current','page')
+      const nav=one('#tabs')
+      nav.scrollLeft+=link.getBoundingClientRect().left-nav.clientWidth/2+link.clientWidth/2
+    }else link.removeAttribute('aria-current')
+ }
+ side.classList.remove('open')
+ anchor=null
+ document.title=article.dataset.name+' · 数算 A 期末复习'
+ one('#up').href='#'+visible[0].id
+ showMarks()
+ if(s===visible[0]) window.scrollTo(0,0)
+ else s.scrollIntoView({block:'start'})
+ track()
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+addEventListener('hashchange',render)
+addEventListener('scroll',track,{passive:true})
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]')
+ if(a&&!e.ctrlKey&&!e.metaKey){
+    if(modal.open)modal.close()
+    if(a.hash===location.hash){e.preventDefault();render()}
+ }
+ const mark=e.target.closest('button[data-state]')
+ if(mark){
+    const id=mark.closest('section').id,v=mark.dataset.state
+    if(state.marks[id]===v)delete state.marks[id]
+    else state.marks[id]=v
+    save();showMarks()
+ }
+ if(!e.target.closest('#side,#catalog'))side.classList.remove('open')
+})
+one('#catalog').onclick=()=>side.classList.toggle('open')
+one('#closeSide').onclick=()=>side.classList.remove('open')
+const norm=s=>s.toLowerCase().replace(/\s/g,'')
+const searchData=lessons.map(s=>({s,txt:norm(s.textContent),heading:norm(title(s))}))
+let filter=''
+function list(){
+ out.replaceChildren()
+ const q=norm(term.value)
+ const entries=searchData.filter(({s,txt})=>(
+   (!filter||filter==='retry'&&state.marks[s.id]==='retry'||filter==='star'&&s.dataset.kind==='★')&&txt.includes(q)
+ )).sort((a,b)=>Number(b.heading.includes(q))-Number(a.heading.includes(q)))
+ for(const {s} of entries){
+    const a=document.createElement('a')
+    a.href='#'+s.id
+    const meta=document.createElement('small')
+    meta.textContent=s.closest('article').dataset.name+'　'+s.dataset.num+(s.dataset.kind==='★'?'　★ 重点':'')
+    a.append(meta,title(s))
+    if(q){
+       const hit=[...s.querySelectorAll('p,h3,li,summary,tr,pre')].find(x=>norm(x.textContent).includes(q))
+       if(hit){
+         const preview=document.createElement('small')
+         const line=hit.textContent.replace(/\s+/g,' ').trim()
+         const start=Math.max(0,line.toLowerCase().indexOf(term.value.toLowerCase().trim())-14)
+         preview.textContent=(start?'…':'')+line.slice(start,start+82)+(line.length>start+82?'…':'')
+         a.append(preview)
+       }
+    }
+    out.append(a)
+ }
+ if(!entries.length)out.textContent=filter==='retry'&&!q?'还没有标记。遇到卡住的地方，点本节末尾的「再练」。':'没有匹配的小节，试试更短的关键词。'
+ out.scrollTop=0
+}
+function openList(type=''){
+ filter=type
+ one('#label').textContent=type==='retry'?'再练清单':type==='star'?'考纲重点':'搜索全书'
+ term.value=''
+ list()
+ modal.showModal()
+ term.focus()
+}
+one('#search').onclick=()=>openList()
+one('#again').onclick=()=>openList('retry')
+one('#star').onclick=()=>openList('star')
+term.oninput=list
+term.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter')out.querySelector('a')?.click()}
+addEventListener('keydown',e=>{
+ if(e.key==='Escape')side.classList.remove('open')
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!one('dialog[open]')){e.preventDefault();openList()}
+})
+const printing=one('#printing')
+one('#print').onclick=()=>printing.showModal()
+let closed
+function before(){
+ if(closed)return
+ closed=all('.quiz:not([open])')
+ closed.forEach(s=>s.open=true)
+}
+function after(){
+ closed?.forEach(s=>s.open=false)
+ closed=null
+ document.body.classList.remove('all')
+}
+function printPage(full){
+ printing.close()
+ document.body.classList.toggle('all',full)
+ before()
+ window.print()
+}
+one('#current').onclick=()=>printPage(false)
+one('#entire').onclick=()=>printPage(true)
+addEventListener('beforeprint',before)
+addEventListener('afterprint',after)
+render()</script>
+</body></html>
