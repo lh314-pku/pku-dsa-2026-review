@@ -1,0 +1,10 @@
+<svg viewBox="0 0 320 205" xmlns="http://www.w3.org/2000/svg" aria-label="五边形、五角星和辐条组成彼得森图" role="img">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="currentColor" opacity=".22"/></pattern></defs>
+<path fill="url(#dots)" d="M26 17h288v176H26z"/>
+<g transform="translate(168 106) rotate(12)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+<path d="M0-94 89-29 55 76-55 76-89-29Z" fill="var(--tint)"/>
+<path d="M0-94V-48M89-29 46-15M55 76 28 39M-55 76-28 39M-89-29-46-15" opacity=".65"/>
+<path d="M0-48 28 39-46-15 46-15-28 39Z" stroke="var(--green)" stroke-width="3"/>
+<g fill="var(--paper)" stroke-width="3.5"><circle cy="-94" r="7"/><circle cx="89" cy="-29" r="7"/><circle cx="55" cy="76" r="7"/><circle cx="-55" cy="76" r="7"/><circle cx="-89" cy="-29" r="7"/></g>
+<g fill="var(--green)" stroke="var(--paper)" stroke-width="1.5"><circle cy="-48" r="6"/><circle cx="46" cy="-15" r="6"/><circle cx="28" cy="39" r="6"/><circle cx="-28" cy="39" r="6"/><circle cx="-46" cy="-15" r="6"/></g>
+</g></svg>

@@ -1,3 +1,9 @@
+# 集合论与图论 · 2026 秋图论部分
+
+[图论入门与复习](https://lh314-pku.github.io/pku-dsa-2026-review/graph/)　[图论 PDF](graph/review.pdf)　[分章习题](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#hw7)　[回放索引](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#listen)
+
+覆盖教学单元 6–14 和 33 道指定习题，另附课堂回放定位、推导演示与自测。星号是学习建议。讲义、回放和个人作业原件均不随站发布。用 Node.js 22+ 和 marked 17 执行 `node graph/build.cjs` 可重建网页，打印全书可同步生成 A4 PDF。进度在浏览器本地独立保存。
+
 # 北大数算 A · 2026 秋复习笔记
 
 [期末笔试](https://lh314-pku.github.io/pku-dsa-2026-review/final/)　[全书 PDF](final/review.pdf)　[机考复习](https://lh314-pku.github.io/pku-dsa-2026-review/)

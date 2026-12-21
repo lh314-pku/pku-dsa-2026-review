@@ -1,0 +1,2794 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>集合论与图论 · 图论入门与复习</title><meta name="theme-color" content="#08685e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%2308685e' rx='9'/%3E%3Ctext x='7' y='26' font-size='22' fill='white'%3E图%3C/text%3E%3C/svg%3E">
+<style>:root{
+--paper:#fff;--page:#f2f5f4;--line:#dfded8;--ink:#27251f;--light:#68665f;--red:#05665e;--tint:#e4f3ef;--green:#345884;--mint:#edf3fa;--code:#f3f6f5;--shade:0 12px 28px #37261608;
+--top:111px;--font:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--serif:"Songti SC","STSong","SimSun",serif;
+color-scheme:light}
+:root.dark{--paper:#222427;--page:#191b1d;--line:#393d41;--ink:#e8e6e2;--light:#b3b3ae;--red:#74dfd1;--tint:#153e3c;--green:#a1c6f1;--mint:#212e41;--code:#2c2e31;--shade:none;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);font:16px/1.85 var(--font);color:var(--ink)}
+a{text-decoration:none;color:inherit}
+a:hover,button:hover{color:var(--red)}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 12px;font-size:14px;line-height:1.6;white-space:nowrap}
+button:hover{border-color:var(--red)}
+button:disabled{opacity:.42;cursor:default}
+button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px}
+header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar,#tabs,.layout{max-width:1216px;margin:auto;padding:0 28px}
+.bar,.brand,#tabs,#tabs a,.begin,.ends,.mark,.record>div,.tagline,form,.options,#sideHead,.step,.stepbtn{display:flex;align-items:center}
+.bar{gap:10px;height:62px}
+.brand{font-weight:750;font-size:18px;gap:10px;margin-right:auto;white-space:nowrap}
+.brand b{background:#05665e;color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-size:20px}
+.brand em{border-left:1px solid var(--line);padding-left:12px;font-size:15px;font-style:normal;font-weight:550;color:var(--light)}
+.old{color:var(--red);font-size:14px;margin-left:8px}
+#search{background:var(--page);min-width:123px;text-align:left;color:var(--light)}
+kbd{padding:0 6px;background:var(--paper);border:1px solid var(--line);border-radius:4px;float:right}
+#tabs{gap:clamp(12px,1.85vw,26px);overflow-x:auto;scrollbar-width:none}
+#tabs a{flex-shrink:0;gap:6px;font-size:15px;height:48px;border-bottom:3px solid transparent}
+#tabs small{font:13px Consolas,monospace;color:var(--light)}
+#tabs a.active{border-color:var(--red);font-weight:bold;color:var(--red)}
+#tabs a.active small{color:inherit}
+.layout{display:grid;grid-template-columns:244px minmax(0,1fr);gap:32px;margin-top:26px;align-items:start}
+aside{position:sticky;top:calc(var(--top) + 22px);max-height:calc(100dvh - var(--top) - 32px);overflow:auto;scrollbar-width:thin;padding:0 4px 14px}
+#sideHead{justify-content:space-between;padding:8px 10px 12px;font-size:15px}
+#contents{display:grid;gap:3px}
+#contents a{display:grid;grid-template-columns:30px 1fr 14px;align-items:baseline;gap:6px;border-radius:7px;padding:9px 8px;color:var(--light);line-height:1.6;font-size:14px}
+#contents a.active,#contents a:hover{background:var(--tint);color:var(--red)}
+#contents small{font:12px Consolas,monospace;letter-spacing:-.4px}
+#contents b{color:var(--green)}
+#contents i{font-style:normal;color:var(--red);font-size:12px}
+.record{margin:20px 6px 0;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--light)}
+progress{display:block;width:100%;height:6px;border-radius:8px;border:none;margin:10px 0 18px;overflow:hidden;accent-color:var(--green);background:var(--line)}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--green)}
+.record>div,.options{gap:8px}
+.record button,.options button{flex:1}
+.sidetip{font-size:12px;margin:12px 6px;color:var(--light)}
+.mobile{display:none}
+main{min-width:0;padding-bottom:80px}
+article[hidden]{display:none}
+section,.intro{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:36px clamp(20px,4.1vw,58px);margin:0 0 18px;box-shadow:var(--shade)}
+.intro{position:relative;overflow:hidden;padding-top:30px;padding-bottom:30px}
+.hero{padding-block:38px}
+.titleart{position:absolute;color:var(--red);right:3%;width:34%;max-width:315px;top:50%;transform:translateY(-50%);pointer-events:none}
+.eyebrow{font-size:13px;color:var(--red);font-weight:bold;letter-spacing:1.4px}
+h1{font:700 clamp(30px,3.2vw,44px)/1.4 var(--serif);letter-spacing:.5px;margin:8px 0}
+.intro p{font-size:16px;color:var(--light);margin:4px 0 0}
+.begin{gap:24px;margin-top:23px;color:var(--red);font-size:15px;font-weight:600}
+.solid,.solid:hover{background:#05665e;border-radius:8px;color:white;padding:8px 18px}
+.solid:hover{background:#08554e}
+section{scroll-margin-top:calc(var(--top) + 14px);overflow-wrap:anywhere}
+.tagline{gap:10px;color:var(--light);font:13px Consolas,var(--font)}
+.tagline a{margin-left:auto;font-size:18px;color:var(--light)}
+.tag{color:var(--green);font:600 12px/1.5 var(--font);background:var(--mint);padding:3px 9px;border-radius:6px}
+[data-kind="★"] .tag{color:var(--red);background:var(--tint)}
+h2{margin:10px 0 4px;font-size:clamp(23px,2vw,30px);line-height:1.52;letter-spacing:-.5px}
+.ref{font-size:13px;color:var(--light);margin:6px 0 22px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+h3{font-size:20px;margin:32px 0 12px;line-height:1.55}
+p{margin:14px 0}
+ul,ol{padding-left:1.55em}
+li+li{margin-top:8px}
+li::marker{color:var(--red);font-weight:600}
+.lesson a,.ends a{color:var(--red);text-decoration:underline;text-underline-offset:4px;text-decoration-color:color-mix(in srgb,var(--red) 32%,transparent)}
+.lesson strong{font-weight:700;color:var(--red)}
+blockquote{margin:20px 0;padding:10px 18px;background:var(--mint);border-left:3px solid var(--green);border-radius:0 9px 9px 0;font-size:15px}
+blockquote strong{color:var(--green)!important}
+blockquote p{margin:6px 0}
+.tablebox,pre{overflow:auto;border:1px solid var(--line);border-radius:10px;margin:18px 0;scrollbar-width:thin}
+table{width:100%;border-collapse:collapse;line-height:1.68;font-size:15px;font-variant-numeric:tabular-nums;overflow-wrap:normal}
+th,td{padding:10px 13px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top;min-width:4.4em}
+th{font-size:14px;background:var(--code);font-weight:650}
+td:first-child{font-weight:550}
+tr:last-child td{border-bottom:none}
+td+td,th+th{border-left:1px solid var(--line)}
+tr:hover td{background:var(--mint)}
+code{font: .92em/1.8 "Sarasa Mono SC","Cascadia Mono",Consolas,"Microsoft YaHei",monospace;background:var(--code);padding:2px 4px;border-radius:4px;color:inherit}
+pre{background:var(--code);padding:18px 20px;font:15px/1.55 Consolas,monospace;overflow-wrap:normal}
+pre code{padding:0;font:inherit;font-family:"Sarasa Mono SC","NSimSun","SimSun",monospace}
+.quiz{border:1px solid var(--line);border-radius:10px;margin:20px 0 0;overflow:hidden}
+summary{cursor:pointer;background:var(--mint);color:var(--green);padding:14px 17px;line-height:1.7;font-size:15px;font-weight:600}
+summary:after{content:'展开解析 ＋';display:block;font-size:12px;margin-top:4px;font-weight:400}
+details[open] summary:after{content:'收起解析 −'}
+.answer{padding:2px 18px 6px}
+.mark,.ends,form,.step{justify-content:space-between}
+.mark{gap:10px;padding-top:22px;margin-top:24px;border-top:1px dashed var(--line);font-size:14px;color:var(--light)}
+.mark span{margin-right:auto}
+.mark [aria-pressed=true]{background:var(--mint);border-color:var(--green);color:var(--green)}
+.mark [aria-pressed=true][data-state=retry]{background:var(--tint);border-color:var(--red);color:var(--red)}
+.ends{padding:12px 6px;font-size:15px;gap:12px}
+.ends a:last-child{margin-left:auto}
+dialog{width:min(620px,92%);background:var(--paper);border-radius:16px;border:1px solid var(--line);padding:22px;color:var(--ink);box-shadow:var(--shade)}
+dialog::backdrop{background:#18171666}
+#term{display:block;width:100%;padding:9px 13px;border:1px solid var(--line);background:var(--page);border-radius:8px;font-size:16px;margin-top:16px}
+#results{max-height:56dvh;overflow:auto;margin-top:10px}
+#results a{display:block;padding:11px 5px;border-bottom:1px solid var(--line);font-size:15px}
+#results small{display:block;color:var(--light);line-height:1.6}
+#up{position:fixed;bottom:20px;right:18px;background:var(--paper);border:1px solid var(--line);box-shadow:var(--shade);width:40px;text-align:center;font-size:21px;border-radius:50%}
+.demo{border-radius:12px;border:1px solid var(--line);margin:18px 0 22px;overflow:hidden;background:var(--paper)}
+.step{gap:8px;padding:12px 16px;font-size:15px}
+.stepbtn{gap:6px}
+.stepbtn button{padding:4px 10px}
+.plot{background:var(--code);padding:14px 10px;overflow:auto;text-align:center}
+.plot svg{max-width:100%;height:auto;vertical-align:middle}
+.caption{font-size:15px;color:var(--ink);padding:12px 16px;line-height:1.65}
+.caption b{color:var(--red);font-variant-numeric:tabular-nums;margin-right:12px}
+.cells{display:flex;justify-content:center;gap:4px;margin:6px auto;min-width:max-content}
+.cell small{display:block;color:var(--light);font:12px/1.8 Consolas}
+.cell b{display:block;min-width:40px;padding:7px 5px;border:1px solid var(--line);background:var(--paper);border-radius:7px;font-size:15px}
+.plot svg[width="63"]{min-width:0}
+.cell.hot b{background:var(--red);color:var(--paper)}
+@media(max-width:1000px){
+.layout{grid-template-columns:200px minmax(0,1fr);gap:15px}
+.bar,#tabs,.layout{padding-inline:16px}
+#tabs{gap:19px}
+section,.intro{padding:26px 24px}
+.hero p{max-width:65%}
+#contents a{font-size:13px;grid-template-columns:28px 1fr 10px}
+.record button{font-size:13px;padding:5px}
+}
+@media(max-width:800px){
+:root{--top:100px}
+.bar{height:56px;gap:6px}
+#tabs a{height:43px;font-size:14px}
+.brand{gap:6px;font-size:16px}
+.brand b{width:29px;height:29px;font-size:17px}
+.mobile{display:block}
+#search{min-width:auto}
+kbd,.brand em{display:none}
+.bar button{font-size:13px;padding:5px 9px}
+.layout{display:block;margin-top:12px}
+aside{display:none;position:fixed;inset:var(--top) 0 auto 0;z-index:4;max-height:calc(100dvh - var(--top));padding:12px 18px 24px;background:var(--paper);box-shadow:0 18px 40px #17161724}
+aside.open{display:block}
+#contents a{font-size:15px;grid-template-columns:34px 1fr 18px}
+aside .record button{font-size:15px}
+h2{font-size:24px}
+table{font-size:14px;width:max-content;min-width:100%}
+td,th{max-width:250px;padding:9px 11px}
+.tablebox:has(tr>:nth-child(4):last-child) table,.tablebox:not(:has(tr>:nth-child(4))) table{width:100%}
+.tablebox:has(tr>:nth-child(4):last-child) th,.tablebox:not(:has(tr>:nth-child(4))) th{min-width:5em}
+.tablebox:not(:has(tr>:nth-child(4))) td{min-width:5em}
+#up{bottom:7px;right:5px;font-size:16px;width:31px;opacity:.86}
+.titleart{max-width:210px}
+}
+@media(max-width:540px){
+.bar,.layout,#tabs{padding-inline:11px}
+.bar button{padding:5px 7px}
+.old{font-size:12px;margin-left:2px}
+section,.intro{border-radius:12px;margin-bottom:12px;padding:22px 16px}
+.hero{padding:26px 17px}
+.hero p{font-size:14px;max-width:74%;text-wrap:balance}
+.titleart{width:29%;top:48%;right:2%}
+.eyebrow{font-size:11px}
+h1{font-size:28px}
+h2{font-size:22px}
+h3{font-size:18px}
+.begin{gap:12px;font-size:13px;flex-wrap:wrap}
+.solid{padding:7px 10px}
+.mark{gap:6px;font-size:13px}
+.mark button{padding:6px 10px;font-size:13px}
+pre{padding:12px 10px;font-size:14px}
+.answer{padding:2px 12px}
+.step{font-size:14px;padding:10px}
+.stepbtn button{font-size:13px;padding:4px 8px}
+.cell b{min-width:29px;padding:4px 3px;font-size:14px}
+.plot:has(.cell:nth-child(9)){padding:10px 4px}
+.cells:has(.cell:nth-child(9)){gap:2px}
+.cells:has(.cell:nth-child(9)) .cell b{font-size:12px;min-width:21px;padding:5px 1px}
+.cells:has(.cell:nth-child(9)) .cell{flex:1}
+.plot svg{min-width:min(100%,260px)}
+[data-demo=btree] .plot svg{min-width:390px}
+}
+@media(max-width:365px){.brand b,.titleart{display:none}.hero p{max-width:100%}}
+@media print{
+@page{size:A4;margin:15mm 14mm}
+:root,:root.dark{--paper:white;--page:white;--ink:#181818;--line:#bbb;--red:#085953;--green:#154637;--light:#555;--mint:#f1f6f2;--code:#f4f4f4;color-scheme:light}
+body{background:white;font-size:10.5pt;line-height:1.57}
+header,aside,.ends,.begin,.mark,.demo,.tagline a,#up,.titleart,dialog,summary:after{display:none!important}
+.layout,main{display:block;padding:0;margin:0}
+section,.intro{box-shadow:none;border-radius:0;border:0;padding:0;margin-bottom:16pt}
+section+section{padding-top:12pt;border-top:1px solid #ccc}
+h1{font-size:22pt}h2{font-size:16pt}h3{font-size:13pt;margin-top:13pt}
+.tagline,h1,h2,h3,.ref,summary{break-after:avoid}
+p,ul,ol{margin:7pt 0}
+.tablebox,pre,.quiz,.intro{overflow:visible}
+table{width:100%;min-width:0;table-layout:auto}
+td,th,table,pre,summary,.answer,blockquote,.intro p{font-size:9pt;line-height:1.55}
+td,th{padding:4px 5px;min-width:0;overflow-wrap:anywhere}
+pre{white-space:pre-wrap;padding:8px;overflow-wrap:anywhere}
+tr,pre,blockquote{break-inside:avoid}
+#map th:first-child{width:14%}
+.quiz{border:0;margin-top:9pt}
+summary{padding:5px 0;border-top:1px solid #ccc}
+.answer{padding:0}
+body.all article[hidden]{display:block}
+body.all article+article{break-before:page}
+.ref{margin:3px 0 10px;padding-bottom:5px}
+}
+.snapshots{display:none}
+.solid:hover{background:#08554e}
+.step>strong{line-height:1.45}
+@media(max-width:680px){.step{flex-wrap:wrap}.stepbtn{margin-left:auto}.begin{position:relative}.titleart{top:37%;width:23%;right:1%}.plot svg{min-width:0}}
+@media print{
+.demo{display:block!important;break-inside:avoid;overflow:visible;margin:10pt 0}
+.demo .step,.demo .plot,.demo .caption{display:none}
+.snapshots{display:flex;gap:14px;justify-content:center;padding:7px}
+.snapshots figure{flex:1;margin:0;text-align:center}
+.snapshots svg{width:100%;max-height:40mm}
+.snapshots figcaption{font-size:8.5pt;color:var(--light);line-height:1.4}
+.demo svg path{print-color-adjust:exact}
+}
+details[id]{scroll-margin-top:calc(var(--top) + 20px)}
+details:target{outline:2px solid var(--red);outline-offset:2px}
+@media print{
+ details:target{outline:0}
+ article[data-ch="06"] :is(p,ul,ol),article[data-ch="11"] :is(p,ul,ol){margin:5pt 0}
+ article:is([data-ch="06"],[data-ch="11"]) :is(.tablebox,.demo){margin:7pt 0}
+ article:is([data-ch="06"],[data-ch="11"]) :is(section,.intro){margin-bottom:11pt}
+ article:is([data-ch="06"],[data-ch="11"]) :is(.ref,h3){margin:5pt 0}
+ article:is([data-ch="06"],[data-ch="11"]) section+section{padding-top:7pt}
+ #map th:first-child{width:17%}
+ #map p{margin:5pt 0}
+ .snapshots figure{break-inside:avoid}
+}</style></head>
+<body><header><div class="bar">
+ <a class="brand" href="#map"><b>图</b>图论 <em>集合论与图论</em></a>
+ <button id="catalog" class="mobile">目录</button>
+ <button id="search">搜索 <kbd>/</kbd></button><button id="mode">深色</button><button id="print">打印</button>
+ <a class="old" href="https://lh314-pku.github.io/pku-dsa-2026-review/final/index.html">数算 A ↗</a></div>
+ <nav id="tabs" aria-label="章节"><a data-ch="start" href="#map">导读</a><a data-ch="06" href="#vertex"><small>06</small>概念</a><a data-ch="07" href="#walk"><small>07</small>连通</a><a data-ch="08" href="#euler"><small>08</small>遍历</a><a data-ch="09" href="#tree"><small>09</small>树</a><a data-ch="10" href="#inc"><small>10</small>矩阵</a><a data-ch="11" href="#face"><small>11</small>平面</a><a data-ch="12" href="#color"><small>12</small>着色</a><a data-ch="13" href="#sets"><small>13</small>匹配</a><a data-ch="14" href="#mst"><small>14</small>算法</a><a data-ch="work" href="#hw7">作业</a><a data-ch="replay" href="#listen">回放</a></nav></header>
+<div class="layout">
+ <aside id="side"><div id="sideHead"><strong>本章目录</strong><button class="mobile" id="closeSide">收起</button></div>
+ <nav id="contents" aria-label="本章目录"></nav><div class="record"><span id="progress"></span><progress value="0" max="70"></progress>
+ <div><button id="again">再练清单</button><button id="star">优先复习</button></div></div>
+ <div class="sidetip">进度仅保存在此浏览器</div></aside>
+ <main><article data-ch="start" data-name="从零开始">
+  <div class="intro hero"><div class="titleart"><svg viewBox="0 0 320 205" xmlns="http://www.w3.org/2000/svg" aria-label="五边形、五角星和辐条组成彼得森图" role="img">
+<defs><pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="currentColor" opacity=".22"/></pattern></defs>
+<path fill="url(#dots)" d="M26 17h288v176H26z"/>
+<g transform="translate(168 106) rotate(12)" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round">
+<path d="M0-94 89-29 55 76-55 76-89-29Z" fill="var(--tint)"/>
+<path d="M0-94V-48M89-29 46-15M55 76 28 39M-55 76-28 39M-89-29-46-15" opacity=".65"/>
+<path d="M0-48 28 39-46-15 46-15-28 39Z" stroke="var(--green)" stroke-width="3"/>
+<g fill="var(--paper)" stroke-width="3.5"><circle cy="-94" r="7"/><circle cx="89" cy="-29" r="7"/><circle cx="55" cy="76" r="7"/><circle cx="-55" cy="76" r="7"/><circle cx="-89" cy="-29" r="7"/></g>
+<g fill="var(--green)" stroke="var(--paper)" stroke-width="1.5"><circle cy="-48" r="6"/><circle cx="46" cy="-15" r="6"/><circle cx="28" cy="39" r="6"/><circle cx="-28" cy="39" r="6"/><circle cx="-46" cy="-15" r="6"/></g>
+</g></svg></div><div class="eyebrow">2026 秋　/　集合论与图论</div>
+ <h1>图论入门与复习</h1><p>教学单元 6–14　·　从第一张图到第一份证明</p>
+ <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#hw7">33 道作业 ↗</a><a href="review.pdf" download="图论入门与复习-2026秋.pdf">下载 PDF ↓</a></div></div>
+  <section id="map" data-kind="读" data-num="1">
+   <div class="tagline"><span class="tag">导读</span><span>01</span><a href="#map" aria-label="定位本节">#</a></div>
+   <h2>先看这张学习地图</h2><div class="ref">2026 秋教学网 · 单元 6–14 与《图论习题安排》</div>
+   <div class="lesson"><p><strong>从没学过图论？</strong> 拿一张纸，画三个点 A、B、C，只连 AB 和 BC。试问 A 能不能到 C？能，经过 B。A 和 C 相邻吗？不相邻。现在擦掉 B，连同接在它上面的两条线一起擦掉。剩下两个互相到不了的点。你已经用到了<strong>通路、相邻、割点</strong>三个概念。接下来每一章都从这样的动作开始。</p>
+<div class="demo" data-demo="first"></div>
+<p>按 / 搜索，输入题号（如 <a href="#q10_4">10.4</a>）即可跳到原题。</p>
+<p><strong>第一遍</strong>先读<a href="#tools">符号和证明</a>，顺着 06 到 14 学。每节先照画一次，盖住答案再独立重做。<strong>第二遍</strong>按下表右栏做作业。<strong>第三遍</strong>去<a href="#listen">课堂回放</a>找卡住的那一步，最后用<a href="#mock">合卷小测</a>检查会不会写。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>教学单元</th>
+<th>这章要回答的问题</th>
+<th>对应作业</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#vertex">06 基本概念</a></td>
+<td>一串数能不能画成简单图？两张图究竟是否相同？</td>
+<td><a href="#hw7">7.1–7.11 选题</a></td>
+</tr>
+<tr>
+<td><a href="#walk">07 连通性</a></td>
+<td>删几个点才能切断？怎样用一条最长路证出圈？</td>
+<td><a href="#hw7b">7.14–7.25 选题</a></td>
+</tr>
+<tr>
+<td><a href="#euler">08 欧拉与哈密顿</a></td>
+<td>边走一次还是点走一次？找不到时怎么证明不存在？</td>
+<td><a href="#hw8">8.4、7、13</a></td>
+</tr>
+<tr>
+<td><a href="#tree">09 树</a></td>
+<td>哪些条件等价？有标号的树怎样数？</td>
+<td><a href="#hw9">9.2、6、11</a></td>
+</tr>
+<tr>
+<td><a href="#inc">10 矩阵</a></td>
+<td>行列各代表谁？幂、模 2 和行列式分别在算什么？</td>
+<td><a href="#hw10">10.2、4</a></td>
+</tr>
+<tr>
+<td><a href="#face">11 平面图</a></td>
+<td>能否画到无交叉？多算或漏算了哪个面？</td>
+<td><a href="#hw11">11.6、7、16</a></td>
+</tr>
+<tr>
+<td><a href="#color">12 着色</a></td>
+<td>最少几种色？有多少种涂法？</td>
+<td><a href="#hw12">12.1–3、11–13</a></td>
+</tr>
+<tr>
+<td><a href="#sets">13 匹配等</a></td>
+<td>选点还是选边？如何证明答案已经最优？</td>
+<td><a href="#hw13">13.1、3、5、8</a></td>
+</tr>
+<tr>
+<td><a href="#mst">14 图算法</a></td>
+<td>要连全图、送信、走最短路还是安排工期？</td>
+<td><a href="#hw14">14.8、13</a></td>
+</tr>
+</tbody></table></div>
+<p>单元号按教学网讲义，习题号按《图论习题》。<strong>单元 6、7 合起来对应习题七</strong>。页码按 PDF 从 1 开始数，6–12 使用更新版，13、14 使用教学网现有版。未见单独的图论期末考纲，<strong>★ 是根据指定作业和后续依赖给出的学习建议</strong>。补充栏目也可能用到。回放提示、示例与解答均为辅助整理，不能代替正式考试通知。</p>
+<p>同仓库还有<a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/index.html">数算 A 笔试</a>、<a href="https://lh314-pku.github.io/pku-dsa-2026-review/index.html">数算 A 机考</a>。两门课共用图算法，符号和考法各有约定。复习数算时请回到它的正式大纲。</p>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="tools" data-kind="基" data-num="2">
+   <div class="tagline"><span class="tag">基础</span><span>02</span><a href="#tools" aria-label="定位本节">#</a></div>
+   <h2>符号、量词和第一份证明</h2><div class="ref">读单元 6 之前 · 数学工具</div>
+   <div class="lesson"><div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>看到</th>
+<th>读成一句话</th>
+<th>马上试一次</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>x ∈ S，x ∉ S</td>
+<td>x 在、不在 S 里</td>
+<td>B ∈ {A,B}</td>
+</tr>
+<tr>
+<td>S ⊆ T，S ⊊ T</td>
+<td>S 中的元素都在 T 里，后者还要求二者不同</td>
+<td>空集 ∅ 是每个集合的子集</td>
+</tr>
+<tr>
+<td>S ∪ T，S ∩ T，S ∖ T</td>
+<td>至少在一边，在两边，在左边而不在右边</td>
+<td>{A,B} ∩ {B,C} = {B}</td>
+</tr>
+<tr>
+<td>∣S∣，Σ，C(n,2)</td>
+<td>元素个数，逐项相加，n 个挑两个且不计顺序</td>
+<td>4 个人可配成 4×3÷2 = 6 对</td>
+</tr>
+<tr>
+<td>⌈x⌉，⌊x⌋</td>
+<td>向上、向下取整</td>
+<td>⌈2.1⌉ = 3，⌊2.9⌋ = 2</td>
+</tr>
+<tr>
+<td>∀，∃</td>
+<td>对每个，存在至少一个</td>
+<td>要否定“所有点度数都大于 1”，只找一个度数 ≤ 1 的点</td>
+</tr>
+<tr>
+<td>a 整除 b，b ≡ r (mod a)</td>
+<td>b 是 a 的整倍数，b 和 r 除以 a 余数相同</td>
+<td>13 ≡ 1 (mod 4)</td>
+</tr>
+</tbody></table></div>
+<p><strong>若 P 则 Q</strong> 记成 P ⇒ Q。知道 P 就足够推出 Q，所以 P 是充分条件，Q 是必要条件。要推翻这个箭头，找 P 真且 Q 假的例子。要证明“当且仅当”就分别写两个方向，或者给出每一步都能反推的等价变形。</p>
+<h3>范例　至少有两个人握手次数相同</h3>
+<p>假设有 n ≥ 2 人，每两人至多握一次，且无人和自己握手。把人画成点，一次握手画一条边。一个人可能握 0、1、…、n−1 次，表面上有 n 种可能。关键是 <strong>0 和 n−1 不能同时出现</strong>。某人握遍其他人，就不会有人一次都没握。故至多 n−1 种次数，却要分给 n 个人，至少两人一样。这一步叫抽屉原理。</p>
+<h3>写证明常用的四种起手式</h3>
+<ul>
+<li><strong>计数两次</strong>。先写“我要数的是端点出现次数”，按点数一次，按边再数一次。两个式子描述同一件事，所以相等。</li>
+<li><strong>反证</strong>。否定目标，推出与已知条件或已证定理矛盾。否定“至少 k”要写“至多 k−1”。</li>
+<li><strong>选极端对象</strong>。选一条最长路径后，它的端点不可能接到路径外。否则能继续走一步。写出这句理由才算用到了“最长”。</li>
+<li><strong>归纳</strong>。说明最小规模成立。假定规模更小且符合条件的图成立。删一个合适的点或边，先验证条件还在，再用归纳假设，最后把删的东西装回来。</li>
+</ul>
+<details class="quiz"><summary>一幅图里正好有 5 条边就一定连通吗？如何反驳？</summary><div class="answer"><p>取四个点两两连边后去掉一条，正好有 5 条边。再画第五个孤立点。这个图满足前提，却不连通。反例必须同时写清“满足前提”和“违背结论”。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="guide" data-kind="读" data-num="3">
+   <div class="tagline"><span class="tag">导读</span><span>03</span><a href="#guide" aria-label="定位本节">#</a></div>
+   <h2>遇到一道陌生证明题，先写哪三行</h2><div class="ref">全书通用 · 纸上练习</div>
+   <div class="lesson"><p>第一行圈出限定词。无向或有向、简单或允许重边、连通或任意、至少几个点，这些往往决定能否套定理。第二行把题意翻成符号。例如“每个人最多不认识一个其他人”是 d(v) ≥ n−2。第三行把目标改写成可以检验的动作，例如“证明不存在哈密顿圈”可以尝试删点后数分支。</p>
+<p><strong>求最小值</strong>要写下界和达到下界的方案。<strong>求最大值</strong>要写上界和达到上界的方案。<strong>所有非同构情形</strong>既要说明没有遗漏，也要用一个改名后不变的量证明各情形不同。<strong>给定算法</strong>要让人能复原中间步骤，遇并列先声明自己的选择顺序。</p>
+<blockquote>
+<p>读到看不懂的式子，就代入一张四点小图。先给点写名字，再列边集。接下来每改动一条边，只更新它的两个端点。数学符号能还原成这几步，才算读懂了。</p>
+</blockquote>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends">
+  <a href="#vertex">下一章　从点和边开始 →</a></nav></article><article data-ch="06" data-name="从点和边开始">
+  <div class="intro "><div class="eyebrow">UNIT　06</div><h1>从点和边开始</h1><p>先学会把图写下来、数清每一个端点，再判断两张图能否互相改名。</p></div>
+  <section id="vertex" data-kind="基" data-num="6.1">
+   <div class="tagline"><span class="tag">基础</span><span>6.1</span><a href="#vertex" aria-label="定位本节">#</a></div>
+   <h2>怎样把一张图写下来</h2><div class="ref">单元 6 · p.9–28</div>
+   <div class="lesson"><p>图 G = (V,E)。V 是点的集合，E 记录边。点可以代表城市、同学或课程。边的含义由题目决定。两条线在纸上交叉，<strong>没有标出顶点就不能在那里换路</strong>。</p>
+<p>无向边 AB 表示 A 与 B 相连，AB 和 BA 算同一条。有向弧 A→B 规定了走法，B→A 是另一条弧。把箭头忽略就得到底图。AB 与 A、B <strong>关联</strong>，A 和 B <strong>相邻</strong>，AB 与 BC 也相邻，因为两边有公共端点。</p>
+<h3>先数点，再数线，再数端头</h3>
+<p>设 V = {a,b,c,d,e}，无向边按编号依次为 aa、ab、ab、bc、cd、bd。图有 n = 5 个点，称 5 阶，m = 6 条边。aa 是环，两条 ab 是平行边，e 是孤立点。允许平行边时，用边号区分走了哪一条。<strong>简单图</strong>无环、无平行边。有向图中互为反向的弧可以同时出现。</p>
+<ul>
+<li>邻域 N(a) = {b}，按课件排除自己，邻点不重复数。闭邻域 N[a] = {a,b}。</li>
+<li>关联集 I(a) 含前三条边，共 3 条。度 d(a) 数端头，环给两个端头，所以 d(a) = 4。</li>
+<li>出邻居是沿箭头一步能到的其他点，入邻居是一步能指向自己的其他点。有向环给出度、入度各加 1。</li>
+<li>n 个点没有边叫零图 Nₙ，N₁ 是平凡图。课件另把点边都没有的退化情形叫空图。数分支时，每个孤立点自成一个分支。</li>
+</ul>
+<details class="quiz"><summary>4 个有名字的点能画多少张无向简单图？恰有两条边呢？</summary><div class="answer"><p>有 C(4,2) = 6 个不同点对。每对可以连或不连，互相独立，共 2⁶ = 64 张。恰选两对有 C(6,2) = 15 张。若忽略名字，两条边只有相交和不相交两类。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="degree" data-kind="★" data-num="6.2">
+   <div class="tagline"><span class="tag">★ 优先</span><span>6.2</span><a href="#degree" aria-label="定位本节">#</a></div>
+   <h2>握手定理与奇偶性</h2><div class="ref">单元 6 · p.30–39，习题 7.1–3</div>
+   <div class="lesson"><p>每条边有两个端头。按点把度相加，就把每条边算了两遍。因此 <strong>Σ d(v) = 2m</strong>。上例逐点数得 4、4、2、2、0，总和 12。平均度是 2m/n，最小度记 δ，最大度记 Δ。所有点度都等于 k 就称 k 正则，此时 kn = 2m。</p>
+<p>对有向图，每条弧恰有一个起点和一个终点。<strong>Σ d⁺ = Σ d⁻ = m</strong>，d = d⁺ + d⁻。有向完全图两点间正反各一条弧，共 n(n−1) 条。竞赛图每对只选一个方向，共 n(n−1)/2 条。</p>
+<h3>为什么奇度点一定成偶数个</h3>
+<p>把所有偶数项先划去，剩余的奇数项之和仍是偶数。奇数每两个凑成一个偶数，因此奇数项的个数为偶数。<strong>每个连通分支单独也能用这条结论</strong>。例如全图仅有两个奇度点，它们若分属两块，每块就只有一个奇度点，矛盾。</p>
+<h3>把上下界也代进去</h3>
+<p>一个 12 阶图中最小度至少 5，则 2m ≥ 12×5，m ≥ 30。若还有一个点的度至少 6，总和至少 61，又必须为偶数，故至少 62，即 m ≥ 31。求“至少”时用向上取整。若问最小值是否恰为 31，还需构造。</p>
+<details class="quiz"><summary>有 15 个顶点的 3 正则图存在吗？把 15 改成 16 呢？</summary><div class="answer"><p>15×3 为奇数，不存在。16×3 是偶数，只通过了必要检查。构造一个 16 边形，每个点再连正对的点，一共新增 8 条对径，每点度恰好为 3，故存在。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="havel" data-kind="★" data-num="6.3">
+   <div class="tagline"><span class="tag">★ 优先</span><span>6.3</span><a href="#havel" aria-label="定位本节">#</a></div>
+   <h2>度序列怎样变回图</h2><div class="ref">单元 6 · p.39–53</div>
+   <div class="lesson"><p><strong>可图化</strong>若允许环和重边，只需非负整数且总和为偶数。先把奇度需求的点两两配对连一条边，剩余每个点的需求都是偶数，用环补满。<strong>可简单图化</strong>还要防止自连和重连。</p>
+<h3>Havel–Hakimi 化简</h3>
+<p>降序排列。取出首项 d，把后面最大的 d 个数各减 1，重新排序。全部为 0 则成功。d 大于剩余项数、出现负数或原总和奇数都可直接否定。要画图，排序时始终带着点名。</p>
+<div class="demo" data-demo="havel"></div>
+<p>例如 A:3、B:2、C:2、D:2、E:1。先接 AB、AC、AD，余下 B、C、D、E 各要 1。接 BC、DE 即可。回算 A 接三条，E 接一条，其余各两条。反例 (3,3,1,1) 总和 8，但首点连遍后剩 (2,0,0)，无法继续。</p>
+<p><strong>为什么优先减大项不会错过解？</strong> 在某个实现中，若首点 v 连了小度点 y 却没连大度点 x，且 d(x) ≥ d(y)，则除 x、y 彼此外，x 一定还有一个邻点 z 不邻接 y。因为 y 已多占一个 v，若 x 的其他邻点全被 y 覆盖，就会 d(x) &lt; d(y)。把 vy、xz 换成 vx、yz。每点度没变，仍然简单。反复交换，便得到优先接大度点的实现。</p>
+<h3>Erdős–Gallai 不等式</h3>
+<p>降序非负整数列总和为偶数时，可简单图化等价于对每个 r = 1,…,n 都满足</p>
+<blockquote>
+<p>前 r 项之和 ≤ r(r−1) + 后面每个点的 min(r, dᵢ) 之和。</p>
+</blockquote>
+<p>左边是前 r 点要求的端头。内部边最多贡献 r(r−1)，外面一个点连接过来的边既不超过自己的度，又不超过 r。找一个 r 失败即可否定。例如 (3,3,1,1) 取 r=2，左边 6，右边 2+1+1=4。</p>
+<details class="quiz"><summary>(4,4,3,3,2,2) 能简单图化吗？自己写出每一轮。</summary><div class="answer"><p>删 4 后得到 (3,2,2,1,2)，重排成 (3,2,2,2,1)。删 3 得 (1,1,1,1)，两次配对归零。可行。每次删 d 后总和应恰好减少 2d，可据此查错。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="iso" data-kind="★" data-num="6.4">
+   <div class="tagline"><span class="tag">★ 优先</span><span>6.4</span><a href="#iso" aria-label="定位本节">#</a></div>
+   <h2>同构、补图与分类讨论</h2><div class="ref">单元 6 · p.55–64、91–93，习题 7.5、11</div>
+   <div class="lesson"><p>两图同构指存在点的一一对应，任意两点相邻当且仅当对应点相邻。多重图还要保留边数，有向图保留方向。平移、转动、把边画弯、改点名，都不会改变同构类型。</p>
+<p><strong>要证明同构</strong>，先匹配度数独特的点，再按邻居的度数缩小范围。写出双射，检查边被送到边。在两简单图边数相同时，双射已把所有边送过去就够了。<strong>要证明不同构</strong>，比较点边数、度序列、分支数、三角形数、桥、相同度点之间的邻接关系。某一项不同就结束。</p>
+<div class="demo" data-demo="iso"></div>
+<h3>什么时候看补图更省事</h3>
+<p>简单图的补图 G̅ 保留所有点，把每一对不同点的“连”和“不连”互换。故 d̅(v) = n−1−d(v)，m + m̅ = C(n,2)。两图同构当且仅当补图同构。若 G ≅ G̅ 称自补，边数是 n(n−1)/4。自补要求<strong>可以改名后相同</strong>。</p>
+<details class="quiz"><summary>路径 1–2–3–4 是自补图吗？请给出双射。</summary><div class="answer"><p>它的补边为 13、14、24，按顺序是 3–1–4–2。把原来的 1、2、3、4 依次映到 3、1、4、2 就行。单看两边都是三条边还不能下结论。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="families" data-kind="基" data-num="6.5">
+   <div class="tagline"><span class="tag">基础</span><span>6.5</span><a href="#families" aria-label="定位本节">#</a></div>
+   <h2>随手画出常见图族</h2><div class="ref">单元 6 · p.68–84</div>
+   <div class="lesson"><div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>怎样画</th>
+<th>点数与边数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>完全图 Kₙ</td>
+<td>不同点两两相连</td>
+<td>n，n(n−1)/2</td>
+</tr>
+<tr>
+<td>路 Pₙ、圈 Cₙ</td>
+<td>n 个点排队连相邻点，圈再把头尾接上</td>
+<td>这里下标取点数，边为 n−1、n</td>
+</tr>
+<tr>
+<td>完全二部图 Kᵣ,ₛ</td>
+<td>两列各 r、s 点，只连跨列的所有边</td>
+<td>r+s，rs。左列每点度 s</td>
+</tr>
+<tr>
+<td>星图 K₁,ₛ</td>
+<td>一个中心连 s 片叶</td>
+<td>s+1，s</td>
+</tr>
+<tr>
+<td>轮图</td>
+<td>在有 t 个点的圈中央加一点并连向整圈</td>
+<td>t+1，2t。下标先辨是圈长还是总阶数</td>
+</tr>
+<tr>
+<td>超立方体 Qᵣ</td>
+<td>所有 r 位 0/1 串，只差一位就连</td>
+<td>2ʳ，r·2ʳ⁻¹（r≥1）</td>
+</tr>
+<tr>
+<td>彼得森图 Petersen</td>
+<td>外五边形，内五角星，内外同位置相连，交叉处无点</td>
+<td>10，15。3 正则，围长 5，周长 9，直径 2，见<a href="#petersen">图解</a></td>
+</tr>
+</tbody></table></div>
+<p><strong>r 部图</strong>能把点分成 r 组，组内没有边。组间每对都连，才叫完全 r 部图。组大小为 nᵢ 时，完全 r 部图的边数可按组对相乘再加，也可用 C(n,2) 减去每一组内部的 C(nᵢ,2)。</p>
+<p><strong>固定 n、r 怎么让边最多？</strong> 先把跨组边补满。若大组 a 比小组 b 多至少 2 人，移一人过去，组内禁止的点对减少 (a−1)−b &gt; 0。一直移到各组大小差至多 1。例 n=10、r=4 分为 3、3、2、2，最多 45−3−3−1−1 = 37 条。</p>
+<details class="quiz"><summary>为什么 Q₃ 能分成两部？000 到 111 最少走几步？</summary><div class="answer"><p>按串里 1 的个数奇偶分组。每次只改一位，必切换组。三个位置都要改，至少三步，000→100→110→111 正好三步。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="ops" data-kind="基" data-num="6.6">
+   <div class="tagline"><span class="tag">基础</span><span>6.6</span><a href="#ops" aria-label="定位本节">#</a></div>
+   <h2>删、缩、导出、环和与积图</h2><div class="ref">单元 6 · p.86–101</div>
+   <div class="lesson"><p>设 G 是带一条对角线 AC 的正方形 ABCD。请在纸上描四份。</p>
+<ol>
+<li><strong>生成子图</strong>保留所有点，边可任选。例只留 AB、CD。若有 m 条可区分的边，共 2ᵐ 种。生成子图可以不连通。</li>
+<li><strong>点导出子图</strong> G[{A,B,C}] 必须把三点间所有原边都留下，得到三角形。只保留 AB、BC 得到子图，但漏了 AC。<strong>边导出子图</strong>指定边后只留这些边及其端点。</li>
+<li><strong>删点</strong> G−A 同时删掉 AB、AD、AC，剩 B–C–D。<strong>删边</strong> G−AC 仍有四个点。<strong>收缩</strong> AC 则把 A、C 合成一个点并去掉该边。此时到 B 有两条边，到 D 也有两条。数生成树要保留重数，做点着色可合并平行边。</li>
+<li><strong>并、交、差</strong>对边集做相应的集合运算。<strong>环和</strong> ⊕ 只留恰出现一次的边。三角形 ABC 与 ACD 环和恰是外圈 ABCD，因为 AC 出现两次。</li>
+</ol>
+<p><strong>联图</strong> G+H 先取不交的两图，再把两侧所有点两两跨接，多出 n₁n₂ 条边。<strong>课件的积图</strong>是笛卡尔积，点写成 (u,v)，每一步只沿其中一张图的一条边改变一个坐标。共 n₁n₂ 点、m₁n₂ + m₂n₁ 条边。</p>
+<details class="quiz"><summary>K₂ 与三角形做笛卡尔积会得到哪张图？</summary><div class="answer"><p>复制两份三角形，再把对应点相连，得到三棱柱。6 点，2×3+3=9 条边，每点度 3。两张零图 N₂ 和 N₃ 做联图则得到 K₂,₃，注意运算不同。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#map">←　从零开始</a>
+  <a href="#walk">下一章　从通路到连通度 →</a></nav></article><article data-ch="07" data-name="从通路到连通度">
+  <div class="intro "><div class="eyebrow">UNIT　07</div><h1>从通路到连通度</h1><p>先问走不走得到，再问删几个点或几条边才走不到。</p></div>
+  <section id="walk" data-kind="★" data-num="7.1">
+   <div class="tagline"><span class="tag">★ 优先</span><span>7.1</span><a href="#walk" aria-label="定位本节">#</a></div>
+   <h2>通路、路径、回路和圈</h2><div class="ref">单元 7 · p.4–21</div>
+   <div class="lesson"><p>想象在图上拿笔移动，每走一条边就记下新的顶点。长度数走过的边，点写了 6 个就是走了 5 步。多重图中要同时记边号。有向图沿箭头走。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>课件用语</th>
+<th>允许什么</th>
+<th>例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>通路 walk</td>
+<td>点、边都可重复</td>
+<td>A–B–A–C</td>
+</tr>
+<tr>
+<td>简单通路 trail</td>
+<td>边不能重复，点可以</td>
+<td>A–B–C–A–D</td>
+</tr>
+<tr>
+<td>初级通路 path，简称路径</td>
+<td>顶点不能重复</td>
+<td>B–C–A–D</td>
+</tr>
+<tr>
+<td>回路</td>
+<td>首尾相同</td>
+<td>A–B–A</td>
+</tr>
+<tr>
+<td>简单回路</td>
+<td>首尾相同且边不重</td>
+<td>两个三角形共一个点，从该点绕两圈</td>
+</tr>
+<tr>
+<td>初级回路 cycle，简称圈</td>
+<td>边不重，除首尾外顶点也不重</td>
+<td>A–B–C–A</td>
+</tr>
+</tbody></table></div>
+<p>无向简单图中 A–B–A 把同一条边走了两次，所以不能当成长度为 2 的圈。含圈的图中，最短圈长叫<strong>围长</strong> g，最长圈长叫<strong>周长</strong> c。例如一个正方形加一条对角线，g=3，c=4。</p>
+<h3>从“能走到”得到“一条路径”</h3>
+<p>若起终点不同，通路中出现同一点两次，就把从第一次出现到第二次出现的那段闭合部分删去。连接处仍是同一点，故仍能走通。每次长度严格减小，最终没有重复点。于是 n 个点的图中，两不同点可达就有不超过 n−1 步的路径。</p>
+<details class="quiz"><summary>A–B–C–B–D 长几步？去掉重复段后剩什么？原通路能被邻接矩阵四次幂数到吗？</summary><div class="answer"><p>4 步。删去 B–C–B 得 A–B–D。若是无向简单图，原通路重复使用 BC，仍被四次幂数到，因为乘法只检查每一步是否可行。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="longest" data-kind="★" data-num="7.2">
+   <div class="tagline"><span class="tag">★ 优先</span><span>7.2</span><a href="#longest" aria-label="定位本节">#</a></div>
+   <h2>用最短与最长把题目变简单</h2><div class="ref">单元 7 · p.23–32，习题 7.14、16</div>
+   <div class="lesson"><p><strong>最短路径不能抄近道</strong>。若无向最短路径上两个不相邻位置之间有边，用这条边替掉中间至少两步，就会更短。这样的额外连接叫弦。因此最短路径任意一段仍是两端间的最短路。</p>
+<p><strong>极大路径不能从端点继续接新点</strong>。最长路径一定是极大的，反过来未必。例三条臂长分别为 1、1、3 的树，两条短臂端点之间的路径已经无法向两端扩展，但最长要从长臂端点走到一个短臂端点。</p>
+<h3>证明最小度 δ ≥ 2 的简单图有长至少 δ+1 的圈</h3>
+<ol>
+<li>取最长路径 v₁,…,vₖ。若 v₁ 在路径外有邻居，把它接到最前面，矛盾。因此 v₁ 的邻居全在路径上。</li>
+<li>令 vⱼ 是这些邻居中下标最大的。至少 δ 个不同邻居占据位置 2 到 j，所以 j−1 ≥ δ。</li>
+<li>按顺序走 v₁ 到 vⱼ，再走一条边回 v₁。因 j≥3，得到一条长度 j ≥ δ+1 的圈。</li>
+</ol>
+<div class="demo" data-demo="longest"></div>
+<details class="quiz"><summary>为什么要写“简单图”？两点之间有四条平行边会怎样？</summary><div class="answer"><p>两点度数都是 4，但每点只有一个不同邻居，第二步“至少 δ 个不同邻居”不成立。最长的初级回路也只有两条边。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="distance" data-kind="基" data-num="7.3">
+   <div class="tagline"><span class="tag">基础</span><span>7.3</span><a href="#distance" aria-label="定位本节">#</a></div>
+   <h2>分支、距离、直径与二部图</h2><div class="ref">单元 7 · p.35–51</div>
+   <div class="lesson"><p>无向图中，互相能到达把所有点分成若干组，每组连同组内所有边是一个<strong>连通分支</strong>。记分支数 p(G)。全图只有一组叫连通。n 点 p 个分支至少有 n−p 条边，因为一开始 n 个孤立点，加一条边至多合并两组。连通图若恰有 n−1 条边，每一步都必须合并两组。</p>
+<p><strong>距离</strong> d(u,v) 是最短通路的长度，也叫短程线的长度。自己到自己是 0，不可达时按讲义记 ∞。直径是这些最短距离的最大值。C₇ 两点距离取顺逆时针中较短者，所以直径是 3。三角不等式 d(u,w) ≤ d(u,v)+d(v,w)，因为绕经 v 至少提供一条可走的路线。</p>
+<h3>二部图当且仅当没有奇圈</h3>
+<p><strong>必要</strong>。边只能跨组，沿圈走一步换一次组。要回到同组必须走偶数步。</p>
+<p><strong>充分</strong>。每个分支任选根，按最短距离分层。边的两端层号最多差 1，否则可以抄近道。如果同层两点相邻，在广度优先树中取它们到根路径上的最后一个共同祖先。从这里沿两条等长分支分别走到两点，加上同层边，恰成奇圈，矛盾。于是按层号奇偶分组就行。</p>
+<div class="demo" data-demo="bip"></div>
+<details class="quiz"><summary>图不连通时，为什么补图一定连通？</summary><div class="answer"><p>原图跨分支的两点在补图中直接相邻。同一分支内两点，可经另一分支任一点走两步。故补图连通且直径至多 2。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="directed" data-kind="基" data-num="7.4">
+   <div class="tagline"><span class="tag">基础</span><span>7.4</span><a href="#directed" aria-label="定位本节">#</a></div>
+   <h2>有向图中“走得到”有三种等级</h2><div class="ref">单元 7 · p.53–71</div>
+   <div class="lesson"><ul>
+<li><strong>弱连通</strong>，去掉方向后连通。A→B←C 符合，但 A、C 之间谁也走不到谁。</li>
+<li><strong>单向连通</strong>，任取两点，至少有一个方向能走到。A→B→C 符合，C 回不到 A。</li>
+<li><strong>强连通</strong>，任取两点都能互相到达。给上例添 C→A 就够了。因此强 ⇒ 单向 ⇒ 弱。反例已在上面。</li>
+</ul>
+<p>互相能到达的点合成一组，得到<strong>强连通分支 SCC</strong>。把每组缩成一个点并去掉内部边，所得图一定有向无环。否则圈上的组都能互达，原本就应合并。强分支把点划分开，极大单向连通子图则可能重叠，如 A→B←C 的两条边共享 B。</p>
+<h3>“被所有人仰慕”的题怎么做</h3>
+<p>令 x→y 代表 x 仰慕 y，允许传递。被所有人仰慕的点所在分支不能有通往别组的弧，否则那组也能回来，应合并。在缩点图上找出度为零的组，叫汇点。若有两个汇点，彼此不能到达，答案 0。若只有一个，从任一组沿弧走到不能再走，一定到它，整组的人都符合。</p>
+<details class="quiz"><summary>有一个点能到其他所有点，就一定单向连通吗？</summary><div class="answer"><p>A←B→C 中 B 能到所有点，但 A、C 不能互达任何方向。反过来单向连通确有一个这样的起点，可以按次序扫描全部点。当前候选到不了新点，就改用新点，它必能到旧候选，继而到此前所有点。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="cuts" data-kind="★" data-num="7.5">
+   <div class="tagline"><span class="tag">★ 优先</span><span>7.5</span><a href="#cuts" aria-label="定位本节">#</a></div>
+   <h2>割集、桥和连通度</h2><div class="ref">单元 7 · p.74–102</div>
+   <div class="lesson"><p>删除一组点连同关联边，若分支数增加，且<strong>这组点的每个真子集都不足以割开原图</strong>，按课件叫点割集。对边同理。只有一个成员时叫割点、割边（桥）。极小强调不能再缩，最小强调在所有候选中数量最少。</p>
+<p><strong>边是桥 ⇔ 边不在任何圈上</strong>。若在圈上，删去仍能沿另半圈绕行。若删去后端点仍相通，取一条替代路径并补回原边就得圈。删一条桥恰多一个分支，删一个割点可能多出好几个。</p>
+<div class="demo" data-demo="cut"></div>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>量</th>
+<th>怎样计算</th>
+<th>边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>κ(G) 点连通度</td>
+<td>最小点割集的大小</td>
+<td>完全图按规定 κ(Kₙ)=n−1，断开图为 0</td>
+</tr>
+<tr>
+<td>λ(G) 边连通度</td>
+<td>最小边割集的大小</td>
+<td>断开图为 0，非平凡连通图至少 1</td>
+</tr>
+<tr>
+<td>δ(G) 最小度</td>
+<td>所有点的度取最小</td>
+<td>只查看一个点的邻接情况</td>
+</tr>
+</tbody></table></div>
+<p>对非平凡无向简单图有 <strong>κ ≤ λ ≤ δ</strong>。后一个不等式因为把一个最小度点的所有边删掉就能孤立它。这里的整组边未必极小，可再缩小。由同一点的关联边组成的极小边割集叫扇形割集。说 k 连通指 κ ≥ k，3 连通的图也是 2 连通的。</p>
+<p><strong>怎么证明 κ 恰好是 k？</strong> 找出大小为 k 的割给上界，再证明删去少于 k 个任意点都不会断给下界。例 K₃,₅ 删去小侧三点剩五个孤点。删不超过两点，两侧都有点，同侧之间总能借另一侧走通，所以 κ=3。又 δ=3，夹出 λ=3。</p>
+<details class="quiz"><summary>一个三角形和另一个三角形仅共顶点 O。O 是割点吗？有没有桥？</summary><div class="answer"><p>删 O 剩两条分离的边，故 κ=1。每条边都在某个圈中，无桥，所以 λ≥2。最小度 2，于是 λ=2。O 的四条关联边全删能割开，但删掉通向同一侧的两条已经足够。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="menger" data-kind="★" data-num="7.6">
+   <div class="tagline"><span class="tag">★ 优先</span><span>7.6</span><a href="#menger" aria-label="定位本节">#</a></div>
+   <h2>Menger 定理、块与两种“不断”</h2><div class="ref">单元 7 · p.104–125，习题 7.18、22</div>
+   <div class="lesson"><p>选两个点 x、y。<strong>内部点不交</strong>是除 x、y 外不共点。<strong>边不交</strong>允许中间共点，只要求不共边。把上节两个三角形的左右各取一点，就能找到两条边不交的路，但都得经过 O。</p>
+<ul>
+<li><strong>Menger 点版</strong>。不同且不相邻的 x、y 之间，最少删多少个其他点能让两者不通，等于最多有多少条内部点不交的 x–y 路。若本就有 xy 直接边，删其他点无法阻断，故有“不相邻”限制。</li>
+<li><strong>边版</strong>。两不同点之间最少删边数等于最多边不交路径数。直观上，每条独立的路线至少得单独堵一次。定理还保证这个下界能达到。</li>
+<li><strong>全图版</strong>。对 n&gt;k 的简单图，k 连通等价于任意两个不同点之间有至少 k 条内部点不交的路径。特别地，n≥3 时任意两点共一个圈等价于 2 连通，沿两个方向走就是两条路。2 边连通只要求任意两点共一个简单回路。</li>
+</ul>
+<h3>块是极大无割点连通子图</h3>
+<p>检查一个子图内部有没有割点，再看能否扩大。一个桥连同其端点就是 K₂ 型的块。两个三角形只共 O 时，各自是块，O 属于两个块。这里“无割点”在每个块内部判断，O 在原图里仍然是割点。三阶及以上的块中任意两边共圈。</p>
+<h3>延伸　最省边的高连通图</h3>
+<p>κ≥k 推出 δ≥k，故 m≥⌈kn/2⌉。k=1 还要用连通性给出的 n−1。k≥2 时 Harary 图给出达到下界的构造。k 偶数时，环排 n 点，各向左右接最近 k/2 个点。k 奇且 n 偶时先接左右各 (k−1)/2 个，再接对径。k、n 都奇时可把点编为 0,…,n−1，对 i=0,…,(n−1)/2 补边 i 到 i+(n−1)/2。边数达到下界后，仍需证明它确有目标连通度。</p>
+<details class="quiz"><summary>正方形 ABCD 内没有对角线。A、C 至少删几个别的点才能隔开？若只展示两条路，得到了哪个方向的界？</summary><div class="answer"><p>A–B–C 和 A–D–C 内部点不交，至少删 2 个。删 B、D 确实能隔开，至多 2 个。两侧合得 2。展示路径本身给的是删点数下界。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#vertex">←　从点和边开始</a>
+  <a href="#euler">下一章　欧拉图与哈密顿图 →</a></nav></article><article data-ch="08" data-name="欧拉图与哈密顿图">
+  <div class="intro "><div class="eyebrow">UNIT　08</div><h1>欧拉图与哈密顿图</h1><p>一笔画完所有边，和逐个拜访所有点，需要两套不同的判断方法。</p></div>
+  <section id="euler" data-kind="★" data-num="8.1">
+   <div class="tagline"><span class="tag">★ 优先</span><span>8.1</span><a href="#euler" aria-label="定位本节">#</a></div>
+   <h2>欧拉问题先数奇点，再选起点</h2><div class="ref">单元 8 · p.5–14</div>
+   <div class="lesson"><p>在一张地图上，每条街都要走恰好一次，路口可以多次经过。这是<strong>欧拉</strong>问题。首先检查所有有边的部分能否连到一起。讲义定理直接假设连通，下表有向图先检查底图。单纯问走完所有边时孤立点不影响路线，问图是否按课件定义连通时仍要计入。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>要求</th>
+<th>无向图</th>
+<th>有向图，令 b(v)=出度−入度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>闭合的欧拉回路</td>
+<td>所有点度为偶数</td>
+<td>每点 b=0</td>
+</tr>
+<tr>
+<td>起终点不同的欧拉通路</td>
+<td>恰有两个奇点，任选其一出发</td>
+<td>一个点 b=1 作起点，一个点 b=−1 作终点，余点全为 0</td>
+</tr>
+</tbody></table></div>
+<p><strong>必要性</strong>。沿路线每进入一次中间点就要离开一次，因此关联边成对消耗。开放路线只有首尾各多用一条。<strong>充分性</strong>。全偶时从有边的点出发，只走没走过的边，第一次无路可走时必回到起点，否则终点仍有奇数条未用边。删去走过的边，余下各度仍偶。若还有边，原图连通保证旧回路上有点接着未用边，从该点再绕一圈并插入旧回路。有限次后每条边都用了一次。</p>
+<p>若恰有两个奇点，<strong>先临时把两点相连</strong>，求回路，再从新边处剪开。已有同端点边时临时边单独编号。有向开放情形要临时加“终点→起点”。</p>
+<details class="quiz"><summary>连通图有 6 个奇点。最少用几笔可以不重不漏地画完？</summary><div class="answer"><p>每一笔至多提供两个奇端点，下界 3。将六点两两配对，临时补三条边，求欧拉回路，去掉这三条临时边，得到三段。上下界吻合。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="splice" data-kind="基" data-num="8.2">
+   <div class="tagline"><span class="tag">基础</span><span>8.2</span><a href="#splice" aria-label="定位本节">#</a></div>
+   <h2>一笔画的两种算法与转轮问题</h2><div class="ref">单元 8 · p.15–20、28–33</div>
+   <div class="lesson"><p><strong>Fleury 法</strong>适合手算。若有奇点从奇点走，否则任选有边的点。每步在剩余图上选一条相邻未用边，除非只有这一条能走，否则避开桥。走过就划掉。桥把两端隔开，若提前跨过去，就再也回不来处理近侧余边。桥要在剩余图中重新判断。</p>
+<p><strong>逐步插入回路法</strong>允许先绕一段再回来补。两个三角形 ABC、CDE 仅共 C。先走 A–B–C–A 后，C 处还可以走 C–D–E–C。把后者插进第一次经过 C 的位置，得到 A–B–C–D–E–C–A。</p>
+<div class="demo" data-demo="splice"></div>
+<h3>如何让所有三位二进制串各出现一次</h3>
+<p>要求把 8 个数字围成一圈，每次看连续 3 位。先看相邻窗口的共同部分有 2 位。用 00、01、10、11 作点，把串 xyz 画成从 xy 到 yz 的一条有向边。每点入度、出度均为 2，且能靠不断追加目标位到达任一点，故有欧拉回路。</p>
+<p>例如圆环 <strong>00010111</strong>，沿圆依次读出 000、001、010、101、011、111、110、100，恰好八个。一般 q 种符号、长 k 的窗口，建 qᵏ⁻¹ 个点和 qᵏ 条弧。写完闭合回路时去掉尾部重复的 k−1 位。</p>
+<details class="quiz"><summary>如果每个三位串当成一个点，问题会变成什么？</summary><div class="answer"><p>相邻点要满足尾两位等于下一个的头两位。所有点恰走一次又回到开头，会变成哈密顿圈问题。把公共的短窗口当点、目标长串当边，才可以直接用入度出度判定。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="ham" data-kind="★" data-num="8.3">
+   <div class="tagline"><span class="tag">★ 优先</span><span>8.3</span><a href="#ham" aria-label="定位本节">#</a></div>
+   <h2>哈密顿圈不存在时，怎样写出证明</h2><div class="ref">单元 8 · p.42–53，习题 8.7</div>
+   <div class="lesson"><p>哈密顿路径要把所有点恰好访问一次。哈密顿圈还要回到起点，图中有多余边没用完全可以。n 个点的哈密顿路径用 n−1 条边，圈用 n 条。</p>
+<p><strong>找一个反证就够。</strong> 对 n≥3 的简单图依次看以下条件。</p>
+<ol>
+<li>有度 0 或 1 的点，则不可能进一次再出一次。度为 2 的点两条边都被迫选中，若迫使某点选三条边，或提前封闭成未覆盖全图的小圈，也不行。</li>
+<li>二部图中每走一步换一侧。圈必须两侧点数相等，路径两侧点数相差至多 1。</li>
+<li>找非空真子集 S，若 p(G−S) &gt; |S|，就无哈密顿圈。若 p(G−S) &gt; |S|+1，连哈密顿路径都没有。因为从圈上删 s 个点最多剩 s 段，从一条线删最多剩 s+1 段。原图其余的边只能把段接起来。</li>
+<li>若圈要经过一个区域，进出边数一定为偶数。可用这点限制可能取几条跨区边。</li>
+</ol>
+<p><strong>例</strong> K₂,₃ 删掉两点那侧，剩三个孤点。3&gt;2，否定圈。却有路径 右1–左1–右2–左2–右3。只找到某个 S 满足不等式不足以证明有圈，即便所有 S 都满足，也只过了必要条件。</p>
+<h3>彼得森图的反证</h3>
+<p>外圈标 0 到 4，内层对应点记 0′ 到 4′，内边连下标相差 ±2 的点，模 5 计算。跨内外的辐条只能选 2 或 4 条。选 2 条，外圈剩下要形成覆盖五点的路径，两端在外圈相邻。内星也需如此，两端下标差既要是 ±1 又要是 ±2，不可能。选 4 条，设不用 0–0′，则 0 与 0′ 各自层内两边都必须选。剩下外层只能再选 2–3，内层只能再选 1′–4′。此时 1–0–4–4′–1′–1 已封成小圈，矛盾。</p>
+<details class="quiz"><summary>一张图是欧拉图就一定有哈密顿圈吗？反过来呢？</summary><div class="answer"><p>两个共一点三角形全偶且连通，但有割点，删去它出现两块，故没有哈密顿圈。反方向看 K₄，沿外围可过四点回起点，但四点的度全为 3，不能一笔画。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="ore" data-kind="★" data-num="8.4">
+   <div class="tagline"><span class="tag">★ 优先</span><span>8.4</span><a href="#ore" aria-label="定位本节">#</a></div>
+   <h2>证明存在时用度数和与闭包</h2><div class="ref">单元 8 · p.55–67，习题 8.13</div>
+   <div class="lesson"><p>以下只谈无向简单图。一次检查所有<strong>不相邻</strong>的点对，不能挑一对就收工。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>已知</th>
+<th>推出</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>n≥2，每对非邻点度数和 ≥ n−1</td>
+<td>有哈密顿路径</td>
+</tr>
+<tr>
+<td>n≥3，每对非邻点度数和 ≥ n（Ore）</td>
+<td>有哈密顿圈</td>
+</tr>
+<tr>
+<td>n≥3，最小度 δ ≥ n/2（Dirac）</td>
+<td>有哈密顿圈，因为两点度之和至少 n</td>
+</tr>
+</tbody></table></div>
+<p>C₆ 有哈密顿圈，最小度仅 2。<strong>充分条件失效只能说该方法无法判断</strong>。</p>
+<h3>度数和怎样把路径弯成圈</h3>
+<p>已知一条覆盖全部点的路径 v₁,…,vₙ。首尾相邻就直接闭合，否则需要找到一个断口 i，同时有 v₁vᵢ₊₁ 和 vᵢvₙ 两条边。走 v₁,…,vᵢ，然后跳到 vₙ，倒着走到 vᵢ₊₁，最后回 v₁。每点恰好一次。</p>
+<div class="demo" data-demo="ore"></div>
+<p>断口共 n−1 个。首点能连到断口右端的有 d(v₁) 个，尾点能连到断口左端的有 d(vₙ) 个。若两数和至少 n，两个集合必重叠。</p>
+<p><strong>闭包法</strong>。给非邻点 u、v 补边，若原来 d(u)+d(v)≥n，补前补后有哈密顿圈等价。原有的圈不会消失。若新圈使用了补边，去掉它得以 u、v 为两端的覆盖路径，刚才的断口法能在原图重新闭合。因此可反复补符合条件的边。若补到完全图就证明原图有圈，这也给出 Ore 定理。路径版可加一个与所有点相邻的新点，新图有 n+1 点，旧非邻点度数和至少 n−1+2=n+1，得到圈后删新点即可。</p>
+<details class="quiz"><summary>两个 K₄ 共一个点且没有别的连接，能说明哪个阈值不能降低？</summary><div class="answer"><p>n=7。每对非邻点分居两块，度和 3+3=6=n−1。图有覆盖路径，但公共点是割点，所以无哈密顿圈。圈条件不能一般地降到 n−1。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="tournament" data-kind="基" data-num="8.5">
+   <div class="tagline"><span class="tag">基础</span><span>8.5</span><a href="#tournament" aria-label="定位本节">#</a></div>
+   <h2>竞赛图的插入法与完全图的分解</h2><div class="ref">单元 7 · p.63–67，单元 8 · p.68–85</div>
+   <div class="lesson"><p>竞赛图每对点之间恰有一条定向弧。<strong>必有哈密顿路径</strong>。先排好前 n−1 个点的路径。拿新点 x，从左到右找第一个被 x 指向的点，把 x 插在它前面。若有前驱，前驱必指向 x，因为 x 没有指向它。找不到就把 x 放末尾。单点为归纳起点。</p>
+<p><strong>强连通竞赛图（n≥3）还有哈密顿圈</strong>。取最长有向圈 C。若圈外点与圈之间既有入弧又有出弧，沿圈找方向发生切换的一对相邻点，便可插入。否则圈外点分成被 C 全体指向的 A 和全体指向 C 的 B。若圈外非空，强连通迫使两类都存在且有某条 a→b 从 A 跨到 B。用 u→a→b→v 替掉 C 上的 u→v，又延长了圈，矛盾。</p>
+<h3>多少个圈能互不抢边</h3>
+<p>K₂ₖ₊₁ 每点度 2k，每个哈密顿圈消耗每点两条边，故至多 k 个。用一个固定点 ∞ 和模 2k 的其余点。对 i=0,…,k−1，依次走 ∞，i，i−1，i+1，i−2，i+2，…，i−k，∞。有限点间的边两端之和交替为 2i−1、2i（模 2k），不同 i 不抢边。∞ 接出的端点也不重复，数边即知全部覆盖。K₂ₖ 则能取 k−1 个边不重圈，余一个完美匹配。</p>
+<details class="quiz"><summary>K₅ 给出两个边不重的哈密顿圈。</summary><div class="answer"><p>取点 ∞、0、1、2、3。两个圈为 ∞–0–3–1–2–∞ 和 ∞–1–0–2–3–∞。每圈用 5 条边，无重复，合计正好 10 条。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="knight" data-kind="补" data-num="8.6">
+   <div class="tagline"><span class="tag">补充</span><span>8.6</span><a href="#knight" aria-label="定位本节">#</a></div>
+   <h2>棋盘闭合巡游与度数判定的条件</h2><div class="ref">单元 8 · p.86–88，12 月 8 日回放约 1:49–1:52</div>
+   <div class="lesson"><p>国际象棋的马每步横向两格、纵向一格，或相反。把格子当点，合法的一跳当边。要求每格走一次再回原格，就是哈密顿圈。一步必换黑白色，所以黑白格数量不等立刻不行。但数量相等还不能保证能走完。</p>
+<p>按更新讲义的 Schwenk 定理，先把短边放在前面，设 m≤n。存在闭合巡游当且仅当下面三条同时成立。</p>
+<ol>
+<li>至少有一边是偶数。</li>
+<li>短边 m 不等于 1、2、4。</li>
+<li>尺寸不是 3×4、3×6、3×8。</li>
+</ol>
+<p>4×100 仍因短边 4 失败。3×10 与 8×8 都通过。<strong>只要求走完，不要求回来</strong>时，这个判据不能直接搬用。</p>
+<h3>看到一串度数，除了算最小值还能怎么做</h3>
+<p>把无向简单图的度数按<strong>升序</strong> d₁≤…≤dₙ 排列，n≥3。Chvátal 充分条件要求每个正整数 i&lt;n/2 都有 dᵢ&gt;i 或 dₙ₋ᵢ≥n−i。例如 (2,3,3,4,4,4) 只需检查 i=1、2，两次第一项都成立。此时 δ=2 达不到 Dirac 的 3，仍可判断有哈密顿圈。</p>
+<p>Fan 的常用版本还要求 <strong>2 连通</strong>。在 n≥3 的 2 连通简单图里，若每对距离恰为 2 的点中至少一个度 ≥n/2，就有哈密顿圈。不能漏前提。例如，两个互不相连的三角形里根本没有距离为 2 的点，条件空真，却没有遍历全图的圈。</p>
+<details class="quiz"><summary>给出英文单词，要求每个词恰用一次，前词尾字母接后词首字母，应该把什么当边？</summary><div class="answer"><p>每个词从首字母指向尾字母，变成一条有向弧。即使首尾相同也要保留各词对应的平行弧。查非零度部分的底图是否连通，再查出入度差，按欧拉通路排词。把每个词当顶点也可建模，但会丢掉这组方便的度数判据。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#walk">←　从通路到连通度</a>
+  <a href="#tree">下一章　树与生成树 →</a></nav></article><article data-ch="09" data-name="树与生成树">
+  <div class="intro "><div class="eyebrow">UNIT　09</div><h1>树与生成树</h1><p>连通且没有圈，能推出多少条性质？从证明走到计数。</p></div>
+  <section id="tree" data-kind="★" data-num="9.1">
+   <div class="tagline"><span class="tag">★ 优先</span><span>9.1</span><a href="#tree" aria-label="定位本节">#</a></div>
+   <h2>树的六种说法怎样互相推出来</h2><div class="ref">单元 9 · p.6–16</div>
+   <div class="lesson"><p>只有连通性要求时，圈上的边有备份，可以删除。删到刚好不能再删，得到<strong>树</strong>。一片<strong>森林</strong>允许多棵树互不连通。以下从非空有限无向简单图出发。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>等价条件</th>
+<th>拿到它怎样用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>连通且无圈</td>
+<td>定义。连通保证有路径，无圈排除第二条路径</td>
+</tr>
+<tr>
+<td>任意两点间恰有一条路径</td>
+<td>若有圈，圈上两点至少有两个走法</td>
+</tr>
+<tr>
+<td>无圈且 m=n−1</td>
+<td>无圈图的每条新边都合并两个分支，n−1 条后只剩一个</td>
+</tr>
+<tr>
+<td>连通且 m=n−1</td>
+<td>若有圈，删一边仍连通，违背连通图至少 n−1 条边</td>
+</tr>
+<tr>
+<td>极小连通</td>
+<td>每条边都是桥。任何圈都会破坏这一点</td>
+</tr>
+<tr>
+<td>极大无圈</td>
+<td>无圈且任添一条缺边就形成唯一的圈。若不连通可跨分支补边而无圈</td>
+</tr>
+</tbody></table></div>
+<p><strong>森林的计数式 m=n−p</strong>。先画 n 个孤点，按任意顺序把森林的 m 条边加回去。若某条边的两端已经相通，加上去就有圈，矛盾。每条边一定让分支数减 1。故最终 p=n−m。这一式同时给出树的边数和无圈图的边数上界。</p>
+<details class="quiz"><summary>7 个点 6 条边就一定是树吗？再添哪一个前提就够？</summary><div class="answer"><p>取一个三角形和一条四点路径，互不相连，3+3=6 条边，既不连通又有圈。再添“连通”或“无圈”中任意一条即可。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="leaf" data-kind="★" data-num="9.2">
+   <div class="tagline"><span class="tag">★ 优先</span><span>9.2</span><a href="#leaf" aria-label="定位本节">#</a></div>
+   <h2>树叶数与删叶归纳</h2><div class="ref">单元 9 · p.16–26，习题 9.2、11</div>
+   <div class="lesson"><p>非平凡树的叶是度数为 1 的点。树只有一个点时度为 0，要单独处理。取一条最长路径，端点在路外不能有邻居，在路内除紧挨的点外也不能再连，否则成圈。所以两端都是叶，至少有两片。</p>
+<h3>每多一个分叉，多少片叶要来补</h3>
+<p>握手定理给 Σd(v)=2(n−1)。从每个点扣掉 2，得 Σ(d(v)−2)=−2。叶子各贡献 −1，度为 2 的点贡献 0，其他点贡献正数。若度 i 的点有 nᵢ 个，</p>
+<blockquote>
+<p><strong>叶数 L = 2 + n₃ + 2n₄ + 3n₅ + …</strong></p>
+</blockquote>
+<p>例如两个 3 度点、一个 5 度点、任意多个 2 度点，需要 2+2+3=7 片叶。往边中间插入 2 度点只拉长路，不增加分叉。</p>
+<h3>怎样证明一幅稠密图里能找到某种树</h3>
+<p>若简单图 G 的最小度至少 k，则任给 k+1 个点的树 T，G 都含一个与 T 同构的子图。对树的点数归纳。单点显然。删去叶 x，记它的唯一邻居为 y。剩下 k 点树能在 G 中放好，因为所需的最小度只有 k−1。放好的 y 有至少 k 个邻居，已占用的其他点只有 k−1 个，所以还有空闲邻居可放 x。额外边可以舍弃，故只承诺子图。</p>
+<details class="quiz"><summary>K₄ 含四点路作为子图吗？作为导出子图呢？</summary><div class="answer"><p>取三条首尾依次相接的边即可。若要求四点导出，必须保留全部六条边，所以不行。这解释了为什么上面的归纳不要求新点远离其他旧点。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="basis" data-kind="★" data-num="9.3">
+   <div class="tagline"><span class="tag">★ 优先</span><span>9.3</span><a href="#basis" aria-label="定位本节">#</a></div>
+   <h2>生成树、基本回路和基本割集</h2><div class="ref">单元 9 · p.30–47</div>
+   <div class="lesson"><p>生成树 T 必须保留原图所有点。连通图反复删掉圈上的一条边，连通性不变，最终得到生成树。另一种方法从孤点开始只选不会成圈的边，直到连通。希望保留一个已经无圈的子图时，可用后者从该子图出发。</p>
+<p>固定一棵生成树，树中 n−1 条边叫<strong>树枝</strong>，剩余 m−n+1 条叫<strong>弦</strong>。弦的集合常称余树的边集，余下的边本身未必构成树。</p>
+<div class="demo" data-demo="basis"></div>
+<p>设原图是正方形 ABCD 加对角线 AC，生成树取 AB、BC、CD。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>出发动作</th>
+<th>怎样找</th>
+<th>本例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加弦 AC</td>
+<td>沿树找 A 到 C 唯一路径，再加 AC</td>
+<td>基本回路 AB、BC、AC</td>
+</tr>
+<tr>
+<td>加弦 AD</td>
+<td>沿树找 A 到 D 再闭合</td>
+<td>AB、BC、CD、AD</td>
+</tr>
+<tr>
+<td>删树枝 AB</td>
+<td>分成 A 与 BCD，找原图所有跨组边</td>
+<td>基本割集 AB、AC、AD</td>
+</tr>
+<tr>
+<td>删树枝 BC</td>
+<td>分成 AB 与 CD</td>
+<td>BC、AC、AD</td>
+</tr>
+<tr>
+<td>删树枝 CD</td>
+<td>分成 ABC 与 D</td>
+<td>CD、AD</td>
+</tr>
+</tbody></table></div>
+<p><strong>一弦一回路，一枝一割集</strong>。每个基本回路只含一条弦，每个基本割集只含一条树枝。检查某弦是否出现在某树枝的基本割集中，等价于检查该树枝是否出现在该弦的基本回路中。圈每跨过割一次就换边站，最后必须回来，故交边数为偶数。</p>
+<details class="quiz"><summary>原图的三角形 ACD 也是一个圈，为何上表没有它？</summary><div class="answer"><p>它含两条弦 AC、AD，不属于这棵树的基本回路。把表中两个基本回路做环和，共有的 AB 和 BC 抵消，正好留下 AC、CD、AD。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="exchange" data-kind="★" data-num="9.4">
+   <div class="tagline"><span class="tag">★ 优先</span><span>9.4</span><a href="#exchange" aria-label="定位本节">#</a></div>
+   <h2>两棵树之间怎样交换一条边</h2><div class="ref">单元 9 · p.45–48，12 月 1 日回放约 48–52 分</div>
+   <div class="lesson"><p>给两棵生成树 T、U，在 T 中取一条不属于 U 的边 e。删 e 后 T 分成 X、Y 两块。U 必有边跨过这两块，因为它连通。随便选一条这样的边 f 加入 T−e，重新连通，边数仍为 n−1，得到新树。若还要让 U−f+e 也为树，就沿 U 上 e 两端点的唯一路径选一条跨割边 f。它在 U+e 的圈上，删掉不会断开。</p>
+<h3>课堂延伸题　有两棵边不重的生成树，至少能造几棵？</h3>
+<p>设 n≥4，T 与 U 没有共同边。每棵有 n−1 条边。目标是至少 <strong>2n</strong> 棵。难点是防止把同一棵重复计数。</p>
+<ol>
+<li>原来的 T、U 给了 2 棵。</li>
+<li>对 T 的每一条 e，删去 e 并从 U 换入一条跨割边。得到 n−1 棵，每棵恰少一条不同的 T 边，所以互不相同。</li>
+<li>反过来对 U 的每条边做一次，得到另外 n−1 棵。</li>
+<li>第二组每棵含 n−2 条 T 边，第三组每棵只含 1 条 T 边。n≥4 时不同，且都和原两棵不同。于是总计 2+2(n−1)=2n。</li>
+</ol>
+<p>为什么写 n≥4？非平凡简单图有两棵边不重的生成树就要 C(n,2) ≥ 2(n−1)，约去 n−1 可得。允许平行边时要另外看小阶情况。</p>
+<details class="quiz"><summary>换进来的 f 若恰是 T 中另一条边会怎样？</summary><div class="answer"><p>不可能。T 删去 e 后，余下的每条树枝都在某个分支内部，不可能跨割。这是证明交换后边数仍为 n−1 的理由。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="prufer" data-kind="★" data-num="9.5">
+   <div class="tagline"><span class="tag">★ 优先</span><span>9.5</span><a href="#prufer" aria-label="定位本节">#</a></div>
+   <h2>怎样数生成树与标号树</h2><div class="ref">单元 9 · p.50–67</div>
+   <div class="lesson"><p><strong>题型一，给定一张图求生成树数 τ(G)</strong>。选非环边 e。生成树分为不用 e 和用 e 两类。不用它的正是 G−e 的生成树。用它的把 e 缩成一点，与收缩图的生成树一一对应。本文用 G/e 表示收缩。因此</p>
+<blockquote>
+<p>τ(G) = τ(G−e) + τ(G/e)。</p>
+</blockquote>
+<p>断开图为 0，树为 1，环不能选，桥必选。例正方形加 AC，删 AC 剩 C₄ 有 4 种断圈法。缩 AC 后，合并点到 B、D 各有两条平行边，独立二选一，共 4 种。合计 8。<strong>平行边不能合并成一种</strong>。也可用<a href="#laplace">矩阵树定理</a>。</p>
+<p><strong>题型二，点名固定，所有可能的树有多少</strong>。Prüfer 编码把 n≥2 的标号树变成长度 n−2 的序列。每次删当前编号最小的叶，写下它的邻居，剩两点停。注意记录的是邻居。</p>
+<div class="demo" data-demo="code"></div>
+<p>反解 (4,4,2) 时，点集 1 至 5。找当前还在且没有出现在剩余序列的最小编号，这是可以删的叶。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>剩余序列</th>
+<th>选叶</th>
+<th>接边</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4,4,2</td>
+<td>1</td>
+<td>1–4</td>
+</tr>
+<tr>
+<td>4,2</td>
+<td>3</td>
+<td>3–4</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>4–2</td>
+</tr>
+<tr>
+<td>空</td>
+<td>余 2、5</td>
+<td>2–5</td>
+</tr>
+</tbody></table></div>
+<p>每点在编码出现的次数是 d(v)−1。因为直到它自己成为叶或最后留下，每失去一条邻边就被记一次。故未出现的正是叶。每一步能唯一反解，对应为双射。序列每个位置有 n 种选择，所以 <strong>Cayley 公式为 n 的 n−2 次方</strong>。若给定各标号度 dᵢ，须全为正且和为 2n−2，答案是多重排列 (n−2)! / ∏(dᵢ−1)!。无标号题还要按同构去重，不能直接除 n!。</p>
+<details class="quiz"><summary>K₅ 去掉指定的一条边，还剩多少棵生成树？</summary><div class="answer"><p>共有 5³=125 棵，每棵 4 条边，边出现总次数 500。10 条边因对称各出现 50 次，所以剩 125−50=75 棵。注意“树中共有多少次用边”和“图中有多少条边”不同。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#euler">←　欧拉图与哈密顿图</a>
+  <a href="#inc">下一章　用矩阵描述图 →</a></nav></article><article data-ch="10" data-name="用矩阵描述图">
+  <div class="intro "><div class="eyebrow">UNIT　10</div><h1>用矩阵描述图</h1><p>把连接关系放进行和列，分别计算通路数、可达性和生成树数。</p></div>
+  <section id="inc" data-kind="★" data-num="10.1">
+   <div class="tagline"><span class="tag">★ 优先</span><span>10.1</span><a href="#inc" aria-label="定位本节">#</a></div>
+   <h2>关联矩阵是点对边</h2><div class="ref">单元 10 · p.6–16、52–54</div>
+   <div class="lesson"><p>画一个三角形，依次给边标号 e₁=12、e₂=23、e₃=13。左侧竖着写点，上方横着写边。<strong>一条边对应一列</strong>，与哪个点关联就在哪行写 1。下面的无向关联矩阵按讲义假设没有自环。</p>
+<pre><code class="language-text">     e₁ e₂ e₃
+v₁    1  0  1
+v₂    1  1  0
+v₃    0  1  1
+</code></pre>
+<p>无向无环边的列恰好两个 1，行和为度。若改成有向无环边，课件规定<strong>起点 +1，终点 −1</strong>，其余 0。列和变成 0，行中 +1 的个数为出度，−1 的个数为入度。不要把有向圈和自环混淆，这里只排除自环。</p>
+<h3>模 2 到底怎么加</h3>
+<p>只看余数，1+1=0，1+0=1，0+0=0。即一样就抵消，不一样就留 1。对无向矩阵，把几个点的行模 2 相加，内部边出现两次抵消，只剩从这几个点通往外面的边。例如第 1 与第 2 行相加得 (0,1,1)。这也解释了为什么缩点时能把两行合成一行，内部边对应零列，按需删除。有向带符号矩阵用普通相加，内部边也会抵消。</p>
+<p><strong>秩</strong>是能挑出的线性无关行的最大数，即没有一行可由其余行组合出来。连通图全体行模 2 和为零，任意非空真子集的行和却非零，因为总有跨边。因此删任意一行，余下 n−1 行无关。p 个分支各有一份全行和为零的关系，秩 n−p。</p>
+<details class="quiz"><summary>为什么上面三角形无向矩阵按普通实数算行列式会出错？</summary><div class="answer"><p>它的普通行列式为 2，实数下秩 3。模 2 时 2 变成 0，三行相加为零，秩才是 2。看见“无向关联矩阵秩 n−1”先在旁边写 GF(2)。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="minors" data-kind="★" data-num="10.2">
+   <div class="tagline"><span class="tag">★ 优先</span><span>10.2</span><a href="#minors" aria-label="定位本节">#</a></div>
+   <h2>从基本关联矩阵列出所有树</h2><div class="ref">单元 10 · p.14–26，习题 10.2</div>
+   <div class="lesson"><p>任选一个参考点，删掉它所在的行，得到基本关联矩阵 M₀。原图连通时从 m 列里选 n−1 列。对应的边能组成生成树，<strong>当且仅当</strong>选出的方阵在模 2 下满秩，等价于行列式为 1（模 2）。</p>
+<p>为什么？若有圈，沿圈把那些列相加，每个圈上点出现两次，和为零，所以列相关。反过来，若有非空一组列相加为零，删除的参考点那一行也必为偶数，因为端头总数为偶数。于是这些边构成非空偶度子图，必含圈。选 n−1 条无圈边就已经是树。</p>
+<h3>手算不用把每个行列式展开</h3>
+<p>挑一行中有 1 的位置作为主元，用它把同一列其他行的 1 全消掉，即将那一行加过去。继续到下一列。最后每一行都有不同的主元就满秩。若某行成了全零，或某列原来就是全零，方阵就失败。</p>
+<p>三角形删第 3 行得两行 (1,0,1)、(1,1,0)。任选两列都不相同且非零，故有 3 棵生成树。对较大的图，优先选入桥，再排除成圈的组合，见<a href="#hw10">完整选列练习</a>。</p>
+<details class="quiz"><summary>一幅 6 阶图有 8 条边，分成两个连通分支。无向关联矩阵的秩多少？删一行后能选出 5 个独立列吗？</summary><div class="answer"><p>秩 6−2=4。删掉一行不增加秩，选不出 5 个独立列。全图本来就没有生成树。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="powers" data-kind="★" data-num="10.3">
+   <div class="tagline"><span class="tag">★ 优先</span><span>10.3</span><a href="#powers" aria-label="定位本节">#</a></div>
+   <h2>邻接矩阵的乘法为什么能数通路</h2><div class="ref">单元 10 · p.30–37、42–48，习题 10.4</div>
+   <div class="lesson"><p>邻接矩阵 A 是<strong>点对点</strong>的 n×n 方阵。第 i 行第 j 列填 i→j 有几条弧。有向环在对角线上填实际条数。第 i 行和是出度，第 j 列和是入度。课件称无向简单图对应的对称矩阵为“相邻矩阵”，对角线为零，所有元素之和为 2m。</p>
+<h3>把矩阵乘法读成“在哪一站换乘”</h3>
+<p>设有 1→2、1→3、2→4、3→4、4→1。计算 A² 的 (1,4) 元素，拿 A 的第 1 行和第 4 列，对齐相乘再相加。</p>
+<pre><code class="language-text">从 1 出发到每个中转站    0 1 1 0
+各中转站能否到 4        0 1 1 0
+乘积之和              0+1+1+0 = 2
+</code></pre>
+<p>两条分别走 1→2→4 和 1→3→4。若 1→2 有两条弧，第一种走法就有两种选边方式。总数变为 3。</p>
+<p><strong>递推</strong>。已知长度 k 的计数矩阵 Aᵏ，再乘一次 A。固定最后一步的出发点 t，从 i 到 t 有 (Aᵏ)ᵢₜ 种走法，最后 t 到 j 有 Aₜⱼ 种选择。相乘后对 t 求和，就是 Aᵏ⁺¹ 的对应元素。点或边可以重复。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>题目措辞</th>
+<th>算哪个数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>从 i 到 j 恰走 k 步</td>
+<td>(Aᵏ)ᵢⱼ</td>
+</tr>
+<tr>
+<td>走 1 到 k 步</td>
+<td>A+A²+…+Aᵏ 中的相应值</td>
+</tr>
+<tr>
+<td>长度 k 的全部回路</td>
+<td>对角线和，即迹 tr(Aᵏ)，保留起点</td>
+</tr>
+<tr>
+<td>长度 k 的全部通路，不含回路</td>
+<td>所有元素之和减去迹</td>
+</tr>
+<tr>
+<td>简单无向图的三角形个数</td>
+<td>tr(A³)/6，每个三角形有 3 个起点、2 个方向</td>
+</tr>
+</tbody></table></div>
+<details class="quiz"><summary>无向简单图中，为什么 (A²)ᵢᵢ 等于 d(i)？为什么不能把 tr(A⁴) 除以 8 当作四边形数？</summary><div class="answer"><p>走两步回到 i，只能先选一个邻居，再沿原边返回，所以有 d(i) 种。四步回到起点时，可以重复往返同一条边，未必过四个不同点。K₂ 没有四边形却有四步回路。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="reach" data-kind="基" data-num="10.4">
+   <div class="tagline"><span class="tag">基础</span><span>10.4</span><a href="#reach" aria-label="定位本节">#</a></div>
+   <h2>可达矩阵与强连通分支</h2><div class="ref">单元 10 · p.38–41、49–51</div>
+   <div class="lesson"><p>只想知道能不能到，正数全部改成 1。设 I 是主对角线为 1、其余为 0 的单位矩阵。将 I+A+…+Aⁿ⁻¹ 的每个正元素改为 1，得到讲义可达矩阵 P。I 代表原地不动。上限 n−1 足够，因为不同点间有通路就能删去重复段得到路径。</p>
+<p><strong>手算更快的方法</strong>是逐行从起点做搜索，能到的全填 1。也可像 Floyd 那样依次放开中转点 k。若 Pᵢₖ 和 Pₖⱼ 都为 1，就把 Pᵢⱼ 设为 1，这叫 Warshall 算法。这里用“或、且”，计算距离时才是“取小、相加”。</p>
+<p>对弧 1⇄2、2→3，三行依次为 111、111、001。看 Pᵢⱼ 与 Pⱼᵢ 同为 1 的位置，得到强分支 {1,2}、{3}。无向图调换点顺序后，每个分支正好是一块全 1 的方阵，块之间全 0。</p>
+<details class="quiz"><summary>P 的对角线为 1，能否说明每点都位于正长度回路上？</summary><div class="answer"><p>不能。上例的 3 没有出边，仍能用 0 步到自己。若要求正长度，去掉 I 并检查 A 至 Aⁿ 的对角线，最长需要 n 步，例如有向 n 圈。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="laplace" data-kind="★" data-num="10.5">
+   <div class="tagline"><span class="tag">★ 优先</span><span>10.5</span><a href="#laplace" aria-label="定位本节">#</a></div>
+   <h2>矩阵树定理与两种运算的边界</h2><div class="ref">单元 10 · p.55–57</div>
+   <div class="lesson"><p>只要求生成树总数时，写度矩阵 D（对角线各为相应的度），减去无向相邻矩阵 A 得拉普拉斯矩阵 L。<strong>每行和为 0</strong>，可据此查错。删掉同一编号的一行和一列，剩下的行列式按普通整数计算，就是 τ(G)。整张 L 行列式为 0，不能直接拿来数。</p>
+<p>以 AB、BC、CA、CD 为例，删 D 行与 D 列。注意 C 原来的度仍为 3。</p>
+<pre><code class="language-text"> 2  −1  −1
+−1   2  −1
+−1  −1   3
+</code></pre>
+<p>三阶行列式按第一行展开，符号依次正、负、正。二阶矩阵的值为左上乘右下减右上乘左下。因此得 2×(6−1) + (−3−1) − (1+2) = 3。也可直接数，CD 必选，三角形删任一边，有 3 种。</p>
+<blockquote>
+<p>只有给每条无向边任选方向，写成一正一负的关联矩阵 B 时，才有 BBᵀ = D−A。无向 0/1 关联矩阵直接在整数上相乘得到 D+A（无环时），不能拿来替代矩阵树定理。<strong>列出每棵树用模 2 选列，求总数用整数余子式。</strong></p>
+</blockquote>
+<details class="quiz"><summary>一张三角形的 L 删任意同行同列后是怎样的？若在错误的数域上算会发生什么？</summary><div class="answer"><p>留下两行 (2,−1)、(−1,2)，值 4−1=3。若只按模 2 算就只剩奇偶性 1，丢掉了实际总数。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#tree">←　树与生成树</a>
+  <a href="#face">下一章　平面图与对偶 →</a></nav></article><article data-ch="11" data-name="平面图与对偶">
+  <div class="intro "><div class="eyebrow">UNIT　11</div><h1>平面图与对偶</h1><p>看清内外面和桥，学会用计数、结构或实际画法判断可平面性。</p></div>
+  <section id="face" data-kind="★" data-num="11.1">
+   <div class="tagline"><span class="tag">★ 优先</span><span>11.1</span><a href="#face" aria-label="定位本节">#</a></div>
+   <h2>平面嵌入、面与面的度</h2><div class="ref">单元 11 · p.8–27</div>
+   <div class="lesson"><p>问“可平面吗”是在问<strong>是否存在</strong>一种画法，使边只在公共端点相遇。给出的画法交叉，换一种画法可能不交叉。K₄ 画成正方形加两条对角线会交叉，把一点移到另外三点围成的三角形里，接三条线就没有交叉了。这样的具体画法称平面嵌入。</p>
+<p>边把纸面分成的每个连通区域是一个面，别漏掉最外面那一片。球面挖掉一点可以展开成平面，挖点所在的面成为外面。因此平面和球面可嵌入等价，哪一面当外面可以变。Jordan 曲线定理告诉我们，简单闭曲线把平面分成内外两区，从内到外必经边界。</p>
+<p><strong>面的次数</strong>沿边界走一周数边的出现次数。有几个边界部分就一起数。每条边左右各邻接一次面，<strong>桥的两侧是同一个面，仍贡献两次</strong>，故 Σ deg(R)=2m。</p>
+<div class="demo" data-demo="face"></div>
+<p>例三角形外再伸出一条悬挂边。内面次数 3，外面要沿悬挂边走出去再走回来，次数 3+2=5。相加 8，符合 m=4。若把悬挂边画到三角形里，两个面次数会对调。</p>
+<details class="quiz"><summary>一棵有 8 个顶点的树嵌入平面，有几个面？面次数多少？</summary><div class="answer"><p>树没有圈，只围出一个外面。7 条边都是桥，每条在该面边界走两遍，面次数为 14。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="planar" data-kind="★" data-num="11.2">
+   <div class="tagline"><span class="tag">★ 优先</span><span>11.2</span><a href="#planar" aria-label="定位本节">#</a></div>
+   <h2>欧拉公式和三条最常用的边数界</h2><div class="ref">单元 11 · p.29–51，习题 11.6、7、16</div>
+   <div class="lesson"><p>设 n 点、m 边、r 面、p 个连通分支。连通时 <strong>n−m+r=2</strong>。一般情形 <strong>n−m+r=1+p</strong>。</p>
+<h3>为什么恒等于 2</h3>
+<p>连通图若有圈，删去圈上一条边，连通性保留，两侧的不同面合为一个，m 和 r 各减一，差不变。删到树时 m=n−1，r=1，代入得到 2。对不连通图，可在不交叉的前提下逐步连接分支，加 p−1 条桥不添面。因此 n−(m+p−1)+r=2。</p>
+<h3>每个面至少有 ℓ 次边界经过</h3>
+<p>把 2m=Σdeg(R)≥ℓr 与 r=m−n+2 联立，得到 (ℓ−2)m≤ℓ(n−2)。若 p 个分支且同样的面次数下界成立，将 n−2 换成 n−p−1。用时先写下界为什么适用，尤其注意环和重边会产生一边面、二边面。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>已知</th>
+<th>推出</th>
+<th>能立刻否定的例子</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>简单平面图 n≥3</td>
+<td>m≤3n−6</td>
+<td>K₅ 有 10 条边，大于 9</td>
+</tr>
+<tr>
+<td>简单无三角形平面图 n≥3，包含二部情形</td>
+<td>m≤2n−4</td>
+<td>K₃,₃ 有 9 条边，大于 8</td>
+</tr>
+<tr>
+<td>简单外平面图 n≥2</td>
+<td>m≤2n−3</td>
+<td>K₄ 有 6 条边，大于 5</td>
+</tr>
+</tbody></table></div>
+<p>前两条先对连通图取 ℓ=3 或 4。树也直接满足对应界。分支多时可先补桥连通，不产生新圈。<strong>不能倒推</strong>。例如给 K₃,₃ 的一条边中间插一个点，n=7、m=10，满足普通边界，却仍无法平面嵌入。</p>
+<h3>从平均值推出必有一个小度点</h3>
+<p>简单平面图 n≥3 时平均度 2m/n ≤ 6−12/n &lt; 6，所以至少有一点度数不超过 5。无三角形时平均度小于 4，有点度数至多 3。这是删除一个点再归纳着色的起点。</p>
+<details class="quiz"><summary>10 点、14 边、2 个连通分支的平面嵌入有几个面？若每个面的次数至少为 5 呢？</summary><div class="answer"><p>r=1+2−10+14=7。若每面至少 5 次，面次数总和至少 35，实际只有 28，矛盾。不要直接套连通图公式。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="obstruction" data-kind="★" data-num="11.3">
+   <div class="tagline"><span class="tag">★ 优先</span><span>11.3</span><a href="#obstruction" aria-label="定位本节">#</a></div>
+   <h2>同胚、收缩与非平面证据</h2><div class="ref">单元 11 · p.52–59</div>
+   <div class="lesson"><p><strong>证明能画</strong>就交出画法。先画大圈，决定剩余路径放内侧还是外侧。圈上依次出现 a,b,c,d，则连接 a 到 c 与 b 到 d 的两条内部点不交路径，不能同时放在同一侧。<strong>证明不能画</strong>，先试边数界，无效再找结构。</p>
+<ol>
+<li><strong>Kuratowski 定理</strong>。不可平面等价于含有 K₅ 或 K₃,₃ 的细分作为子图。先丢弃不用的点边，再把路径中度为 2 的中间点抹平。答题时写出分支顶点和每条对应路径，检查各路径内部互不相交。</li>
+<li><strong>Wagner 判据</strong>。不可平面也等价于含 K₅ 或 K₃,₃ 作为子式。允许删点、删边、收缩边，再去掉多余环和重边。收缩可以合并高度数顶点，操作范围比抹平度 2 顶点更广。</li>
+<li><strong>极小非平面图</strong>本身不可平面，去掉任意一条边就可平面。K₅ 与 K₃,₃ 都是例子。不要与“极大平面图”混用。</li>
+</ol>
+<h3>一个能完整写出的收缩证据</h3>
+<p>彼得森图的五条内外辐条两两不共点，分别收缩。五个合并点由外圈连接相差 1 的编号，内星连接相差 2 的编号，模 5 恰覆盖全部十对，因此得到 K₅。若原图能平面嵌入，沿边把两端缩到一起仍能画，矛盾。</p>
+<details class="quiz"><summary>看到一幅图恰有 6 个度数至少 3 的点，就能说含 K₃,₃ 的细分吗？</summary><div class="answer"><p>不能。还要把这六个点分成两组，并分别找到九条跨组路径，内部两两不交且不经过其他分支点。三棱柱的六个点也都度 3，却可以平面嵌入。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="dual" data-kind="基" data-num="11.4">
+   <div class="tagline"><span class="tag">基础</span><span>11.4</span><a href="#dual" aria-label="定位本节">#</a></div>
+   <h2>对偶、极大平面与外平面</h2><div class="ref">单元 11 · p.23–27、60–88</div>
+   <div class="lesson"><p><strong>画对偶 G⁎</strong>。每个面里放一个点，包括外面。原图每条边都画一条穿过它的对偶边，连接两侧面对应的点。若两面共多条边，对偶中有平行边。桥的两侧同面，对偶中就是环。原图的环对应对偶的桥。</p>
+<p>对偶图连通，n⁎=r，m⁎=m。用欧拉公式得 r⁎=2−r+m=n−p+1。原图连通且保持嵌入时，再对偶一次回到原图。面次数等于相应对偶点度数。<strong>自对偶</strong>要求与对偶同构，故 n=r，连通时 m=2n−2。轮图是例子。C₄ 的对偶只有两点和四条平行边。</p>
+<p><strong>极大平面图</strong>是在简单图中再加一条缺边就无法保持可平面。n≥3 时等价于所有面都是三角形，包括外面。由 2m=3r 与欧拉公式得 m=3n−6，r=2n−4。若先知道简单且平面，边数达上限也能反推极大。</p>
+<p><strong>外平面</strong>要求存在所有点都在外面边界上的嵌入。可在外面放一个新点连向所有原点，故 m+n≤3(n+1)−6，推出 m≤2n−3。禁止结构换成 K₄、K₂,₃ 的细分。极大外平面图（n≥3）是外圈 n 边形加内部三角剖分。内部面 n−2 个，边 2n−3 条。把相邻内三角形连起来得到一棵树，n&gt;3 时两片叶对应两个只有两条外边相接的“耳尖”，度都为 2。删一个耳尖可做归纳。</p>
+<details class="quiz"><summary>能有五个面两两共享边界边吗？</summary><div class="answer"><p>不行。在对偶中选这五个点，每对至少一条边，选一条保留得到 K₅ 子图，和对偶图平面矛盾。只在角点相碰不能算共享边。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="grin" data-kind="补" data-num="11.5">
+   <div class="tagline"><span class="tag">补充</span><span>11.5</span><a href="#grin" aria-label="定位本节">#</a></div>
+   <h2>平面哈密顿圈、正多面体与格点面积</h2><div class="ref">单元 11 · p.31–35、90–103</div>
+   <div class="lesson"><p><strong>Tutte 充分条件</strong>。4 连通平面图有哈密顿圈。不能直接降为 3 连通，即使再加上 3 正则也有反例。<strong>Grinberg 必要条件</strong>。若有哈密顿圈，把 i 次面分成内部 aᵢ 个和外部 bᵢ 个，则 Σ(i−2)(aᵢ−bᵢ)=0。</p>
+<p>推导时注意哈密顿圈经过全部 n 个点，内部只有弦。设内弦 t 条，把一块盘分成 t+1 面，面次数总和 n+2t。减去每面两次，得 Σ(i−2)aᵢ=n−2。外面同理，两式相减。做否定题可找模数，使除一个特殊面外所有系数都能被它整除。</p>
+<p><strong>正多面体为什么只有五类参数</strong>。每面 p 边，每点度 q，p、q 至少 3。代入 pr=qn=2m 和欧拉公式得 1/p+1/q=1/2+1/m&gt;1/2。两者至少有一个为 3，另一个只能为 3、4、5。对应正四面体、立方体、正八面体、正十二面体、正二十面体。</p>
+<p><strong>Pick 公式</strong>。简单格点多边形内部 I 个格点，边界 B 个格点，面积 I+B/2−1。把所有格点连成不交叉的最小格点三角形，每个面积 1/2。若有 t 个小三角形，3t=2m−B，欧拉公式 I+B−m+t+1=2，消元即得。</p>
+<details class="quiz"><summary>若恰一个面次数为 4，其余面次数都与 2 模 3 同余，能有哈密顿圈吗？</summary><div class="answer"><p>不能。对 Grinberg 等式取模 3，其余项全部消失，唯一四次面留下 +2 或 −2，都不等于 0 模 3。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#inc">←　用矩阵描述图</a>
+  <a href="#color">下一章　点、面、边的着色 →</a></nav></article><article data-ch="12" data-name="点、面、边的着色">
+  <div class="intro "><div class="eyebrow">UNIT　12</div><h1>点、面、边的着色</h1><p>先求至少需要几种颜色，再数给定颜色下有多少种方案。</p></div>
+  <section id="color" data-kind="★" data-num="12.1">
+   <div class="tagline"><span class="tag">★ 优先</span><span>12.1</span><a href="#color" aria-label="定位本节">#</a></div>
+   <h2>先证至少，再实际涂出来</h2><div class="ref">单元 12 · p.3–22</div>
+   <div class="lesson"><p>把有冲突的两门课连起来。同一天不能安排相邻的课程，于是一天相当于一种颜色。一个<strong>正常点着色</strong>给每点一种颜色，要求每条边的两端不同色。可 k 着色允许只用部分颜色，色数 χ(G) 是最少需要的种数。自环要求同一个点和自己不同色，所以这里假定无环。</p>
+<p><strong>下界</strong>。团中点两两相邻，必须各用一色。含奇圈就至少 3 色。每个颜色类都是独立集，若最大独立集大小为 β₀，则 χ≥⌈n/β₀⌉。<strong>上界</strong>。写出合法分组或给每点实际涂色。两边相等才确定精确值。</p>
+<div class="demo" data-demo="color"></div>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>图</th>
+<th>点色数</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>非空零图、Kₙ</td>
+<td>1、n</td>
+<td>没有冲突、两两冲突</td>
+</tr>
+<tr>
+<td>有边的二部图、非平凡树</td>
+<td>2</td>
+<td>两侧用两色，至少一条边强迫两色</td>
+</tr>
+<tr>
+<td>偶圈、奇圈</td>
+<td>2、3</td>
+<td>交替到最后，奇圈末点需第三色</td>
+</tr>
+<tr>
+<td>轮图 Wₙ，n 为含中心的总点数</td>
+<td>n 奇取 3，n 偶取 4</td>
+<td>圈长 n−1，中心再添一种色</td>
+</tr>
+</tbody></table></div>
+<p><strong>贪心法</strong>按选定次序逐点涂最小可用色。每点最多 Δ 个邻居，至少一种颜色在 Δ+1 种中可用，故 χ≤Δ+1。给定顺序可能用多。Brooks 定理进一步说，连通简单图若既非完全图也非奇圈，χ≤Δ。</p>
+<p><strong>k 临界图</strong>按课件指色数为 k，删任一点后都下降。若某点度 ≤k−2，删它后用 k−1 色涂好，放回来时仍有空色，矛盾，故 δ≥k−1。</p>
+<details class="quiz"><summary>对路径 1–2–3–4，顺序 1、4、2、3 做贪心会怎样？</summary><div class="answer"><p>1、4 先同用颜色 A，2 因邻接 1 改用 B，3 同时挨着 A、B，被迫用 C。按自然顺序用 A、B、A、B 就能两色完成。因此贪心用 3 色仅给出上界。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="polynomial" data-kind="★" data-num="12.2">
+   <div class="tagline"><span class="tag">★ 优先</span><span>12.2</span><a href="#polynomial" aria-label="定位本节">#</a></div>
+   <h2>色多项式怎样递推</h2><div class="ref">单元 12 · p.24–42，习题 12.1–3</div>
+   <div class="lesson"><p>f(G,k) 计算给出 k 种<strong>有名字的颜色</strong>时有多少种合法点着色，允许颜色用不完。交换红、蓝会得到新的方案。使 f(G,k)&gt;0 的最小正整数 k 就是 χ(G)。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>公式</th>
+<th>下笔时的顺序</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>零图 Nₙ</td>
+<td>kⁿ</td>
+<td>各点任选</td>
+</tr>
+<tr>
+<td>完全图 Kₙ</td>
+<td>k(k−1)…(k−n+1)</td>
+<td>每次禁掉一种新颜色</td>
+</tr>
+<tr>
+<td>n 阶树</td>
+<td>k(k−1)ⁿ⁻¹</td>
+<td>选根再向外，每个新点只需避开父色</td>
+</tr>
+<tr>
+<td>圈 Cₙ</td>
+<td>(k−1)ⁿ + (−1)ⁿ(k−1)</td>
+<td>按一条边删缩，递推到三角形</td>
+</tr>
+<tr>
+<td>不相交的分支</td>
+<td>各自多项式相乘</td>
+<td>各组独立选择，颜色能跨组重复</td>
+</tr>
+</tbody></table></div>
+<h3>删边减，添边加</h3>
+<p>若 e=uv 是已有边，删掉它会多出“u、v 同色”的方案。把同色的两个点合成一个就能数出这部分，平行边在点着色中可简化。所以 <strong>f(G)=f(G−e)−f(G/e)</strong>。数生成树用加号，此处是减号。</p>
+<p>若 u、v 原本不相邻，把所有方案分成两类。异色的等于补边后的方案，同色的等于合点后的方案。所以 <strong>f(G)=f(G+uv)+f(G 合并 u,v)</strong>。</p>
+<p>算 C₄。删一边得四点树，缩一边得三角形。因此 f=k(k−1)³−k(k−1)(k−2)。代 k=2 得 2，代 k=3 得 18。也可直接分对顶点同色或异色，两法必须一致。</p>
+<h3>拼接处是完全图时</h3>
+<p>两块图只共享一个 Kₛ，其余部分没有跨边。分别计算再相乘，会把公共部分的颜色独立选了两次。先固定公共部分的某一组配色，利用颜色可互换，每种公共配色扩展数相同。因此乘积除以 f(Kₛ,k)。若有 p 块就除它的 p−1 次方，先约简成多项式，再代入可能使分母为零的小数值。</p>
+<p><strong>验算四步</strong>。非空简单图最高次 n 且首项系数为 1，次高次系数 −m，最低非零次为分支数 p，系数正负交替。同构图多项式相同，反向不成立，所有同阶树都是反例来源。</p>
+<details class="quiz"><summary>两个三角形共一条边，图的色多项式和色数是多少？</summary><div class="answer"><p>公共边两端先选 k(k−1) 种。剩下两个点互不相邻，各有 k−2 种，得 k(k−1)(k−2)²。代 2 为零，代 3 为 6，故 χ=3。也可用两个三角形的多项式相乘再除以 k(k−1)。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="mapcolor" data-kind="★" data-num="12.3">
+   <div class="tagline"><span class="tag">★ 优先</span><span>12.3</span><a href="#mapcolor" aria-label="定位本节">#</a></div>
+   <h2>面着色与五色定理的换色技巧</h2><div class="ref">单元 12 · p.44–54</div>
+   <div class="lesson"><p>按地图约定取连通无桥平面嵌入。两面共边才需异色，只碰一个角无妨。每面放一点，跨公共边连接，就转成对偶图的点着色。<strong>面色数 χ⁎(G) = χ(G⁎)</strong>。当原图各点度都为偶数，面可用两色，反向也成立，见<a href="#hw12b">12.13</a>。</p>
+<p><strong>六色定理的证明</strong>。简单平面图有度 ≤5 的点 v。删掉它，较小的图仍平面，用归纳假设涂六色。放回 v 时最多五种色被邻居占用，必有空色。归纳从单点开始。</p>
+<p><strong>五色时为什么还能腾出一种？</strong> 同样删点归纳，只剩 v 的五个邻居顺时针用尽 1、2、3、4、5 这一种困难情况。记对应点为 v₁ 到 v₅。</p>
+<ol>
+<li>只看颜色 1 和 3 的点组成的导出子图。若 v₁、v₃ 不连通，把含 v₁ 的整个双色分支对调 1 和 3。分支内部仍异色，分支外接触它的点不会用这两色。v₁ 变成 3，v₃ 未变，腾出 1 给 v。</li>
+<li>若 v₁、v₃ 连通，取一条双色路径。连上经过 v 的两条边形成简单闭曲线，v₂ 和 v₄ 位于两侧。只用 2 和 4 的路径无法穿过它，因此可在 v₂ 所在分支交换 2 和 4，腾出 2。</li>
+</ol>
+<p>四色定理给出更强上界。若题目指定证明五色定理，应掌握上面的归纳和分支换色。</p>
+<details class="quiz"><summary>为什么不能只把 v₁ 一个点从 1 改成 3？</summary><div class="answer"><p>它可能还有一个已经是 3 的邻居。必须沿 1、3 两色可达的整个分支一起互换，才不制造新冲突。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="edgecolor" data-kind="★" data-num="12.4">
+   <div class="tagline"><span class="tag">★ 优先</span><span>12.4</span><a href="#edgecolor" aria-label="定位本节">#</a></div>
+   <h2>边着色怎样化为排课与配对</h2><div class="ref">单元 12 · p.56–70，习题 12.11、12</div>
+   <div class="lesson"><p>给边着色，公共端点处不能出现相同颜色。最少颜色数记 χ′。同色的所有边互不碰头，恰好是一组匹配。最大度点的 Δ 条关联边全得异色，故 χ′≥Δ。</p>
+<ul>
+<li><strong>Vizing 定理</strong>。简单图的边色数只能是 Δ 或 Δ+1。不要向任意多重图直接套这个上界。</li>
+<li><strong>二部图</strong>。边色数等于 Δ，无环二部多重图也成立。用 Δ 色的思路是先加虚点和虚边补成两侧等大、每点度 Δ 的二部多重图，再反复取完美匹配，一轮一种颜色。最后删去补的边。理由见<a href="#hall">霍尔定理</a>。</li>
+<li><strong>完全图 Kₙ，n≥2</strong>。n 偶时 χ′=n−1，每轮一组完美匹配。固定一人，其余 n−1 人围圈，每轮固定者对正前方，其余按左右对称配对，旋转一格换下一轮。n 奇时每轮至多 (n−1)/2 场，总场数 n(n−1)/2，至少 n 轮。加一个虚人按偶数法恰好 n 轮，遇虚人轮空。</li>
+</ul>
+<h3>老师和班级怎样排课</h3>
+<p>左侧放教师，右侧放班级，每上一节课就有一条边，同一老师给同一班上两节就是两条平行边。每个时段相当于一种颜色，最少时段 Δ。固定时段数之后，还要尽量减少同一时段使用的教室。若共 m 节，至少需 ⌈m/Δ⌉ 间。两色边数若相差至少 2，在它们的交错路径中可以对调一条多一个多数色的路径，使两色数量更平均。反复做就能达到这个上界。</p>
+<details class="quiz"><summary>K₅ 的点色数和边色数都是 5，理由一样吗？C₄ 呢？</summary><div class="answer"><p>K₅ 的五个点两两冲突，点要五色。边有 10 条，每色至多放两条，且用五轮轮换能达到。C₄ 的点和边都可以交替两色。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="ramsey" data-kind="补" data-num="12.5">
+   <div class="tagline"><span class="tag">补充</span><span>12.5</span><a href="#ramsey" aria-label="定位本节">#</a></div>
+   <h2>六个人中一定有三个互相认识或互不认识</h2><div class="ref">单元 12 · p.71，习题 7.24</div>
+   <div class="lesson"><p>把相识涂红，不相识涂蓝，等价于在完全图每条边上二选一。这里允许同色边相邻，目标是找同色团，与上一节的正常边着色约束不同。</p>
+<p>任取一点 v，其余五人和它连的边至少三条同色。不妨是红色，另一端为 a、b、c。若这三点之间有任意红边，配 v 就得红三角形。若没有，它们彼此全蓝，得到蓝三角形。故 R(3,3)≤6。五人时将五边形边涂红，五条对角线涂蓝，两色各自成五圈，都没有三角形，故 R(3,3)=6。</p>
+<p>一般地 R(s,t) ≤ R(s−1,t)+R(s,t−1)。固定 v，红邻居够多时，内部有红的 s−1 团可接上 v，或已有蓝的 t 团。蓝邻居够多时同理。两侧不能同时不足。</p>
+<details class="quiz"><summary>一点连出至少六条红边，如何推出红 K₄ 或蓝 K₃？</summary><div class="answer"><p>在六个红邻居中用 R(3,3)=6。若得到蓝三角形已结束。若是红三角形，接上原点恰为红 K₄。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#face">←　平面图与对偶</a>
+  <a href="#sets">下一章　支配、覆盖、独立与匹配 →</a></nav></article><article data-ch="13" data-name="支配、覆盖、独立与匹配">
+  <div class="intro "><div class="eyebrow">UNIT　13</div><h1>支配、覆盖、独立与匹配</h1><p>每题先说清选谁、管谁，再看局部能否改进和全局是否最优。</p></div>
+  <section id="sets" data-kind="★" data-num="13.1">
+   <div class="tagline"><span class="tag">★ 优先</span><span>13.1</span><a href="#sets" aria-label="定位本节">#</a></div>
+   <h2>选的是点还是边，要求管住谁</h2><div class="ref">单元 13 · p.2–38、50–55</div>
+   <div class="lesson"><p>本章习题默认无向简单图。<strong>先按本课符号写中文</strong>。其他教材可能拿 α 表示独立数，本课却拿它表示覆盖数。下标 0 选点，下标 1 选边。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>要找的对象</th>
+<th>用一句话验收</th>
+<th>最优值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>支配集 D</td>
+<td>每个没选的点至少有一个邻居被选</td>
+<td>最小 γ₀</td>
+</tr>
+<tr>
+<td>点覆盖 C</td>
+<td>每条边至少有一个端点被选</td>
+<td>最小 α₀</td>
+</tr>
+<tr>
+<td>点独立集 I</td>
+<td>选中的点之间没有边</td>
+<td>最大 β₀</td>
+</tr>
+<tr>
+<td>团</td>
+<td>选中的点两两相邻</td>
+<td>最大团大小，亦记 ω</td>
+</tr>
+<tr>
+<td>边覆盖 W</td>
+<td>每点至少碰到一条选中的边</td>
+<td>最小 α₁</td>
+</tr>
+<tr>
+<td>匹配 M，又称边独立集</td>
+<td>每点至多碰到一条选中的边</td>
+<td>最大 β₁</td>
+</tr>
+</tbody></table></div>
+<p>“极小”表示已经不能删，“最小”表示全图找不到更小的。“极大”表示不能直接加，“最大”表示任何方案都不会更大。星图中心独自形成极大独立集，选全部叶子才是最大独立集（至少两叶时）。两者也都是极小支配集。</p>
+<h3>串起这些结论的三个短证</h3>
+<ol>
+<li><strong>C 是点覆盖 ⇔ V∖C 独立</strong>。只要外面有一条边，就漏盖了。取补集会反转包含关系，所以极小覆盖对应极大独立，最小对应最大，α₀+β₀=n。点独立在补图中变成团。</li>
+<li><strong>极大独立集一定是极小支配集</strong>。若外点和它毫不相邻就能加进来。删去任一成员后，这个被删点又恰好没人支配。因此 γ₀≤β₀。</li>
+<li><strong>没有孤立点时，点覆盖一定支配</strong>。每个未选点有边出去，边的另一端必须被选，故 γ₀≤α₀。孤立点一定进入支配集和极大独立集，却完全不需要点覆盖照顾。有孤立点时不存在边覆盖。</li>
+</ol>
+<details class="quiz"><summary>无孤立点图的一个极小支配集 D，为什么还能找到与它不交的极小支配集？</summary><div class="answer"><p>若 D 中有点 v 的全部邻居都在 D 中，删 v 后，v 仍有邻居照顾，原来的外点也都不与 v 相邻，所以不受影响。这与极小矛盾。故 D 的每点都邻接外部，补集支配全图，再从其中删去冗余点即可。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="enumerate" data-kind="★" data-num="13.2">
+   <div class="tagline"><span class="tag">★ 优先</span><span>13.2</span><a href="#enumerate" aria-label="定位本节">#</a></div>
+   <h2>怎样列全极小集，不漏掉较大的解</h2><div class="ref">单元 13 · p.39–44，习题 13.1</div>
+   <div class="lesson"><p>把字母 a 理解成“选择 a”。加号表示任选其一或都选，并排写 ab 表示二者都选。展开后按 <strong>aa=a、a+a=a、a+ab=a</strong> 化简。最后一式叫吸收。已有 a 就满足时，ab 作为候选集合包含 a，无法极小。</p>
+<p><strong>列极小点覆盖</strong>。每条边 uv 写一个括号 (u+v)，所有边的括号相乘。例如 AB、BC、BD、CD。前两个括号 (a+b)(b+c)=b+ac。再乘 (b+d) 得 b+acd。最后乘 (c+d)，得到 <strong>bc + bd + acd</strong>。三组都是极小点覆盖，最小值 2。取各自的点集补集得极大独立集 ad、ac、b。</p>
+<p><strong>列极小支配集</strong>。每个点 v 写一个括号，列入自己和所有邻居，也就是闭邻域 N[v]。同一例得到 (a+b)(a+b+c+d)(b+c+d)(b+c+d)。大括号中已有第一个括号的所有选项，故它的条件自动满足。化简成 (a+b)(b+c+d)=b+ac+ad。最小值 1。</p>
+<p><strong>列极小边覆盖</strong>。用边名当字母，每个点写它的所有关联边之和，所有括号相乘。极大匹配可按“试着再加一条与已选边不碰头的边”逐支枚举。每写下一组，要问还有没有办法继续加。</p>
+<details class="quiz"><summary>为什么不能把所有含三个字母的项都删掉，只留两个字母的项？</summary><div class="answer"><p>题目问极小。上例 acd 虽有三个点，删 a 会漏 AB，删 c 会漏 BC，删 d 会漏 BD，因此不能省去。只有包含另一份可行解的项能被吸收。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="cover" data-kind="★" data-num="13.3">
+   <div class="tagline"><span class="tag">★ 优先</span><span>13.3</span><a href="#cover" aria-label="定位本节">#</a></div>
+   <h2>最大匹配与最小边覆盖的等式</h2><div class="ref">单元 13 · p.50–67</div>
+   <div class="lesson"><p>被匹配边接住的点叫饱和点。若每点都饱和就是完美匹配。若只要求指定一侧全部饱和，叫该侧的完备匹配。无孤立点图中有 <strong>α₁+β₁=n</strong>。</p>
+<p><strong>先从最大匹配出发</strong>。β₁ 条边已经照顾 2β₁ 个点。每个没配到的点再加一条关联边。未配点之间不可能相邻，否则直接加边得到更大匹配。于是共用了 β₁+(n−2β₁)=n−β₁ 条边，给出 α₁≤n−β₁。</p>
+<p><strong>再从最小边覆盖出发</strong>。只看选中的边。若某边两端在这个子图里度都至少是 2，删它仍覆盖全图，矛盾。故每条边至少有一个叶端点，每个分支只可能是一颗星（包括单边）。这是有 n−α₁ 个分支的森林。每颗星取一条边，得匹配，故 β₁≥n−α₁。上下两界合成等式。</p>
+<h3>用同样大的两个对象证明最优</h3>
+<p>任意匹配中的边两两不共点，点覆盖至少为每一条出一个点，所以 <strong>β₁≤α₀</strong>。独立集中每个点都要用不同的边去盖，所以 <strong>β₀≤α₁</strong>。若给出大小一样的匹配与点覆盖，就同时证明了各自最优。一般图不保证等号，例如三角形 β₁=1、α₀=2。</p>
+<details class="quiz"><summary>一张无孤立点的 11 阶图，找到 5 条互不碰头的边。最小边覆盖是多少？</summary><div class="answer"><p>任何匹配最多 ⌊11/2⌋=5 条，已达到上界。添一条照顾剩下的点即可，最小边覆盖数 11−5=6。若剩下的是孤立点，就无法这样补。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="augment" data-kind="★" data-num="13.4">
+   <div class="tagline"><span class="tag">★ 优先</span><span>13.4</span><a href="#augment" aria-label="定位本节">#</a></div>
+   <h2>交错路径怎样把极大改成最大</h2><div class="ref">单元 13 · p.68–78</div>
+   <div class="lesson"><p>路径边在“未选、已选”之间交替，称 M 交错路径。若起终点是<strong>两个不同的未饱和点</strong>，首尾两条都是未选边，这是一条增广路径。把沿途边选与不选互换，也就是做环和 M⊕E(P)。内部每点仍配一条，两个端点都新配上，匹配数增 1。</p>
+<div class="demo" data-demo="augment"></div>
+<p>以路 1–2–3–4–5–6 为例。M={23,45}，不能直接再加边，已经极大。沿整条路翻转，得到 {12,34,56}，这才最大。不能因为一个未配点的所有邻居都有人配，就放弃给它配对。</p>
+<p><strong>Berge 定理</strong>。匹配最大当且仅当不存在增广路径。能增广当然还不最大。反过来若有更大的匹配 M′，看 M 与 M′ 的环和，公共边抵消。每点至多连两条边，且两条来自不同匹配，所以非平凡分支是交错路或偶交错圈。圈上两种边数相等，M′ 总数更多，必在某条路径上两端都用 M′ 的边。这条就是相对 M 的增广路径。</p>
+<details class="quiz"><summary>为什么一棵树若有完美匹配，则一定唯一？</summary><div class="answer"><p>假设有两个不同的完美匹配，环和非空。在不同的地方，每个点都恰有两条边，没有路径的端点，所以存在偶交错圈，和树无圈矛盾。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="tutte" data-kind="基" data-num="13.5">
+   <div class="tagline"><span class="tag">基础</span><span>13.5</span><a href="#tutte" aria-label="定位本节">#</a></div>
+   <h2>一般图的完美匹配与 Tutte 判据</h2><div class="ref">单元 13 · p.79–97</div>
+   <div class="lesson"><p>对任意 S⊆V，令 o(G−S) 表示删 S 后<strong>点数为奇数</strong>的连通分支数。Tutte 定理说，图有完美匹配当且仅当对每个 S 都有 o(G−S)≤|S|。取 S 为空也要成立。不要把奇数阶分支数与奇度点数、全部分支数混在一起。</p>
+<p><strong>必要性</strong>。每个奇数阶分支靠内部配对总会剩人，至少要借 S 中一个不同的人。<strong>反例</strong>。K₁,₃ 共四点，看似能配两对。删中心后有 3 个奇分支，却只有 1 个中心，所以不行。</p>
+<h3>充分性的反证思路</h3>
+<p>假设满足条件却没有完美匹配，不断补边直到再补任何缺边都会产生完美匹配，称所得图 H。补边只可能合并分支，奇分支数不会增加，故仍满足条件。取所有与其余点都相邻的点组成 S。目标是证明 H−S 的每一块都是完全图。</p>
+<p>若某块不完全，取其中一条两步短程线 u–v–w，uw 缺边。v 不在 S，另有 x 与 v 不邻接。分别补 uw、vx 得两个完美匹配，每个必须用各自补的边。两匹配的环和为若干偶圈。若两条补边分处不同圈，在各圈选避开补边的那一套即可。若同圈，剪去两条补边，剩两条偶数长度的路径，每条一端在 {u,w}，另一端在 {v,x}。用 v 连向<strong>另一条路径</strong>的 u 或 w，这条边原就存在。余下两条路径各删了一个端点，均能沿路两两配对。两种情形都得到 H 的完美匹配，矛盾。</p>
+<p>因此每块完全。每个奇数阶块取一点配给 S 中不同的点，各块剩余点成对配完。图总阶为偶数，S 余下点数也偶且构成完全图，一样能配完，最终矛盾。</p>
+<details class="quiz"><summary>无桥的 3 正则图为什么一定有完美匹配？</summary><div class="answer"><p>取删 S 后一个奇数阶分支 H。数从 H 向 S 的边为 3|V(H)|−2|E(H)|，必为奇数。只有一条时这条边是桥，故至少三条。所有这样的边不超过 S 提供的 3|S| 个端头，所以 3o(G−S)≤3|S|，套 Tutte。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="hall" data-kind="★" data-num="13.6">
+   <div class="tagline"><span class="tag">★ 优先</span><span>13.6</span><a href="#hall" aria-label="定位本节">#</a></div>
+   <h2>二部图的 Hall 条件和 König 定理</h2><div class="ref">单元 13 · p.99–120，习题 13.8</div>
+   <div class="lesson"><p>左侧 X 为要安排的小组，右侧 Y 为可用人选。<strong>Hall（霍尔）条件</strong>要求对每个 S⊆X，有 |N(S)|≥|S|。这里 N(S) 是这组点的邻居取并集，同一个人出现三次也只能算一个。条件等价于存在饱和 X 的匹配。</p>
+<div class="demo" data-demo="hall"></div>
+<p>A 和 B 都只认识 1，C 认识 2、3。每组都有人可选，全体也恰好有三个人，但 {A,B} 只有一个共同候选，故不行。要否定只需这一个集合。要肯定可以直接给出全配方案，或证明所有子集都满足条件。</p>
+<h3>为什么邻居够就一定排得出来</h3>
+<p>必要性由每组需要一个不同人立即得到。充分性取最大匹配。若左边有一个未配点 x，从它出发左到右走非匹配边，右到左走匹配边。记可达左点为 S（含 x），可达右点为 T。</p>
+<ul>
+<li>T 中每点都已配，否则找到增广路径。</li>
+<li>T 中匹配对象恰好是 S 去掉 x，因而 |S|=|T|+1。</li>
+<li>S 的每个邻居都在 T。非匹配边可以直接走，匹配边的右端本来就是进入这个左点的来路。故 N(S)=T，违反 Hall。</li>
+</ul>
+<h3>不枚举子集的两条捷径</h3>
+<p>若左边各度至少 t，右边各度至多 t，t≥1，数从 S 发出的边就有 t|S| ≤ 边数 ≤ t|N(S)|。特别地，k 正则二部图（k&gt;0）两侧一样大，有完美匹配，去掉它仍正则，反复可分成 k 组边不重的完美匹配。</p>
+<p><strong>König 定理</strong>。二部图的最大匹配数等于最小点覆盖数。从左边<strong>全部</strong>未配点同时出发做刚才的搜索，得 S、T。取 (X∖S)∪T，即左边没到的加右边到的。若某边漏盖，就有一条从 S 到 T 之外的边，和 N(S)=T 矛盾。每条匹配边恰选到一个端点，所选点全部饱和，故覆盖大小恰为匹配数。</p>
+<details class="quiz"><summary>在 A、B 只连 1，C 连 2、3 的例子中，用 A–1、C–2 作最大匹配，如何构造最小点覆盖？</summary><div class="answer"><p>从 B 出发到 1，再回到 A。因此 S={A,B}，T={1}。取 {C,1}，选两个点盖住了全部边。匹配也有两条，证明双方都最优。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#color">←　点、面、边的着色</a>
+  <a href="#mst">下一章　图算法与网络 →</a></nav></article><article data-ch="14" data-name="图算法与网络">
+  <div class="intro "><div class="eyebrow">UNIT　14</div><h1>图算法与网络</h1><p>从一个具体目标选择算法，手算关键状态，解释为什么能停。</p></div>
+  <section id="mst" data-kind="★" data-num="14.1">
+   <div class="tagline"><span class="tag">★ 优先</span><span>14.1</span><a href="#mst" aria-label="定位本节">#</a></div>
+   <h2>同一张图，最小生成树和最短路怎么选</h2><div class="ref">单元 14 · p.5–14、42–44</div>
+   <div class="lesson"><p>边旁的数叫权，可以代表时间、费用或长度。先把题目要求的总成本写成一句话。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>问题</th>
+<th>选择</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>连通全部点，铺路总费用最低</td>
+<td>最小生成树 MST</td>
+<td>每条买下的边计费一次</td>
+</tr>
+<tr>
+<td>从某地到其他各地分别最短</td>
+<td>非负权用 Dijkstra</td>
+<td>单独比较每条起点到终点的路线</td>
+</tr>
+<tr>
+<td>无权图最少走几条边</td>
+<td>BFS</td>
+<td>先进先出，先到近层再到远层</td>
+</tr>
+<tr>
+<td>先探索到底，回退再试别的分支</td>
+<td>DFS</td>
+<td>递归或用栈保存尚未完成的探索</td>
+</tr>
+</tbody></table></div>
+<p>设 AB=2、AC=3、BC=2、BD=6、CD=2。画 A、B、C、D 四点，按这张表连线。</p>
+<div class="demo" data-demo="mst"></div>
+<p><strong>Kruskal 避圈法</strong>。把边按权从小到大排，取 AB、BC、CD，已连通就停。总权 6。若某边的两端已在同一个分支就跳过。用并查集维护分支，主要耗时在排序 O(m log m)。<strong>Prim 逐步短接法</strong>从一个点长出一棵树，每次选从已进树的点到树外的最轻边，直到收齐所有点。</p>
+<p><strong>割性质给出正确性</strong>。设选中的森林已经能扩成某棵最优树。选一个不切开已选边的割，令 e 为跨割最轻边。若最优树没有它，加 e 出现圈，另有跨割边 f 在圈上。删 f 仍为树，成本不增，已选边也没损失。因而可以放心选 e。反过来，圈上唯一最重的边不属于任何最优树，破圈法可从重到轻删非桥。</p>
+<p><strong>Dijkstra</strong> 从 A 开始，起点为 0，其余为 ∞。每轮固定当前最小暂定距离的点 u，所有邻点用 min(旧距离,d[u]+边权) 更新，这叫松弛。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>已确定到</th>
+<th>B</th>
+<th>C</th>
+<th>D</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>2</td>
+<td>3</td>
+<td>∞</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2</td>
+<td>min(3,4)=3</td>
+<td>8</td>
+</tr>
+<tr>
+<td>C</td>
+<td>2</td>
+<td>3</td>
+<td>min(8,5)=5</td>
+</tr>
+<tr>
+<td>D</td>
+<td>2</td>
+<td>3</td>
+<td>5</td>
+</tr>
+</tbody></table></div>
+<p>所以 A 到 D 是 A–C–D，花 5。沿最小树走 A–B–C–D 却花 6。Dijkstra 能固定最小值，是因未确定点再绕一段非负路不会变小。有负边不能直接用这个论证，最小生成树却允许负权。</p>
+<details class="quiz"><summary>如果 B–C 和 A–C 同为 2，Kruskal 会有唯一结果吗？</summary><div class="answer"><p>三角形 ABC 的三条边都为 2，任取两条都能连三点，再连 CD 即得总权 6 的树。有多种最优解。并列时写明所用次序。</p>
+</div></details>
+<p>还想练具体表格，可以打开同站数算的 <a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/index.html#visit">BFS / DFS</a>、<a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/index.html#mst">Prim / Kruskal</a>、<a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/index.html#dij">Dijkstra</a> 与 <a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/index.html#floyd">Floyd</a>。</p>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="pert" data-kind="基" data-num="14.2">
+   <div class="tagline"><span class="tag">基础</span><span>14.2</span><a href="#pert" aria-label="定位本节">#</a></div>
+   <h2>关键路径与工期</h2><div class="ref">单元 14 · p.15–18</div>
+   <div class="lesson"><p>PERT 网络把事件当点，带时长的活动当有向边。事件要等所有前置工作完成才能发生。假设依赖无环、无额外资源冲突。多起点和多终点可用耗时 0 的边接入统一源、汇。</p>
+<p><strong>正向求最早，取最大</strong>。按拓扑序处理，TE(起点)=0，TE(v)=max[TE(u)+w(u,v)]。<strong>反向求最晚，取最小</strong>。TL(终点)=TE(终点)，TL(u)=min[TL(v)−w(u,v)]。所有后续任务都不能晚，故选最紧的限制。</p>
+<p>例 S→A 为 3，S→B 为 2，A→T 为 2，B→T 为 5。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>TE</th>
+<th>TL</th>
+<th>事件缓冲 TL−TE</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S</td>
+<td>0</td>
+<td>min(5−3,2−2)=0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>A</td>
+<td>3</td>
+<td>7−2=5</td>
+<td>2</td>
+</tr>
+<tr>
+<td>B</td>
+<td>2</td>
+<td>7−5=2</td>
+<td>0</td>
+</tr>
+<tr>
+<td>T</td>
+<td>max(3+2,2+5)=7</td>
+<td>7</td>
+<td>0</td>
+</tr>
+</tbody></table></div>
+<p>所以工期 7，关键路径 S–B–T。<strong>活动</strong> u→v 的总时差是 TL(v)−TE(u)−w(u,v)。只看两个端点都关键还不够，一条捷径可能早早到达却必须等前置任务。</p>
+<details class="quiz"><summary>课件八个事件中 TE 是 0,1,2,4,8,9,6,12，TL 是 0,2,2,6,10,11,6,12。如何找到关键路径？</summary><div class="answer"><p>逐项相减得 0,1,0,2,2,2,0,0。候选事件是 1、3、7、8。查边时长 2、4、6，每条活动时差均为零，1→3→7→8 总计 12。若只有时间表没有边，还不能凭这些数字认定它们直接相连。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="postman" data-kind="★" data-num="14.3">
+   <div class="tagline"><span class="tag">★ 优先</span><span>14.3</span><a href="#postman" aria-label="定位本节">#</a></div>
+   <h2>中国邮递员问题，原来的街都得走</h2><div class="ref">单元 14 · p.19–28，习题 14.8</div>
+   <div class="lesson"><p>目标是从一个点出发回到起点，<strong>每条边至少走一遍</strong>，总权最小。这里处理无向、连通、非负权。原图每条边都要走，所以第一笔费用一定是原边权和 W。剩下只需考虑复制哪些边。</p>
+<ol>
+<li>数奇度点。没有奇点，直接走欧拉回路。恰有两个，重复它们之间一条最短路。</li>
+<li>有 2k 个奇点时，先求所有奇点间的最短距离。另画一张只含奇点的完全图，用距离标边。即使原图中没有直接边也要填。</li>
+<li>求这张图上的最小权完美匹配。四个奇点有三种配法，六个奇点有 5×3×1=15 种。</li>
+<li>回到原图，复制每对之间最短路上的每条边。中间点多出两个端头，不变奇偶。两端各多一个，恰好全部转偶。求欧拉回路，核对使用次数。</li>
+</ol>
+<p><strong>最优性</strong>。任一可行走法多走的边构成多重图，它的奇点正是原奇点。这些额外边能分解为配对奇点的若干段和一些圈。非负权圈不会降低费用，每一段至少花费相应最短距离，总额至少是最小配对费。上面的方案恰好达到。</p>
+<details class="quiz"><summary>从 O 到三片叶 A、B、C 的距离为 1、2、3，没有其他边。最短投递闭路多长？</summary><div class="answer"><p>O 和三叶共 4 个奇点。配 O–A 与 B–C，费用 1+(2+3)=6。换另两种也一样。原边和 6，合计 12。每条边都是桥，来回各一次也能直接证明。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="tsp" data-kind="★" data-num="14.4">
+   <div class="tagline"><span class="tag">★ 优先</span><span>14.4</span><a href="#tsp" aria-label="定位本节">#</a></div>
+   <h2>货郎问题，城市各去一次</h2><div class="ref">单元 14 · p.29–41，习题 14.13</div>
+   <div class="lesson"><p>TSP 要在带权完全图中找最短哈密顿圈。邮递员复制的是<strong>原图奇点</strong>间的路。下面的最小权匹配法处理的是<strong>最小生成树奇点</strong>。近似比的证明要求无向、非负、满足三角不等式，直接走不能比绕路贵。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>方法</th>
+<th>做法</th>
+<th>能保证什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最邻近</td>
+<td>当前位置选最近未访点，最后回起点</td>
+<td>快，但容易留下昂贵的最后一跳</td>
+</tr>
+<tr>
+<td>最小生成树法</td>
+<td>树边全加倍，走欧拉回路，跳过重复顶点，保留最后回起点</td>
+<td>度量情形不超过最优值的 2 倍</td>
+</tr>
+<tr>
+<td>最小权匹配法 Christofides</td>
+<td>给树的奇点加最便宜的完美匹配，再欧拉遍历和跳点</td>
+<td>度量情形不超过最优值的 1.5 倍</td>
+</tr>
+</tbody></table></div>
+<p><strong>2 从哪来</strong>。最优圈删一条边得到生成树，故 MST 权 ≤ 最优圈长 OPT。加倍后 ≤2OPT，三角不等式使跳点不增重。<strong>1.5 从哪来</strong>。只保留最优圈经过的树奇点，短接后长度 ≤OPT。其上隔边取一组，得到两份完美匹配，较便宜的最多 OPT/2。只有两个奇点时把往返同一边看成两条。再加 MST 就是 1.5OPT。</p>
+<h3>精确法　按已经去过哪些点做动态规划</h3>
+<p>固定从 1 出发，S 是除 1 以外已经访问的点，i∈S 是当前终点。F(S,i) 表示从 1 出发恰好访问 S 中每点一次并停在 i 的最短长度。</p>
+<ul>
+<li>F({i},i)=w(1,i)。</li>
+<li>枚举倒数第二点 j∈S∖{i}。F(S,i)=min[F(S∖{i},j)+w(j,i)]。</li>
+<li>S 为其余全部点时，再取 min[F(S,i)+w(i,1)]，别忘回程。</li>
+</ul>
+<p>例 w₁₂=3、w₁₃=5、w₂₃=4。F({2,3},3)=3+4=7，加 5 回家得 12。反方向也得 12。一般时间 O(n²·2ⁿ)，空间 O(n·2ⁿ)。求精确解和找近似路线是两个任务。未发现一般 TSP 的多项式时间精确算法，不等于证明这样的算法不存在。</p>
+<details class="quiz"><summary>给出一条长度 31 的回路，就能说最优值是 31 吗？</summary><div class="answer"><p>只给出了上界。要有相同的下界，或说明枚举了所有可能的回路且没有更小值。无向完全图固定起点后，n≥3 时反向等价，共 (n−1)!/2 条可检查。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="flow" data-kind="基" data-num="14.5">
+   <div class="tagline"><span class="tag">基础</span><span>14.5</span><a href="#flow" aria-label="定位本节">#</a></div>
+   <h2>从搜索到强连通分支、最大流和最小割</h2><div class="ref">单元 14 · p.42–58</div>
+   <div class="lesson"><p><strong>BFS</strong> 用队列，首次发现时就标记并排队。<strong>DFS</strong> 沿一条路深入，走不动才退。邻接表下每点一次、每条边常数次，均为 O(n+m)。无向图求分支可从每个尚未访问的点重新出发。有向图仅从某点能到全图，不保证其他点能回来。</p>
+<h3>强分支的两种求法</h3>
+<p><strong>两遍 DFS</strong>。第一遍在原图上记录每点搜索结束的时刻。第二遍把所有弧反向，按第一遍结束时间从晚到早选未访问的点出发。第二遍每次新搜到的整组就是一个强分支。因为在缩点图上，先处理的是原图还没处理的源分支，反向后它出不去。</p>
+<p><strong>Tarjan</strong> 一遍 DFS。首次到 u 时置 dfn[u]=low[u]=递增序号，并压入待分组栈。看弧 u→v。若 v 未访问，递归后用 low[v] 更新 low[u] 的最小值。若 v 已访问且仍在栈内，用 dfn[v] 更新。若 v 已出栈就忽略。处理完发现 low[u]=dfn[u]，从栈顶弹到 u 为止，弹出的构成一组。例 1→2→3→1、3→4，4 单独先弹，3 看到仍在栈的 1，低值沿递归返回给 2，最终 3、2、1 一起弹出。</p>
+<h3>最大流不只沿原方向走</h3>
+<p>源 s 发出、汇 t 接收。边上流量在 0 和容量之间，中间点流入等于流出。若 u→v 容量 c 已送 f，则残量网络可向前再送 c−f，也可向后撤回 f。找 s 到 t 的正残量路径，沿途最小残量就是本轮增加量。</p>
+<p>例 s→a 容量 3，s→b 容量 2，a→t 容量 2，b→t 容量 3，a→b 容量 1。先走 s–a–t 送 2，再走 s–b–t 送 2，最后 s–a–b–t 送 1，总计 5。切开 {s} 与其余点，向外容量只有 5，故已经最大。</p>
+<p><strong>最大流最小割定理</strong>说最大流值等于最小割容量。无增广路时取残量图中从 s 可达的点集 S。向外原边全满，反向跨回的原边流量为零，否则还能扩展 S。于是当前流值等于这个割容量。二部匹配也能转成流，源接左、左接右、右接汇，每条容量 1。</p>
+<details class="quiz"><summary>割上正向总容量 8，实际向外送 6、向内送回 1，流值与割容量分别是多少？</summary><div class="answer"><p>流值按净流出为 6−1=5。割容量只数从源侧指向汇侧的原始容量，仍为 8。两者没相等，单凭这个割还不能证明最优。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="assign" data-kind="补" data-num="14.6">
+   <div class="tagline"><span class="tag">补充</span><span>14.6</span><a href="#assign" aria-label="定位本节">#</a></div>
+   <h2>最大总收益与稳定配对</h2><div class="ref">单元 14 · p.60–73</div>
+   <div class="lesson"><p><strong>指派问题</strong>。每人选一个任务，每任务只给一人，总收益最大。方阵里每行每列恰选一个。用同一常数分别减去每个收益就转成最小费用，因为每种方案都选同样多个元素。给某一整行或一整列全减同一个数，各方案代价改变相同，最优方案不变。</p>
+<p>课件收益矩阵如下。试着在纸上圈四个数，要求不同行也不同列。</p>
+<pre><code class="language-text">7 5 4 2
+6 5 2 1
+5 6 2 2
+4 4 2 1
+</code></pre>
+<p>选第 3、1、2、4 列得 4+6+6+1=17。如何证明没有更大？给四列分别定价 4、2、1、0。每行减去对应列价，剩余最大值依次为 3、3、4、2，合计 12，加回价格 7 得上界 19。还可以收紧，改用价格 <strong>5、4、2、0</strong> 时，每行剩余最大值为 2、1、2、1，合计 6，加价格 11 得 17。找到上下界相等，就证明了最优。</p>
+<p><strong>匈牙利算法的表格操作</strong>。将收益转为费用，每行减行最小值，再每列减列最小值。把零看成二部图的边，求最大匹配。能选齐 n 个互不同行列的零时结束。否则用最少的行与列盖住所有零，取未盖元素的最小值 h。所有未盖位置减 h，双重覆盖位置加 h，单覆盖位置不变。等价于给若干整行减 h、若干整列加 h，故仍保留最优方案，再找匹配。</p>
+<p><strong>稳定婚姻</strong>关注不存在一对互相都更喜欢对方胜过现有配偶的阻塞对。两侧等大且偏好严格完整时，Gale–Shapley 让自由的申请人向尚未申请过的最喜欢对象申请，接收方只暂留至今最喜欢者，拒绝其余人。每对最多申请一次，总会停。若某申请人更喜欢别人，必早就向对方申请并被拒，对方最后保留的只会更好，故无法阻塞。结果对申请一方在稳定配对中最有利。</p>
+<details class="quiz"><summary>甲乙都优先选 A，A 更喜乙，B 更喜甲。申请方是甲乙，最后如何？</summary><div class="answer"><p>第一轮 A 留乙拒甲，甲再申请 B。最后乙–A、甲–B。即使甲本人更爱 A，A 也不会离开乙，故没有阻塞对。稳定性不要求人人拿到首选。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="network" data-kind="补" data-num="14.7">
+   <div class="tagline"><span class="tag">补充</span><span>14.7</span><a href="#network" aria-label="定位本节">#</a></div>
+   <h2>复杂网络怎样量化</h2><div class="ref">单元 14 · p.74–108</div>
+   <div class="lesson"><p>先画一个三角形 ABC，再把叶子 D、E 接在 C 上。共 5 点、5 边，度依次 2、2、4、1、1。度分布 P(1)=2/5、P(2)=2/5、P(4)=1/5。度的加权平均为 2，等于 2m/n。</p>
+<p><strong>平均路径长度</strong>在连通无向图对所有不同无序点对的距离取平均。例中有 5 对距离 1，另外 5 对距离 2，平均 15/10=1.5，直径 2。不连通时需说明是只看最大分支、只算可达点对，还是按 ∞ 处理。</p>
+<p><strong>聚类系数</strong>问某人的邻居之间有多熟。局部 Cᵢ=邻居之间的实际边数/C(dᵢ,2)，度不足 2 按本例取 0。五点分别是 1、1、1/6、0、0。全体取平均为 13/30。另一种全局定义是 3×三角形数/Σ C(dᵢ,2)，本例 3/8。前者每点等权，后者按以该点为中心的邻点对数加权。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>网络</th>
+<th>生成方式</th>
+<th>观察重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>规则网络</td>
+<td>环上每点连左右各 k/2 个邻居</td>
+<td>局部结构相近，远处可能要绕许多步</td>
+</tr>
+<tr>
+<td>ER</td>
+<td>G(n,m) 固定边数，或 G(n,p) 每对独立以 p 连边</td>
+<td>后者期望度 (n−1)p，大规模稀疏情形平均度跨过 1 附近出现巨型分支</td>
+</tr>
+<tr>
+<td>WS、NW 小世界</td>
+<td>WS 从规则环随机重连部分边，NW 保留原边添加捷径</td>
+<td>少量远边可缩短平均距离又保留较高聚类</td>
+</tr>
+<tr>
+<td>BA 优先连接</td>
+<td>网络不断长大，新点偏向连已有高度点</td>
+<td>少数枢纽度很高，度分布有长尾</td>
+</tr>
+</tbody></table></div>
+<p><strong>朋友悖论</strong>。均匀抽一个边端点，会以 dᵢ/(2m) 的概率抽到点 i，得到的平均度为 Σdᵢ²/(2m)=μ+方差/μ，其中 μ 为全体点平均度且 m&gt;0。高度点在朋友名单里出现得更多。这不意味着每个人的朋友都比自己朋友多。</p>
+<details class="quiz"><summary>上例中随机抽一个边端点，所在点平均度是多少？</summary><div class="answer"><p>平方和 4+4+16+1+1=26，除以 10 得 2.6，大于均匀抽一个顶点时的 2。正则图度方差为零，两种方式才一样。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="central" data-kind="补" data-num="14.8">
+   <div class="tagline"><span class="tag">补充</span><span>14.8</span><a href="#central" aria-label="定位本节">#</a></div>
+   <h2>中心性、剥壳与社群划分</h2><div class="ref">单元 14 · p.109–126</div>
+   <div class="lesson"><div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>想知道什么</th>
+<th>指标</th>
+<th>怎样手算</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>谁直接认识的人多</td>
+<td>度中心性</td>
+<td>d(v)，常除以 n−1</td>
+</tr>
+<tr>
+<td>谁去别处整体较近</td>
+<td>接近中心性</td>
+<td>连通图常用 (n−1)/Σ距其他点的距离</td>
+</tr>
+<tr>
+<td>谁控制许多点对的捷径</td>
+<td>介数中心性</td>
+<td>每对 s,t 的最短路中经过 v 的比例求和，v 不当端点</td>
+</tr>
+<tr>
+<td>谁的邻居也很重要</td>
+<td>特征向量中心性</td>
+<td>分数正比于邻居分数之和，即 Ax=λx</td>
+</tr>
+<tr>
+<td>谁接到的推荐分量高</td>
+<td>PageRank</td>
+<td>把各入邻居分数除以其出度后相加。实际实现还会处理悬点和随机跳转</td>
+</tr>
+</tbody></table></div>
+<p><strong>边介数</strong>也数最短路份额。树上一条边删掉后两侧大小 a 和 b，则有 ab 对点必须经它，未归一化的无向边介数就是 ab。一般图中从每个源点 BFS 得距离和最短路条数，从最远层反向分配贡献。若点 v 有两个前驱，分别提供 2 条和 1 条最短路，贡献按 2/3 和 1/3 分回。对所有源重复，无向点对要除 2。</p>
+<p><strong>Girvan–Newman</strong> 每轮删除当前边介数最大的边，并重算受影响的介数，观察网络如何分裂。课件例中两侧各 7 点只靠一条边相连，它就承担 49 个跨组点对。<strong>k 壳</strong>按 k 从小到大，反复删除当前度 ≤k 的点，连锁掉下来的点仍算这一层，直到剩下的最小度超过 k。原始度数相同，所在的壳可能不同。</p>
+<details class="quiz"><summary>三角形 ABC 的 C 接两个叶 D、E。剥壳先掉谁？C 度为 4 为什么不在 4 壳？</summary><div class="answer"><p>先剥掉 D、E，二者属 1 壳。C 随即降到 2，和 A、B 构成三角形，三者都在 2 壳。该指标考察反复删除之后能维持的内部连接。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#sets">←　支配、覆盖、独立与匹配</a>
+  <a href="#hw7">下一章　33 道指定习题 →</a></nav></article><article data-ch="work" data-name="33 道指定习题">
+  <div class="intro "><div class="eyebrow">PRACTICE　/　33</div><h1>33 道指定习题</h1><p>按教材题号编排。先读题意和提示，自己写下第一步，再展开推导。</p></div>
+  <section id="hw7" data-kind="练" data-num="1">
+   <div class="tagline"><span class="tag">练习</span><span>01</span><a href="#hw7" aria-label="定位本节">#</a></div>
+   <h2>习题七 · 度数与同构的五道题</h2><div class="ref">《图论习题》p.2，回看单元 6</div>
+   <div class="lesson"><p>下面的题意均作了缩写。建议每题先在纸上写出第一句，点开答案后只看第一步，卡住再往下读。题图用点名、边表或示意图复原，便于不带原卷练习。</p>
+<details class="quiz" id="q7_1"><summary>7.1　16 条边，3 个四度点、4 个三度点，其他点度都小于 3。最少几个点？</summary><div class="answer"><p><strong>先找下界</strong>。总度 32，指定的七个点已经用去 3×4+4×3=24。还缺 8，每点至多出 2，需要至少四个额外点。故 n≥11。</p>
+<p><strong>再给取等方案</strong>。A、B、C 各要 4，D、E、F、G 各要 3，H、I、J、K 各要 2。画三角形 ABC。让 D 和 E 各连 A、B，再连 DE。令 F、G 各连 C，补上三角形 FGH。最后画三角形 IJK。共 3+5+2+3+3=16 条，每点度数符合，题目没要求连通。最小值 <strong>11</strong>。</p>
+</div></details>
+<details class="quiz" id="q7_2"><summary>7.2　9 个人对应的点度均为 5 或 6。为什么至少有五个六度点，或至少六个五度点？</summary><div class="answer"><p>五度点个数 a 必为偶数。若 a≥6，后一项成立。若 a&lt;6，因为 a 偶，只能 a≤4，故有 9−a≥5 个六度点。这里比普通抽屉原理多用了一次奇偶性。</p>
+</div></details>
+<details class="quiz" id="q7_3"><summary>7.3　能否有奇数个面、且每面都有奇数条棱的多面体？</summary><div class="answer"><p>不能。把每个面的棱数相加，每条棱属于两个面，故和为棱数的两倍，是偶数。另一方面奇数个奇数之和为奇数。两种计数冲突。</p>
+</div></details>
+<details class="quiz" id="q7_5"><summary>7.5　简单 3 正则图满足 m=2n−3。求全部非同构类型。</summary><div class="answer"><p>3n=2m=4n−6，得 n=6、m=9。逐点看原图很难排除漏解，转到补图，每点度 5−3=2。有限简单 2 正则图的每块都是长度至少 3 的圈。所以 6 个点仅能分成 C₆ 或两个 C₃。</p>
+<p>两个三角形的补图是 K₃,₃。六圈的补图由奇数位三角形、偶数位三角形、三条对径组成，正是三棱柱。两者一个无三角形，一个有，确为 <strong>两种</strong>。回看<a href="#iso">图同构</a>。</p>
+</div></details>
+<details class="quiz" id="q7_11"><summary>7.11　自补图的点数除以 4 能余几？</summary><div class="answer"><p>原图与补图同构，所以边数相等，而两图边数和为 n(n−1)/2。故 4 整除 n(n−1)。相邻两数只有一个是偶数，它必须是 4 的倍数。故 n≡0 或 1 (mod 4)。若题面写 k 为正整数，应理解为非平凡情形，单点图本身也自补，对应 k=0。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="hw7b" data-kind="练" data-num="2">
+   <div class="tagline"><span class="tag">练习</span><span>02</span><a href="#hw7b" aria-label="定位本节">#</a></div>
+   <h2>习题七 · 如何选路、删点和分析块</h2><div class="ref">《图论习题》p.2–3，回看单元 7</div>
+   <div class="lesson"><details class="quiz" id="q7_14"><summary>7.14　连通非完全简单图中，证明有 u–v–w 且 uw 不相邻。</summary><div class="answer"><p>非完全保证有两个不相邻点 x、y，连通保证可取两者间最短路径 x₀,…,xₖ，k≥2。取 u=x₀、v=x₁、w=x₂。若 uw 有边，就能跳过 x₁，违背最短。注意目标中的 w 不必就是最初选的 y。</p>
+</div></details>
+<details class="quiz" id="q7_16"><summary>7.16　最小度至少 3 的简单图，证明所有圈长的最大公约数只能是 1 或 2。</summary><div class="answer"><p>取最长路径 v₁,…,vₖ。端点 v₁ 的邻居全在路径上。除 v₂ 外至少还有两个 vᵢ、vⱼ，2&lt;i&lt;j。走前 i 个点后闭合得长度 i，同理得到 j。第三条圈从 v₁ 跳到 vᵢ，顺路到 vⱼ 再回 v₁，长 j−i+2。</p>
+<p>令 d 为所有圈长的最大公约数。d 整除这三个数，便整除 (j−i+2)−j+i=2。因 d&gt;0，得证。只选了三条圈就够，因为<strong>全部</strong>圈的公约数必整除这三条。</p>
+</div></details>
+<details class="quiz" id="q7_18"><summary>7.18　先证 δ≥n/2 推出连通，再将条件提高到 (n+k−1)/2 证明 k 连通。</summary><div class="answer"><p>若不连通，取点数最少的分支，大小 s≤n/2，分支中任一点度数至多 s−1&lt;n/2，矛盾。</p>
+<p>任删 t≤k−1 个点，每个幸存者至多损失 t 个邻居。新最小度至少 (n+k−1)/2−t ≥ (n−t)/2。<strong>分母上的新阶数也要变</strong>。对 n−t 个点的剩余图应用第一问，仍然连通。又 δ≤n−1 保证 n≥k+1，故 κ≥k。</p>
+</div></details>
+<details class="quiz" id="q7_22"><summary>7.22　连通简单图至少两点且没有偶圈。证明每个块只能是 K₂ 或奇圈。</summary><div class="answer"><p>两点块就是桥 K₂。一个至少三点的块是 2 连通的，取其中一个圈 C。若它有弦，弦与圈的两段就给出三条同端点、内部点互不相交的路径。</p>
+<p>若还有圈外点，取块删 C 的顶点后一个分支 H。H 与 C 至少通过两个不同的圈上点相接，否则唯一的接点是块的割点。通过 H 内路径把这两个圈上点连起来，同样得到第三条路径。</p>
+<p>三条路长中至少有两条奇偶性相同，合起来成为偶圈，矛盾。因此整个块只能是 C，且 C 为奇圈。这比只说“有 θ 型子图”多交代了第三条路从哪里来。</p>
+</div></details>
+<details class="quiz" id="q7_25"><summary>7.25　至少两个点的传递竞赛图为什么不能强连通？</summary><div class="answer"><p>任取两点 u、v，按弧方向记 u→v。若强连通则有从 v 到 u 的有向路径。沿它反复用传递性，前两步可压成一步，最终得到直接弧 v→u。竞赛图每对点只有一个方向，矛盾。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="hw8" data-kind="练" data-num="3">
+   <div class="tagline"><span class="tag">练习</span><span>03</span><a href="#hw8" aria-label="定位本节">#</a></div>
+   <h2>习题八 · 任意行遍与两种哈密顿证明</h2><div class="ref">《图论习题》p.4–5，回看单元 8</div>
+   <div class="lesson"><details class="quiz" id="q8_4"><summary>8.4　欧拉图从 v 出发，任意选未走的边一直走到停，必走完全图，当且仅当删 v 后无圈。为什么？</summary><div class="answer"><p><strong>必要</strong>。若 G−v 中有圈 C，先把 C 的边保留不走。删去这些边不改变各点度的奇偶性。在剩余图中只看含 v 的分支，它仍全偶。从 v 绕完这个分支的欧拉回路后，v 已无可走的边，C 却完整没动，说明不能任意选。删圈后的全图未必连通，不能省去“取分支”。</p>
+<p><strong>充分</strong>。任意走到停必停在 v，因若停在别的点，该点已用奇数条关联边，原度为偶，仍有边可走。此时各点余度都是偶数，v 余度为零。若还剩边，取有边的余图分支，它全偶且不含 v，必含圈，与 G−v 无圈矛盾。</p>
+</div></details>
+<p><strong>8.7 读图练习</strong>。左图用 O 表示外五圈，I 表示内五圈。中间十圈交替排五个接内外的点和五个度 2 点。右图是两层六圈逐对相接，另有中心点接内圈相间的三个点。按“下一步”核对选点和余图。</p>
+<div class="demo" data-demo="hwa"></div>
+<div class="demo" data-demo="hwb"></div>
+<details class="quiz" id="q8_7"><summary>8.7　怎样分别找一个删点集合，否定两图有哈密顿圈？</summary><div class="answer"><p>左图删掉中间一圈<strong>五个连接内外的交汇点</strong>。余下外五圈一块、内五圈一块，以及五个孤点，共 7 块。7&gt;5。它们并非七个孤点。</p>
+<p>右图交替二染。取与中心异色的三个内圈点，以及和这三点错位的三个外圈点，恰为一个大小 6 的颜色类。删去它后另一侧 7 个点全部孤立，7&gt;6。也可直接用奇数阶二部图不可能有覆盖全图的偶圈。两图均违反<a href="#ham">删点必要条件</a>。</p>
+</div></details>
+<details class="quiz" id="q8_13"><summary>8.13　任两人合起来认识其余所有人。n≥3 能排一列，n≥4 能围一圈，如何一步得到度数界？</summary><div class="answer"><p>关键是把量词换位置。若某人 x 不认识两个不同的人 a、b，取 a 和 b 这对，他们合起来仍不认识 x，违反条件。故每个人至多不认识一个其他人，<strong>δ≥n−2</strong>。</p>
+<p>任意非邻点度和至少 2n−4。n≥3 时它至少是 n−1，故有哈密顿路径。n≥4 时它至少是 n，故有哈密顿圈。不能仅由“两邻域的并大小为 n−2”直接写出度和至少 n，必须先用对所有人的条件。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="hw9" data-kind="练" data-num="4">
+   <div class="tagline"><span class="tag">练习</span><span>04</span><a href="#hw9" aria-label="定位本节">#</a></div>
+   <h2>习题九 · 分类画树与补图反证</h2><div class="ref">《图论习题》p.6–7，回看单元 9</div>
+   <div class="lesson"><details class="quiz" id="q9_2"><summary>9.2　9 片叶，3 个三度点，其余全为四度点。共有几个四度点，能画多少种非同构树？</summary><div class="answer"><p>设四度点有 x 个。由叶数公式 9=2+3+2x，得 <strong>x=2</strong>。共 14 点。一次性删去原来的 9 片叶，余下 5 个内部点仍连通无圈，因为叶不可能在两个内部点的路径中间。现在只要挑出核心树上哪两个点原度为 4，其余原度为 3。每点挂回“原度减核心度”片叶便唯一复原。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>五点核心与编号</th>
+<th>两个四度点的位置代表，用 13 表示选 1 和 3</th>
+<th>数目</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>星，1 是中心</td>
+<td>中心必须为 4，四个叶位对称，取 12</td>
+<td>1</td>
+</tr>
+<tr>
+<td>叉，边 12、23、14、15</td>
+<td>仅 4 和 5 对称，取 12、13、14、23、24、34、45</td>
+<td>7</td>
+</tr>
+<tr>
+<td>路 1–2–3–4–5</td>
+<td>可整体翻转，取 12、13、14、15、23、24</td>
+<td>6</td>
+</tr>
+</tbody></table></div>
+<p>五点树最大度只能是 4、3、2，恰对应这三种形状。总计 <strong>14 种</strong>。核查路的计数，原有十对，其中 15、24 翻转不动，其余八对两两成组，2+8/2=6。</p>
+</div></details>
+<details class="quiz" id="q9_6"><summary>9.6　n≥5，证明 G 与补图中必有一个含圈。</summary><div class="answer"><p>若都无圈，两图都是森林，边各至多 n−1。相加得到 n(n−1)/2≤2(n−1)，约去正数 n−1 后 n≤4，矛盾。n=4 的四点路与补图均为树，说明阈值恰当。</p>
+</div></details>
+<details class="quiz" id="q9_11"><summary>9.11　非平凡树最大度至少 k，证明叶子至少 k 片。</summary><div class="answer"><p>取一个度为 Δ 的点 v。删它产生 Δ 个分支，每个分支中挑一个离 v 最远的点。此点除通向 v 的前驱外没有其他邻居，否则能走得更远，或因连接旧路径而成圈。因此每个分支至少给一片原树的叶，L≥Δ≥k。K₂ 的情形也符合。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="hw10" data-kind="练" data-num="5">
+   <div class="tagline"><span class="tag">练习</span><span>05</span><a href="#hw10" aria-label="定位本节">#</a></div>
+   <h2>习题十 · 基本关联矩阵与有向通路</h2><div class="ref">《图论习题》p.8–9，回看单元 10</div>
+   <div class="lesson"><p><strong>10.2 的图</strong>。四边形 1–2–3–4–1 加对角线 24，再从 4 接出叶 5。e₁ 至 e₆ 依次是 14、24、23、12、34、45。题目指定用基本关联矩阵法，不能只报总数。</p>
+<details class="quiz" id="q10_2"><summary>10.2　列出全部生成树，并说明每组列为什么合格。</summary><div class="answer"><p>取 5 为参考点，删其行，列顺序保持 e₁,…,e₆。按模 2 运算。</p>
+<pre><code class="language-text">        1 2 3 4 5 6
+点 1    1 0 0 1 0 0
+点 2    0 1 1 1 0 0
+点 3    0 0 1 0 1 0
+点 4    1 1 0 0 1 1
+</code></pre>
+<p>要挑 4 个独立列。前五列在四行中都有两个 1，若不取第 6 列，四行之和恒为零，必不满秩。取第 6 列后只需再从前五列取三列。三列若相加为零就成三角形，排除 124 和 235。其余不会有重复列或零列，也没有更多列能组成圈，故均满秩。</p>
+<p>用四位数字表示边的编号，共 <strong>8 棵</strong>。1236、1256、1346、1356、1456、2346、2456、3456。核对总数，C(5,3)−2=8。还可以将 45 这条必选桥缩掉，得到带对角线的方形，见<a href="#prufer">删缩算例</a>。</p>
+</div></details>
+<p><strong>10.4 的图在 PDF 第 9 页顶部</strong>。先沿箭头抄弧。1→1 一条，1→2 <strong>两条同向</strong>，2→3 一条，斜边 3→1 一条，3→4 与 4→3 各一条。共七条。先自己算到四次幂。</p>
+<div class="demo" data-demo="arcs"></div>
+<details class="quiz" id="q10_4"><summary>10.4　怎样用一张中间表完成全部八问？</summary><div class="answer"><p>按“行出列入”写 A。若一行是 (a,b,c,d)，右乘 A 得 <strong>(a+c,2a,b+d,c)</strong>。原因是到 1 的最后一步可从 1 或 3 来，到 2 只能从 1 走两条平行弧之一。逐行重复此动作。</p>
+<pre><code class="language-text">     A            A²           A³           A⁴
+ 1 2 0 0       1 2 2 0      3 2 2 2      5 6 4 2
+ 0 0 1 0       1 0 0 1      1 2 1 0      2 2 2 1
+ 1 0 0 1       1 2 1 0      2 2 2 1      4 4 3 2
+ 0 0 1 0       1 0 0 1      1 2 1 0      2 2 2 1
+</code></pre>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>长度</th>
+<th>1 到 4</th>
+<th>1 回 1</th>
+<th>4 回 4</th>
+<th>全矩阵和</th>
+<th>迹</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+<td>7</td>
+<td>1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>0</td>
+<td>1</td>
+<td>1</td>
+<td>13</td>
+<td>3</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>3</td>
+<td>0</td>
+<td>24</td>
+<td>7</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2</td>
+<td>5</td>
+<td>1</td>
+<td>44</td>
+<td>11</td>
+</tr>
+</tbody></table></div>
+<ol>
+<li>从 1 到 4 的四个答案为 0、0、2、2。最少走 1→2→3→4，开头有两种弧可选。</li>
+<li>从 1 到 4 长不超过 3 的共有 0+0+2=2 条。</li>
+<li>从 1 回到 1 依次 1、1、3、5 条。</li>
+<li>从 4 回到 4 长不超过 3 的有 1 条，即 4→3→4。</li>
+<li>长 4 不含回路，44−11=33 条。</li>
+<li>长 4 的回路为 11 条。</li>
+<li>长 1 至 4 的通路共 7+13+24+44=<strong>88</strong> 条，其中回路 1+3+7+11=<strong>22</strong> 条。按本章约定不把原地不动算进这组计数。</li>
+<li>1、2、3 成有向圈，3 与 4 互通，可达矩阵是四阶全 1 矩阵。</li>
+</ol>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="hw11" data-kind="练" data-num="6">
+   <div class="tagline"><span class="tag">练习</span><span>06</span><a href="#hw11" aria-label="定位本节">#</a></div>
+   <h2>习题十一 · 面次数的三种代入方式</h2><div class="ref">《图论习题》p.9–10，回看单元 11</div>
+   <div class="lesson"><details class="quiz" id="q11_6"><summary>11.6　已知简单连通平面图 7 点 15 边，证明它极大。</summary><div class="answer"><p>欧拉公式 r=2−7+15=10，面的握手定理给次数和 30。十个面各至少 3，恰好全为 3，故极大。也可直接指出边数已经等于 3n−6，再加边必越界。必须用题设“已经平面”。</p>
+</div></details>
+<details class="quiz" id="q11_7"><summary>11.7　n≥11，证明 G 与补图不可能同时可平面。</summary><div class="answer"><p>若都可平面，则 C(n,2)=m+m̅≤6n−12。n=11 时左侧 55，右侧 54，已矛盾。之后 n 每加 1，左侧加 n，右侧只加 6，差距只增不减，所以所有 n≥11 都矛盾。这里证明的是“至少一个不可平面”，没有排除二者均不可平面。</p>
+</div></details>
+<details class="quiz" id="q11_16"><summary>11.16　3 正则连通平面图中，为什么出现系数 3、2、1、0、−1、−2……？</summary><div class="answer"><p>沿用题式中面次数从 3 开始的情形。记 i 次面的数量为 rᵢ，面总数 r=Σrᵢ。先写 3n=2m，代入 n−m+r=2 得 m=3r−6。再写 Σi·rᵢ=2m=6r−12。用 6Σrᵢ 减去左边，即得</p>
+<p><strong>12=Σ(6−i)rᵢ=3r₃+2r₄+r₅−r₇−2r₈−3r₉−…</strong>。</p>
+<p>六次面系数为零。习题 PDF p.10 把 −2 后面的下标印成了 5，按通项 6−i 应为 <strong>8</strong>。若允许一、二次面，则完整求和还要包括相应项。若只含五、六次面，立刻推出恰有 12 个五次面。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="hw12" data-kind="练" data-num="7">
+   <div class="tagline"><span class="tag">练习</span><span>07</span><a href="#hw12" aria-label="定位本节">#</a></div>
+   <h2>习题十二 · 色多项式三题</h2><div class="ref">《图论习题》p.11–12，参考《离散数学教程》图 12.4</div>
+   <div class="lesson"><p><strong>图形约定</strong>。教学网习题 PDF 中 12.1 引用的附图缺失，上一幅复杂图属于 11.19。这里按教材图 12.4 的五点图推演 12.1、12.2。用 1 至 5 代替 c₁ 至 c₅，边为 <strong>12、23、24、34、45</strong>。如拿到不同版本的图，应按实际边集重算。</p>
+<div class="demo" data-demo="chrom"></div>
+<details class="quiz" id="q12_1"><summary>12.1　求色多项式、点色数、恰给最少颜色以及给四色时的方案数。</summary><div class="answer"><p>2、3、4 是三角形，可选 k(k−1)(k−2) 种。1 只需避开 2 的颜色，5 只需避开 4 的颜色，分别乘 k−1。故 f=k(k−1)³(k−2)=k⁵−5k⁴+9k³−7k²+2k。</p>
+<p>三角形给下界 3，代 3 得 3×8×1=24&gt;0，故 χ=3。f(G,χ)=<strong>24</strong>，f(G,4)=4×27×2=<strong>216</strong>。若颜色没有名字会涉及额外去重，本题按有名字的颜色计。</p>
+</div></details>
+<details class="quiz" id="q12_2"><summary>12.2　用讲义定理 12.10 再算一次，选哪个完全割集最稳妥？</summary><div class="answer"><p>取单点割集 {2}，它导出 K₁。删 2 后分为孤点 1 和路径 3–4–5。分别补回 2，得到边 12 和三角形 234 带叶 5。两块只在点 2 相交，按公式除以 k。第二块再沿割点 4 拆成三角形和边 45，再除一次 k。所以</p>
+<p>f = [k(k−1)]² · k(k−1)(k−2) / k² = <strong>k(k−1)³(k−2)</strong>。</p>
+<p>也可以看共享边 24 的三块来做完全子图拼接，但 {2,4} 本身含有更小的割点集，若严格按单元 7 的极小定义，分两次用单点割集更清楚。</p>
+</div></details>
+<details class="quiz" id="q12_3"><summary>12.3　一棵 n 阶树与一个 m 阶圈组成两个独立分支，求色多项式。</summary><div class="answer"><p>树选根后每个非根点避开父色，有 k(k−1)ⁿ⁻¹ 种。圈有 (k−1)ᵐ+(−1)ᵐ(k−1) 种。两部互不限制，故 <strong>f=k(k−1)ⁿ⁻¹[(k−1)ᵐ+(−1)ᵐ(k−1)]</strong>。若题图改成两者共享一点，需再除以 k，不能混用。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="hw12b" data-kind="练" data-num="8">
+   <div class="tagline"><span class="tag">练习</span><span>08</span><a href="#hw12b" aria-label="定位本节">#</a></div>
+   <h2>习题十二 · 边着色与对偶</h2><div class="ref">《图论习题》p.12，回看单元 8、11、12</div>
+   <div class="lesson"><details class="quiz" id="q12_11"><summary>12.11　为什么 3 正则哈密顿图的边色数为 3？</summary><div class="answer"><p>3n=2m 推出 n 偶。哈密顿圈长度 n 为偶，绕圈红蓝交替，最后一条和第一条也不同色。每点已有两条圈边，余下恰一条，所有余边构成完美匹配，可全涂绿色。下界是 Δ=3，故 χ′=3。</p>
+</div></details>
+<details class="quiz" id="q12_12"><summary>12.12　彼得森图的“4”指哪种着色？怎样同时完成两个证明？</summary><div class="answer"><p>这里按上下文将符号理解为<strong>边色数</strong> χ′。若把题中文字直接读作点色数 χ，结论 4 不成立。它含五圈，χ≥3，又是连通、非完全、非奇圈的三度图，由 Brooks 得 χ≤3。</p>
+<p>证明 χ′=4 有两种次序。先用<a href="#ham">辐条分类</a>证明没有哈密顿圈。此时假设三色能给边着色，任取两色，每点正好有这两色各一条，形成覆盖全部点的若干偶圈。围长为 5，偶圈至少长 6，总共只有 10 个点，只能是一条十圈，矛盾。由 Vizing 得 χ′≤4，故等于 4。</p>
+<p>若要求先证明边色数，可直接分析一种颜色的完美匹配 M。外圈 5 个点扣去辐条所配的点后必须两两配，故 M 用 1、3 或 5 条辐条。用 3 条时余下两编号要同时在外圈相邻和内星相邻，不可能。用 5 条时余边是两个五圈。用 1 条时按对称设选 0–0′，被迫在外圈配 12、34，内层配 2′4′、1′3′。余边中 0–1–1′–4′–4–0 是奇圈，仍不能交替两色。故三色不够，再由 12.11 逆否命题推出非哈密顿。</p>
+</div></details>
+<details class="quiz" id="q12_13"><summary>12.13　连通简单平面图什么时候能同时二点着色与二面着色？</summary><div class="answer"><p>按讲义地图约定，边两侧要异色，桥不能满足。二点可着色当且仅当没有奇圈。二面可着色当且仅当每点偶度。</p>
+<p>后一件事的必要性是绕每个点一周，跨一条边换色一次，回原面时必换了偶数次。充分性可把连通全偶图的边分解为边不重的圈。每个面任选内部一点，数有几个圈把它包在内部，按奇偶给色。跨一条边只改变所属的那个圈的内外，因此邻面异色。等价地，对偶图可二点着色。连通全偶就是欧拉图，合起来得到<strong>无奇圈的欧拉图</strong>。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="hw13" data-kind="练" data-num="9">
+   <div class="tagline"><span class="tag">练习</span><span>09</span><a href="#hw13" aria-label="定位本节">#</a></div>
+   <h2>习题十三 · 五种极值与匹配策略</h2><div class="ref">《图论习题》p.13，回看单元 13</div>
+   <div class="lesson"><p><strong>13.1 的图</strong>。左侧 X={1,3}，右侧 Y={2,4,5}，每对跨侧点都相邻，即 K₂,₃。边名 a=12、b=14、c=34、d=23、e=15、f=35。答案里 ac 表示同时选边 a、c。</p>
+<div class="demo" data-demo="match"></div>
+<details class="quiz" id="q13_1"><summary>13.1　列全部极小支配集、极小点覆盖、极大独立集、极大匹配、极小边覆盖，分别求最优数。</summary><div class="answer"><p>先分“只选一侧”和“两侧都选”。<strong>支配</strong>若只选一侧必须拿完整侧，否则同侧剩点无人支配。两侧都选时各一个就够。<strong>点覆盖</strong>若两侧都漏点，漏点间的边就没覆盖，所以至少一整侧入选。<strong>独立</strong>不能同时选两侧，极大时要拿满。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>全部答案</th>
+<th>最优数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>极小支配集</td>
+<td>13、245、12、14、15、23、34、35</td>
+<td>γ₀=2</td>
+</tr>
+<tr>
+<td>极小点覆盖</td>
+<td>13、245</td>
+<td>α₀=2</td>
+</tr>
+<tr>
+<td>极大独立集</td>
+<td>13、245</td>
+<td>β₀=3</td>
+</tr>
+<tr>
+<td>极大匹配</td>
+<td>ac、af、bd、bf、ce、de</td>
+<td>β₁=2</td>
+</tr>
+<tr>
+<td>极小边覆盖</td>
+<td>abf、ace、acf、bde、bdf、cde</td>
+<td>α₁=3</td>
+</tr>
+</tbody></table></div>
+<p>单边匹配总能继续扩成两条，分别给左侧两点选不同右点，有 3×2=6 种。极小边覆盖中每个右点都要接边。如果某个右点两边全选，至少有一个左点又接了别的右点，该左点到双选右点的边就能删，矛盾。故每个右点各选一条，排除全接同一个左点，共 2³−2=6 种。</p>
+</div></details>
+<details class="quiz" id="q13_3"><summary>13.3　为什么简单图的最小点覆盖数至少为最小度？</summary><div class="answer"><p>取最小点覆盖 C。简单图中删掉任意一个点后，剩下所有点仍能盖住所有边，因此最小覆盖一定留有一个外点 u。u 的每个邻居都在 C 中，否则漏盖。于是 δ≤d(u)≤|C|=α₀。这里用到了“简单”，平行边会使度大于邻居数。</p>
+</div></details>
+<details class="quiz" id="q13_5"><summary>13.5　两人轮流沿边选未选过的点，首点任意，走最后一步的人胜。为何先手能赢等价于没有完美匹配？</summary><div class="answer"><p><strong>有完美匹配时</strong>，后手记住这套配对。每当先手选 x，后手就选它的配偶。之前用过的点全是完整的一对对，x 新，配偶也新。后手总能跟，先手输。</p>
+<p><strong>无完美匹配时</strong>，先手先固定一个最大匹配 M，从一个未饱和点出发。此后对手走到 y，就沿 M 回应。为什么 y 一定已配？此前路线从未饱和点出发，在非匹配、匹配边间交替。若对手能落到另一个未饱和点，整条就是增广路径，违反 M 最大。为什么配偶没用过？此前除起点外已选点按 M 成对出现，若配偶已用，y 自己也已用。故先手能一直回应，有限步后获胜。</p>
+</div></details>
+<details class="quiz" id="q13_8"><summary>13.8　物理、化学、生物三组选不同组长，三种名单各有多少种方案？</summary><div class="answer"><p>缩写 张、王、李、赵、陈 表示习题中的五个候选。三个职务有区别，换组长算新方案。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>物理候选</th>
+<th>化学候选</th>
+<th>生物候选</th>
+<th>分情况计数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>张王</td>
+<td>张李赵</td>
+<td>李赵陈</td>
+<td>物理选张，化学李或赵，生物各余两人，有 4 种。物理选王，化学选张时生物三选一，选李或赵各有两种，得 7 种。共 <strong>11</strong></td>
+</tr>
+<tr>
+<td>张</td>
+<td>王李赵</td>
+<td>王李赵陈</td>
+<td>物理固定，化学 3 种，生物排除化学组长后有 3 种，共 <strong>9</strong></td>
+</tr>
+<tr>
+<td>张</td>
+<td>张</td>
+<td>王李赵陈</td>
+<td>物理和化学两个组只有一个候选，违反 Hall，共 <strong>0</strong></td>
+</tr>
+</tbody></table></div>
+<p>只问能不能选可用 Hall 或举一个方案。要求多少种还得分类数，不能拿匹配的边数充当方案数。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="hw14" data-kind="练" data-num="10">
+   <div class="tagline"><span class="tag">练习</span><span>10</span><a href="#hw14" aria-label="定位本节">#</a></div>
+   <h2>习题十四 · 两道带权图逐步验算</h2><div class="ref">《图论习题》p.15–16，回看单元 14</div>
+   <div class="lesson"><p><strong>14.8</strong> 用第 16 页顶部九点图。以下的 12(5) 表示边 1–2 的权为 5。外围一圈 12(5)、23(5)、36(9)、69(4)、98(4)、87(3)、74(4)、41(2)。内部为 25(6)、45(3)、56(4)、58(4)。</p>
+<div class="demo" data-demo="mail"></div>
+<details class="quiz" id="q14_8"><summary>14.8　如何找最优投递闭路，并检验自己写的路线？</summary><div class="answer"><p>原图总权 53。2、4、6、8 的度为 3，中点 5 的度为 4，其余点度为 2。只需给四个奇点配对。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>配对</th>
+<th>两条最短路</th>
+<th>新增权</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>24 与 68</td>
+<td>2–1–4，6–5–8</td>
+<td>7+8=15</td>
+</tr>
+<tr>
+<td>26 与 48</td>
+<td>2–5–6，4–5–8</td>
+<td>10+7=17</td>
+</tr>
+<tr>
+<td>28 与 46</td>
+<td>2–5–8，4–5–6</td>
+<td>10+7=17</td>
+</tr>
+</tbody></table></div>
+<p>复制 12、14、56、58 各一次，取欧拉回路。例如 <strong>1–4–5–8–5–6–5–2–3–6–9–8–7–4–1–2–1</strong>。核对 16 步，原 12 条边都走到，上述四条各多一次，始终同点。最短总长 <strong>53+15=68</strong>。6 到 8 经 9 也为 8，可换出另一份最优方案。</p>
+</div></details>
+<p><strong>14.13</strong> 用第 16 页底部五点完全图。先把外弧也记全，左侧大弧 13 权 12，右侧大弧 14 权 8。矩阵关于对角线对称。</p>
+<pre><code class="language-text">       1   2   3   4   5
+1      0   5  12   8   6
+2      5   0   8   7   3
+3     12   8   0   9   6
+4      8   7   9   0   4
+5      6   3   6   4   0
+</code></pre>
+<details class="quiz" id="q14_13"><summary>14.13　最邻近、最小树、最小权匹配和精确最优各给什么结果？</summary><div class="answer"><p><strong>① 最邻近</strong>。从 1 选 2，接着 5，接着 4，最后只剩 3，回 1。路线 125431，长 5+3+4+9+12=<strong>33</strong>。每步最便宜，最后一步却最贵。</p>
+<p><strong>② 最小树</strong>。依权取 25(3)、45(4)、12(5)，15(6) 成圈跳过，取 35(6)，总权 18。从指定根做深度优先先序，同层按小编号优先，保留首次访问再回根。从 1 得 125341，长 <strong>31</strong>。从 2 得 215342，长 5+6+6+9+7=<strong>33</strong>。同一棵树的孩子遍历顺序不同也会改路线。</p>
+<p><strong>③ 最小权匹配法</strong>。树的奇点是 1、3、4、5。三种配对 13+45、14+35、15+34 的代价分别是 16、14、15。增加 14 和另一条 35，走欧拉回路 1453521，跳过第二个 5 得 145321，长 8+4+6+8+5=<strong>31</strong>。</p>
+<p><strong>④ 精确值</strong>。固定从 1 出发，要求第二个编号小于倒数第二个，反向即不重复。剩 4!/2=12 种。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>回路</th>
+<th>长度</th>
+<th>回路</th>
+<th>长度</th>
+<th>回路</th>
+<th>长度</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>123451</td>
+<td>32</td>
+<td>123541</td>
+<td>31</td>
+<td>124351</td>
+<td>33</td>
+</tr>
+<tr>
+<td>124531</td>
+<td>34</td>
+<td>125341</td>
+<td>31</td>
+<td>125431</td>
+<td>33</td>
+</tr>
+<tr>
+<td>132451</td>
+<td>37</td>
+<td>132541</td>
+<td>35</td>
+<td>134251</td>
+<td>37</td>
+</tr>
+<tr>
+<td>135241</td>
+<td>36</td>
+<td>142351</td>
+<td>35</td>
+<td>143251</td>
+<td>34</td>
+</tr>
+</tbody></table></div>
+<p>所以最优值是 <strong>31</strong>。③ 的 145321 正是 123541 的反向。近似算法这次碰巧达到最优，最优性来自这张穷举表。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#mst">←　图算法与网络</a>
+  <a href="#listen">下一章　课堂回放与复习路线 →</a></nav></article><article data-ch="replay" data-name="课堂回放与复习路线">
+  <div class="intro "><div class="eyebrow">LECTURES　/　2026</div><h1>课堂回放与复习路线</h1><p>从课堂的一个问题出发，沿着证明的关键一步回到讲义。</p></div>
+  <section id="listen" data-kind="读" data-num="1">
+   <div class="tagline"><span class="tag">导读</span><span>01</span><a href="#listen" aria-label="定位本节">#</a></div>
+   <h2>跟着课堂走一遍 · 从第一张图到树</h2><div class="ref">教学网课堂回放 · 11 月 12 日至 12 月 1 日</div>
+   <div class="lesson"><p>这份索引按<strong>视频进度</strong>标时间，不是上课的钟点。用本地语音识别整理音轨，再按讲义和题图核对术语。11 月 12 日抽取六个四分钟片段，11 月 17、24、26 日和 12 月 1、8、10、15 日各处理约 00:04–01:56 的音轨，包含课间。下列为选段提炼，定位可能前后相差数分钟。讲解与自测按课堂思路重新组织，未获任课教师审定。</p>
+<p><strong>先把这三段加入复习计划</strong>。11 月 17 日约 42 分钟讲证明怎样画图起步。12 月 1 日约 48 分钟讲生成树交换。12 月 15 日约 28 分钟讲支配、独立和覆盖的关系。下面的每条链接都通向本书的对应推演。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>回放区间</th>
+<th>值得停下来的地方</th>
+<th>暂停后自己做</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11/12　00:08–12</td>
+<td>由过桥问题进入图的抽象。河岸和岛各是一个点，两岸间的桥可以不止一座。</td>
+<td>把两座桥合并成一条边，观察度数奇偶会不会变。<a href="#vertex">点与边</a></td>
+</tr>
+<tr>
+<td>11/12　01:44–52</td>
+<td>指定顶点以后，导出子图的边已被决定。收缩时两个端点变成一个点。</td>
+<td>正方形带对角线，分别删对角线和缩对角线。<a href="#ops">图运算</a></td>
+</tr>
+<tr>
+<td>11/17　00:04–20</td>
+<td>通路要看前面有没有“简单、初级”的限制。围长和周长可拿彼得森图自检。</td>
+<td>闭眼写 5、9、2 分别代表什么。<a href="#petersen">专项练习</a></td>
+</tr>
+<tr>
+<td>11/17　00:31–46</td>
+<td>极大路径到端点就不能再延伸。课堂建议用示意图把证明思路表达清楚，再写成形式化论证。</td>
+<td>画出端点回接路径上两个位置的三条圈，列出长度，再证公约数。<a href="#q7_16">7.16</a></td>
+</tr>
+<tr>
+<td>11/17　01:44–52</td>
+<td>讨论把极大路径法搬到单向连通图时的漏洞。能通过若干步到达，不保证有一条直接弧。</td>
+<td>找出竞赛图插入证明中用到“一定有直接弧”的那句。<a href="#tournament">竞赛图</a></td>
+</tr>
+<tr>
+<td>11/24　00:48–52</td>
+<td>先用最小度给出连通条件，下一步再考虑删点后门槛怎样变化。</td>
+<td>删 t 点后把 δ 和 n 都改写。<a href="#q7_18">7.18</a></td>
+</tr>
+<tr>
+<td>11/24　01:44–52</td>
+<td>奇点个数控制至少要几笔。随后比较避桥与插入回路两种走法。</td>
+<td>四个奇点临时补两条边，解释为什么剪开有两段。<a href="#euler">欧拉</a></td>
+</tr>
+<tr>
+<td>11/26　00:32–36</td>
+<td>从圈上删若干点，怎样让剩余段数尽量多？若把圈换成一条线，上界会多 1。</td>
+<td>自己标出 8.7 两个删点集合。<a href="#hw8">图上操作</a></td>
+</tr>
+<tr>
+<td>11/26　00:48–52、01:16–20</td>
+<td>先在路径上找一个可断开的相邻位置，再利用交叉连接把路径绕成圈。由此理解补边后怎样撤回。</td>
+<td>解释为什么两个候选集合都以断口编号，而非顶点编号。<a href="#ore">度数和</a></td>
+</tr>
+<tr>
+<td>11/26　01:44–52</td>
+<td>树的等价条件里，如何由无圈和 n−1 条边反推连通？</td>
+<td>设有 p 个分支，加总每棵树的边数。<a href="#tree">树的定义</a></td>
+</tr>
+<tr>
+<td>12/01　00:08–12</td>
+<td>从度数总和里逐点减 2，度 2 的项会消失。</td>
+<td>不用背公式推出九片叶那题。<a href="#q9_2">9.2</a></td>
+</tr>
+<tr>
+<td>12/01　00:48–52</td>
+<td>老师把换边引申到一道往年题，两棵边不重的生成树能制造至少 2n 棵生成树。</td>
+<td>证明两批新树为什么不重复。<a href="#exchange">完整论证</a></td>
+</tr>
+<tr>
+<td>12/01　01:13–19</td>
+<td>Prüfer 从编码还原树，还可以接着问最大度和直径。</td>
+<td>最大度可直接数出现次数，直径要看连接结构。<a href="#prufer">反解练习</a></td>
+</tr>
+<tr>
+<td>12/01　01:21–28</td>
+<td>矩阵名称相近，讲解时先区分点对点还是点对边。</td>
+<td>写下有向关联矩阵一列的两个符号，再换邻接矩阵写同一条弧。<a href="#inc">矩阵</a></td>
+</tr>
+</tbody></table></div>
+<details class="quiz"><summary>12 月 1 日的反向练习　编码 (4,4,2) 对应的树，最大度、叶数、直径分别是多少？</summary><div class="answer"><p>4 出现两次，故最大度为 3。1、3、5 没出现，是三片叶。恢复边 14、34、42、25，最长路径如 1–4–2–5，直径 3。不能把编码长度直接当直径。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="later" data-kind="读" data-num="2">
+   <div class="tagline"><span class="tag">导读</span><span>02</span><a href="#later" aria-label="定位本节">#</a></div>
+   <h2>跟着课堂走一遍 · 从平面到匹配</h2><div class="ref">教学网课堂回放 · 12 月 8、10、15 日</div>
+   <div class="lesson"><div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>回放区间</th>
+<th>课堂中的问题</th>
+<th>在纸上落实</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12/08　00:04–12</td>
+<td>外面也算面，树边如何计入边界？</td>
+<td>在三角形上挂一条桥，数一遍每个面。<a href="#face">面次数</a></td>
+</tr>
+<tr>
+<td>12/08　00:21–32</td>
+<td>课堂提醒先写基础等式，跟着限制条件现推。删叶与删圈边分别保留什么？</td>
+<td>写 n−m+r、点度和、面度和，再推 3n−6。<a href="#planar">平面计数</a></td>
+</tr>
+<tr>
+<td>12/08　00:48–52、01:16–20</td>
+<td>抹去度 2 点和收缩边能做的事不同。外平面还可以加一个与原图所有点相邻的点来检验。</td>
+<td>收缩彼得森图的五条辐条会得到谁？<a href="#obstruction">禁用结构</a></td>
+</tr>
+<tr>
+<td>12/08　01:44–52</td>
+<td>用内外面数检验哈密顿圈，课尾还校正棋盘闭合巡游的尺寸条件。</td>
+<td>按新版单元 8 p.87 区分 3×8、3×10 和 4×100。<a href="#knight">马的巡游</a></td>
+</tr>
+<tr>
+<td>12/10　00:08–12、00:20–24</td>
+<td>从二色图想到二部图，进一步问临界图删点后会怎样。</td>
+<td>写出 k 临界图最小度下界的反证。<a href="#color">着色</a></td>
+</tr>
+<tr>
+<td>12/10　00:40–52</td>
+<td>色多项式可以删边、加边或直接逐点计数。课上用排考试说明最少几天和一共有多少种安排是两个问题。</td>
+<td>同一张图用两种方法算。题目指定定理时要按指定方法。<a href="#hw12">12.1 与 12.2</a></td>
+</tr>
+<tr>
+<td>12/10　01:16–20</td>
+<td>换色法中先判断某两色的点连不连通，再看能否沿另一对颜色换色。</td>
+<td>画五个邻居按环序排列，解释为什么两条不同色对的路径不能同时贯通。<a href="#mapcolor">五色定理</a></td>
+</tr>
+<tr>
+<td>12/10　01:44–52</td>
+<td>从覆盖转向支配，先问目标是以少管多，还是尽量多选。</td>
+<td>把覆盖、独立的点版和边版放进二乘二表。<a href="#sets">符号表</a></td>
+</tr>
+<tr>
+<td>12/15　00:04–12</td>
+<td>一个支配集的补集未必支配。极小、无孤立点等前提不能随手删。</td>
+<td>在三点路上选中间点和一个端点，检查剩下一个点是否支配。<a href="#sets">极小性的作用</a></td>
+</tr>
+<tr>
+<td>12/15　00:22–32</td>
+<td>讲到逻辑展开与吸收。老师特别提醒时间紧时也要弄懂关系图中各箭头的理由。</td>
+<td>重点回看单元 13 p.37–43。先写 X+XY=X，再独立推一遍<a href="#enumerate">极小集</a>。</td>
+</tr>
+<tr>
+<td>12/15　00:48–52、01:16–20</td>
+<td>一条匹配边至少需要一个点来盖。找到增广路径后，翻转路径上的选边状态。</td>
+<td>写出“匹配大小 ≤ 覆盖大小”的证据，亲手翻转一次。<a href="#augment">增广路</a></td>
+</tr>
+<tr>
+<td>12/15　01:44–56</td>
+<td>从要求饱和较小一侧转到 Hall。反面看某几组共用过少候选，正面从未配点做交错搜索。</td>
+<td>分别说明 N(S)=T、∣S∣=∣T∣+1 两式从哪来。<a href="#hall">霍尔定理</a></td>
+</tr>
+</tbody></table></div>
+<p><strong>材料边界</strong>。第 14 单元按教学网讲义和指定作业展开，在已核对的这批回放中尚未定位到该单元的完整授课。课堂的往年题和举例用于练习，不能据此断言本次一定出现某道题。</p>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="petersen" data-kind="★" data-num="3">
+   <div class="tagline"><span class="tag">★ 优先</span><span>03</span><a href="#petersen" aria-label="定位本节">#</a></div>
+   <h2>用彼得森图串起六个单元</h2><div class="ref">单元 6 p.75、7 p.13–17、8 p.52、11 p.53–59、12 p.19，习题 12.12</div>
+   <div class="lesson"><p>从 0 开始给外五圈顺次编号，内层用同样下标加撇，内边每次跳两个编号，内外对应点各连一条辐条。图中的交叉没有额外顶点。</p>
+<div class="demo" data-demo="pet"></div>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>问法</th>
+<th>答案</th>
+<th>怎么找依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>阶数、边数、度</td>
+<td>10、15、3 正则</td>
+<td>两个五圈和五条辐条，握手定理复核</td>
+</tr>
+<tr>
+<td>围长</td>
+<td>5</td>
+<td>在一层内就是五圈。跨层的短圈要用两条辐条，四圈又要求同一对编号在内外都相邻，不可能</td>
+</tr>
+<tr>
+<td>周长</td>
+<td>9</td>
+<td>存在 1–2–3–4–4′–2′–0′–3′–1′–1，且<a href="#ham">没有十圈</a></td>
+</tr>
+<tr>
+<td>直径</td>
+<td>2</td>
+<td>每点三邻居，每个邻居再给两个不同新点。因没有三圈四圈，恰好 1+3+6=10</td>
+</tr>
+<tr>
+<td>点、边连通度</td>
+<td>κ=λ=3</td>
+<td>讲义单元 7 p.94。删一个点的三个邻居能孤立它，给出上界。下界见下题</td>
+</tr>
+<tr>
+<td>可平面吗</td>
+<td>否</td>
+<td>缩掉辐条得到 K₅。也可用围长 5 的平面边数界，15&gt;5×8/3</td>
+</tr>
+<tr>
+<td>点色数、边色数</td>
+<td>χ=3，χ′=4</td>
+<td>奇圈与 Brooks 给出点色数。若边只用三色，两色之并就迫使有十圈。<a href="#q12_12">习题解析</a></td>
+</tr>
+<tr>
+<td>完美匹配</td>
+<td>有</td>
+<td>五条辐条已经配全。可见完美匹配不能保证哈密顿圈</td>
+</tr>
+</tbody></table></div>
+<details class="quiz"><summary>为什么删掉任意两个点，彼得森图仍连通？</summary><div class="answer"><p>若都删在一层，另一层完整，每个幸存点都能靠辐条接到完整层。若两层各删一个，每个五圈都剩下一条四点路径，五条辐条最多损坏两条，至少三条仍能沟通两路。故 κ≥3，结合 κ≤λ≤δ=3 即得。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="memo" data-kind="读" data-num="4">
+   <div class="tagline"><span class="tag">导读</span><span>04</span><a href="#memo" aria-label="定位本节">#</a></div>
+   <h2>一张纸重建公式与证明</h2><div class="ref">单元 6–14 · 自查清单</div>
+   <div class="lesson"><p><strong>从零开始的六轮安排</strong>。一轮可以拆成几个晚上。优先将同类题串着做，每题先写“第一步为什么合法”。若时间只够一轮，先对下表做口头复述，再集中做没说清的那一栏。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>轮次</th>
+<th>合上笔记先写</th>
+<th>做到什么程度算掌握</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一　基本概念与连通</td>
+<td>Σd=2m，κ≤λ≤δ，二部等价无奇圈</td>
+<td>会做 Havel 化简，能独立画出 7.16 的三条圈并证明 7.18</td>
+</tr>
+<tr>
+<td>二　两种遍历与树</td>
+<td>欧拉看奇点，哈密顿排除用 p(G−S)，构造看度数和</td>
+<td>能删点否定 8.7，画树枝与弦，反解编码，解释 2n 棵那题</td>
+</tr>
+<tr>
+<td>三　矩阵与平面</td>
+<td>点边关联，点点邻接，n−m+r=1+p，Σ面次=2m</td>
+<td>从空白纸算完 10.4，知道 11.16 的每个系数来自哪里</td>
+</tr>
+<tr>
+<td>四　点、面、边颜色</td>
+<td>点色 χ，边色 χ′，面色 χ⁎，f 删减添加</td>
+<td>同一图算两遍多项式，能用对偶与交替换色讲清证明</td>
+</tr>
+<tr>
+<td>五　支配、覆盖、匹配</td>
+<td>α₀+β₀=n，无孤点时 α₁+β₁=n，β₁≤α₀</td>
+<td>列全 13.1，能证明增广路判据与 Hall 充分性，给出策略题的回应不变量</td>
+</tr>
+<tr>
+<td>六　算法与组合练习</td>
+<td>树的总权、单源路长、工期、邮路、货郎圈五个目标</td>
+<td>手算 14.8、14.13，每个答案都能给出路线及最优性依据</td>
+</tr>
+</tbody></table></div>
+<h3>七个特别容易写反的地方</h3>
+<ul>
+<li>度序列通常降序做 Havel，Chvátal 的哈密顿条件却看升序。</li>
+<li>一个割可以说明“至多删几个”，多条独立路径才能说明“至少要删几个”。</li>
+<li>哈密顿圈的删点式数<strong>全部分支</strong>，Tutte 完美匹配式只数<strong>奇数阶分支</strong>。前者只是必要条件。</li>
+<li>收缩时数生成树保留平行边，算点着色合并平行边。删缩递推前者加，后者减。</li>
+<li>关联矩阵选列要模 2。邻接矩阵幂数通路、拉普拉斯余子式数树，都要保留整数。</li>
+<li>χ、χ′、χ⁎ 分别管点、边、面。染点用独立集，染边用匹配，染面先画对偶。</li>
+<li>任何图都可比较匹配和点覆盖的大小。只在知道二部性等额外条件时才能直接套 König 的等式。</li>
+</ul>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="mock" data-kind="练" data-num="5">
+   <div class="tagline"><span class="tag">练习</span><span>05</span><a href="#mock" aria-label="定位本节">#</a></div>
+   <h2>合卷小测 · 九问串讲</h2><div class="ref">自编练习 · 建议留 45 分钟，非官方题型或分值</div>
+   <div class="lesson"><p>前七问共用一张无向简单图 G。点为 A、B、C、D、E，边为 AB、BC、CD、DA、AC、CE。先画正方形 ABCD，再画一条对角线 AC，最后接上叶 E。先合上答案做完一遍，算到最后把前后结果互相检查。</p>
+<details class="quiz"><summary>1　求度序列、奇点、边数、直径、围长与周长。补图连通吗？</summary><div class="answer"><p>依次 d(A)=3、d(B)=2、d(C)=4、d(D)=2、d(E)=1，降序 4,3,2,2,1，奇点 A、E，总度 12，边数 6。每点都与 C 相邻或就是 C，B、D 不相邻，所以直径 2。三角形 ABC 给出围长 3，叶 E 不进圈而 ABCD 是四圈，周长 4。补图的 C 孤立，故不连通。</p>
+</div></details>
+<details class="quiz"><summary>2　写欧拉通路和哈密顿路径，分别判断能否闭合。找出 κ 和 λ。</summary><div class="answer"><p>欧拉通路 A–B–C–D–A–C–E，共 6 步，A、E 奇度不能闭合。哈密顿路径 E–C–B–A–D，叶 E 无法在圈中，故也不能闭合。C 是割点，CE 是桥，因图连通，κ=λ=1。</p>
+</div></details>
+<details class="quiz"><summary>3　用删缩求生成树数。给定树 AB、BC、CD、CE，求树枝 BC 对应的基本割集。</summary><div class="answer"><p>CE 必选。缩掉它后看带 AC 的方形。删 AC 得 4，缩 AC 得 2×2=4，合计 8。删树枝 BC 后分成 {A,B} 和 {C,D,E}，原图跨割边 BC、AC、AD。</p>
+</div></details>
+<details class="quiz"><summary>4　从 A 到 E，恰两步和恰三步分别有几条通路？不乘整张矩阵怎么想？</summary><div class="answer"><p>最后一步一定是 C→E。两步时只剩 A→C，一种。三步时前两步从 A 到 C 可经 B 或 D，两种。也就是读 A 与 C 的共同邻点数。</p>
+</div></details>
+<details class="quiz"><summary>5　把 E 画在方形外。平面嵌入有几个面？面次数怎样分配？能否二面着色？</summary><div class="answer"><p>r=2−5+6=3。内面 3、3，外面 4+2=6，合计 12。桥 CE 两侧同一面，按跨边必须异色的约定不行。也可用 A、E 是奇点，原图并非全偶来否定。</p>
+</div></details>
+<details class="quiz"><summary>6　求点色数、色多项式和三色方案数。边色数又是多少？</summary><div class="answer"><p>A、C 两点先有 k(k−1) 种，B、D 各可选 k−2 种，E 有 k−1 种。f=k(k−1)²(k−2)²，χ=3，f(3)=12。边色数下界 Δ=4。将 CA、CB、CD、CE 依次涂 1、2、3、4，AB 用 3，AD 用 2，各端点无冲突，故 χ′=4。</p>
+</div></details>
+<details class="quiz"><summary>7　求支配数、点覆盖数、独立数、匹配数、边覆盖数，给出方案。</summary><div class="answer"><p>C 支配全部，γ₀=1。{A,C} 盖住所有边，AB、CE 是两条不碰头的边，故 α₀=β₁=2。其补集 {B,D,E} 独立，β₀=3。α₁=5−2=3，可取 AB、CE、CD。这里图有奇圈，前一个等号来自具体证据。</p>
+</div></details>
+<details class="quiz"><summary>8　另给二部图，A 可选 1 或 2，B 只能选 1，C 可选 2 或 3。已有 A–1、C–2，如何增广？</summary><div class="answer"><p>未配的 B 沿 B–1–A–2–C–3 走交错路，依次未选、已选、未选、已选、未选。翻转得 B–1、A–2、C–3。三条边已经覆盖全部点，完美匹配成立。</p>
+</div></details>
+<details class="quiz"><summary>9　回到 G，AB、BC、CD、DA 权均为 2，AC 权 3，CE 权 1。最小树、A 到 E 最短路、邮递员最优闭路分别多长？</summary><div class="answer"><p>树必含 CE，四边形取三条权 2 的边，总权 7。最短路 A–C–E 长 4。原图总权 12，奇点 A、E，重复最短路 A–C–E，得最优闭路 16。例如 A–B–C–D–A–C–E–C–A。树中 A 到 C 的路线可能长于直接走 AC。</p>
+</div></details>
+<h3>复盘时只记录第一次写错的那一步</h3>
+<p>把出错一节标成「再练」。隔一天重画同一幅图，先把 CE 改接到 A，再把它彻底删掉。前者保留了同构类型，后者没有叶子，重新判断欧拉性、哈密顿性和桥。能解释为什么有些答案变了、有些没变，再把该节标为「已掌握」。</p>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#hw7">←　33 道指定习题</a>
+  <a href="#map">回到导读 ↑</a></nav></article></main>
+</div>
+<dialog id="finder"><form method="dialog"><strong id="label">搜索全书</strong><button>关闭</button></form>
+ <input id="term" type="search" autocomplete="off" placeholder="试试「割点」「霍尔」或题号 8.7" aria-label="搜索笔记">
+ <div id="results"></div></dialog>
+<dialog id="printing"><form method="dialog"><strong>打印或另存 PDF</strong><button>关闭</button></form>
+ <p>打印时会自动展开答案。选择打印范围后，在系统对话框中选择打印机或另存为 PDF。也可以<a style="color:var(--red)" href="review.pdf" download="图论入门与复习-2026秋.pdf">下载排好版的全书</a>。</p>
+ <div class="options"><button id="current">本章</button><button id="entire">全书</button></div></dialog>
+<a id="up" href="#map" aria-label="回到本章开头">↑</a>
+<script>// Graph drawings. Each frame is a separate mathematical state.
+const pictures=(()=>{
+ const gallery={}
+ const add=(key,name,nodes,edges,steps,size=[460,206],r=17)=>{
+   gallery[key]={name,nodes,edges:edges.split(' '),steps,size,r}
+ }
+ const line=(chars,y=86)=>Object.fromEntries([...chars].map((v,i)=>[v,[36+388*i/(chars.length-1),y]]))
+ const square={A:[130,36],B:[330,36],C:[330,168],D:[130,168]}
+ const bow={A:[68,36],B:[68,168],C:[230,102],D:[392,36],E:[392,168]}
+ const s=(caption,h='',e='',o={})=>({caption,h,e:e.split(' '),...o})
+ add('first','先画两条边',line('ABC'),'AB BC',[
+  s('三个点，两条边。每个圆代表一个点，字母只是名字。'),
+  s('从 A 到 C 需要两步，中间要经过 B。','AC','AB BC',{blue:'B'}),
+  s('删掉 B 和两条关联边，A、C 都还在，却被分开了。','AC','',{drop:'B'})
+ ],[460,166])
+ add('havel','按剩余度数连边',{A:[230,33],B:[48,98],C:[130,175],D:[330,175],E:[412,98]},'AB AC AD BC DE',[
+  s('先给五个点写需求。A 需要 3 条边。','A','',{only:[],label:{A:3,B:2,C:2,D:2,E:1}}),
+  s('A 连 B、C、D，四个外点的剩余需求均为 1。','A','AB AC AD',{only:['AB','AC','AD'],label:{A:0,B:1,C:1,D:1,E:1}}),
+  s('选 B 和 C 配成一对，D 和 E 各剩 1。','BC','BC',{remove:['DE']}),
+  s('接上 DE。按图逐点回算，度序列正是 3、2、2、2、1。','DE','DE')
+ ],[460,211],19)
+ const six={A:[60,46],B:[60,164],C:[170,105],D:[290,105],E:[400,46],F:[400,164]}
+ add('iso','度数一样，结构一样吗',six,'AB BC CA DE EF FD',[
+  s('两个分离的三角形。每点度数都是 2。','ABC','AB BC CA'),
+  s('换成一个六圈。每点仍为 2 度，但分支从两块变一块，故不同构。','','AB BE EF FC CD DA',{edges:'AB BE EF FC CD DA',nodes:{A:[115,36],B:[345,36],E:[409,102],F:[345,168],C:[115,168],D:[51,102]}})
+ ])
+ add('longest','找端点最远的邻居',line('123456',155),'12 23 34 45 56 14 15',[
+  s('先把路径从左到右编号。只关心端点 1 的邻居。','1','12 23 34 45 56',{curve:{14:-125,15:-222}}),
+  s('1 连接 2、4、5。最远邻居是 5。','245','12 14 15',{curve:{14:-125,15:-222}}),
+  s('沿 1、2、3、4、5，最后直接回 1，得到长 5 的圈。','15','12 23 34 45 15',{curve:{14:-125,15:-222}})
+ ])
+ add('bip','按距离奇偶分组',square,'AB BC CD DA',[
+  s('选 A 为根，层号 0。','A'),
+  s('B、D 都离 A 一步，同属第 1 层。','A','AB DA',{blue:'BD'}),
+  s('C 离 A 两步，和 A 同组。所有边都跨组。','AC','',{blue:'BD'}),
+  s('若补一条 BD，两端同在第 1 层，B–A–D–B 就是奇圈。','AC','BD',{blue:'BD',edges:'AB BC CD DA BD'})
+ ])
+ add('cut','无桥也可以有割点',bow,'AB BC CA CD DE EC',[
+  s('两圈共 C。所有边都在圈上，没有桥。','C'),
+  s('删 AB 后，A 还能借 C 到 B，图仍连通。','AB','CA BC',{remove:['AB']}),
+  s('还原 AB，改删 C，剩下左右两个连通分支。','AB','AB',{blue:'DE',drop:'C'})
+ ])
+ add('splice','在公共点插入回路',bow,'AB BC CA CD DE EC',[
+  s('从 A 出发绕 A–B–C–A，C 还有两条未用边。','C','AB BC CA'),
+  s('在 C 处另走 C–D–E–C。','C','CD DE EC'),
+  s('拼合为 A–B–C–D–E–C–A。边恰好用一次，C 可重复。','C','AB BC CD DE EC CA')
+ ])
+
+ add('ore','沿断口重新接线',line('123456',111),'12 23 34 45 56 14 36',[
+  s('路径 1 到 6。尝试在 3 与 4 之间断开。','34','12 23 34 45 56',{curve:{14:-145,36:145}}),
+  s('检查交叉连接。1 能到 4，3 能到 6。','16','14 36',{curve:{14:-145,36:145}}),
+  s('删去 34，改走 1–2–3–6–5–4–1，覆盖全部点。','34','12 23 36 56 45 14',{curve:{14:-145,36:145},remove:['34']})
+ ],[460,222])
+ add('basis','同一棵树，先加弦再删枝',square,'AB BC CD DA AC',[
+  s('选 AB、BC、CD 做树枝，另两条是弦。','','AB BC CD'),
+  s('加弦 AC，出现三角形 ABC。','AC','AB BC AC'),
+  s('在树中删 BC，得到 AB 和 CD 两侧。突出显示原图的所有跨边。','AB','BC DA AC',{blue:'CD'})
+ ])
+ const pc={1:[46,40],3:[46,163],4:[177,101],2:[302,101],5:[420,101]}
+ add('code','Prüfer 解码 · 4，4，2',pc,'14 34 42 25',[
+  s('剩余串 442。没在串里出现的是 1、3、5，选最小的 1，接 4。','1','14',{only:['14']}),
+  s('余串 42。未删点中不出现的最小者为 3，接 4。','3','34',{only:['14','34']}),
+  s('余串 2。未删点有 2、4、5，取 4 接 2。','4','42',{remove:['25']}),
+  s('串用完，最后的 2、5 相连。也可按最小叶顺序倒查编码。','25','25')
+ ])
+ add('face','沿面边界数边',{A:[73,164],B:[155,35],C:[235,164],D:[400,164]},'AB BC CA CD',[
+  s('内面沿 A–B–C–A，共三步。','','AB BC CA',{text:[[155,115,'内面'],[351,57,'外面']]}),
+  s('外面沿 A–C–D–C–B–A。桥 CD 被两次经过，外面次数是 5。','CD','CD',{text:[[155,115,'3'],[355,57,'5'],[315,137,'× 2']]})
+ ])
+ const pent={A:[228,32],B:[362,112],C:[316,214],D:[140,214],E:[94,112]}
+ add('color','给五圈着色',pent,'AB BC CD DE EA',[
+  s('从 A 开始，颜色 1 和 2 交替。','AC','',{blue:'BD',tones:'ACBD'}),
+  s('E 同时邻接 1 色的 A 和 2 色的 D，两种都被占用。','AC','DE EA',{blue:'BD',tones:'ACBD'}),
+  s('E 补第三色。下界来自奇圈，上界来自这份构造。','AC','',{blue:'BD',gold:'E',tones:'ABCDE'})
+ ],[460,249],20)
+ add('augment','沿增广路径翻转',line('123456',83),'12 23 34 45 56',[
+  s('当前已选 23、45。1 和 6 未配，没有可直接添加的边。','16','23 45'),
+  s('交替走未选、已选、未选、已选、未选，找到增广路径。','16','23 45',{dashed:['12','34','56']}),
+  s('把已选与未选互换，得到 12、34、56，匹配数从 2 变为 3。','123456','12 34 56')
+ ],[460,166])
+ const pair={A:[106,42],B:[106,127],C:[106,212],1:[354,42],2:[354,127],3:[354,212]}
+ add('hall','寻找违反霍尔条件的子集',pair,'A1 B1 C2 C3',[
+  s('先配 A–1、C–2。B 仍在等待。','B','A1 C2'),
+  s('从 B 沿非匹配边到 1，再沿匹配边回 A。','AB','B1 A1',{blue:'1'}),
+  s('A、B 两个点只有一个邻居 1。全体左右点数相等也不够。','AB','B1 A1',{blue:'1',text:[[108,88,'2 个'],[354,87,'1 个']]})
+ ],[460,254])
+ const weight={AB:2,BC:2,AC:3,BD:6,CD:2}
+ const roads={A:[44,155],B:[177,38],C:[286,155],D:[416,38]}
+ add('mst','连全图还是从 A 出发',roads,'AB BC AC BD CD',[
+  s('每条边的数是费用。先找能买下的最轻边。','','',{weight}),
+  s('树选 AB、BC、CD，造价 6。但从 A 到 D 也要走 6。','','AB BC CD',{weight}),
+  s('从 A 到 D 的最短路改走 AC、CD，只要 5。','AD','AC CD',{weight})
+ ])
+ const ring=(chars,r,offset=0)=>Object.fromEntries([...chars].map((v,i)=>{
+   const t=2*Math.PI*(i+offset)/chars.length
+   return [v,[230+r*Math.sin(t),190-r*Math.cos(t)]]
+ }))
+ const cycle=chars=>[...chars].map((v,i)=>v+chars[(i+1)%chars.length]).join(' ')
+ const outer='ABCDE',inner='abcde',mid='1f2g3h4i5j'
+ const joints=[...outer].flatMap((v,i)=>[v+(i+1),inner[i]+(i+1)]).join(' ')
+ add('hwa','8.7(a) · 中间十圈',{...ring(outer,169),...ring(mid,111),...ring(inner,55)},[cycle(outer),cycle(inner),cycle(mid),joints].join(' '),[
+  s('外五圈用大写，内五圈用小写，十圈上的 f 至 j 度数为 2。'),
+  s('标出同时接到内、外圈的 1、2、3、4、5。','12345'),
+  s('删去五点后，f 至 j 孤立，两条五圈仍各自连通。共 7 个分支。',outer,'',{blue:inner,drop:'12345'})
+ ],[460,360],13)
+ add('hwb','8.7(b) · 两层六圈',{...ring('ABCDEF',162),...ring('abcdef',86),O:[230,190]},'AB BC CD DE EF FA ab bc cd de ef fa Aa Bb Cc Dd Ee Ff Oa Oc Oe',[
+  s('中心 O 接 a、c、e。由内向外逐层交替染色。','O','Oa Oc Oe',{blue:'ace'}),
+  s('和 O 异色的六点是 a、c、e、B、D、F。','OAbCdEf','',{blue:'aceBDF'}),
+  s('删去这六点，剩余七点两两不邻接。','OAbCdEf','',{drop:'aceBDF'})
+ ],[460,380],15)
+ const dir={1:[100,87],2:[100,231],3:[360,231],4:[360,87]}
+ const ar={arrows:true,curve:{12:39,'12b':-39,34:39,43:39}}
+ add('arcs','10.4 · 按箭头重画',dir,'11 12 12b 23 31 34 43',[
+  s('先读第 1 行。环一条，两条平行弧都从 1 指向 2。','1','11 12 12b',ar),
+  s('再看 3 的出弧。它可以到 1 或 4，第三行为 1、0、0、1。','3','31 34',ar),
+  s('从 1 到 4 的最短走法走三步。第一步能选两条不同弧。','14','12 12b 23 34',ar)
+ ],[460,274])
+ add('chrom','12.1 · 按教材图 12.4 补图',{1:[35,144],2:[146,144],3:[230,35],4:[314,144],5:[425,144]},'12 23 24 34 45',[
+  s('先数三角形的着色。2、3、4 有 k、k−1、k−2 种选择。','234','23 24 34'),
+  s('两个叶子互不影响，各有 k−1 种颜色可用。','15','12 45'),
+  s('一种实际三色方案。1 与 4 同色，5 与 2 同色。','25','',{blue:'14',gold:'3',tones:'12345'})
+ ],[460,190],19)
+ const two={1:[77,58],3:[77,192],2:[383,35],4:[383,125],5:[383,215]}
+ add('match','13.1 · 用二部图重新排点',two,'12 14 34 32 15 35',[
+  s('左侧 1、3 互不邻接，右侧 2、4、5 也互不邻接。','13','',{blue:'245'}),
+  s('一份最大匹配 ac。两条边不接触，已饱和左边所有点。','','12 34'),
+  s('加上 f，得到极小边覆盖 acf，五个点都碰到了选中的边。','','12 34 35'),
+  s('只选左边两点即盖住每条边。右侧三点则是最大独立集。','13','',{blue:'245'})
+ ],[460,254])
+ const grid={1:[115,38],2:[74,134],3:[33,230],4:[248,38],5:[248,134],6:[248,230],7:[412,38],8:[412,134],9:[412,230]}
+ const mail={weight:{12:5,23:5,36:9,69:4,89:4,78:3,47:4,14:2,25:6,45:3,56:4,58:4}}
+ add('mail','14.8 · 邮递员补边',grid,Object.keys(mail.weight).join(' '),[
+  s('原图权重和为 53，四个高亮顶点为奇度。','2468','',mail),
+  s('2 和 4 之间复制 2–1–4，增加 7。','24','12 14',mail),
+  s('另外复制 6–5–8，增加 8。高亮的四条边均走两次。','2468','12 14 56 58',mail)
+ ],[460,268])
+
+ const pet={...ring('01234',155),...ring('abcde',75)}
+ const tags={a:'0′',b:'1′',c:'2′',d:'3′',e:'4′'}
+ add('pet','彼得森图 · 围长与周长',pet,'01 12 23 34 40 ac ce eb bd da 0a 1b 2c 3d 4e',[
+  s('内层跳两格相连，外层跳一格相连。每个点恰有三个邻居。','','',{tags}),
+  s('外五圈是最短圈之一。试着找更短的圈，先问要跨几条辐条。','','01 12 23 34 40',{tags}),
+  s('沿高亮边走 1、2、3、4、4′、2′、0′、3′、1′、1，恰好只漏掉 0。','1234abcde','12 23 34 4e ce ac da bd 1b',{tags})
+ ],[460,354],17)
+ return gallery
+})()
+function drawGraph(g,s){
+ const [w,h]=g.size,r=g.r
+ const nodes=s.nodes||g.nodes
+ const paint={a:'#087669',b:'#365eab',c:'#996016'}
+ let t=`<svg viewBox="0 0 ${w} ${h}" width="${w}" role="img" aria-label="${g.name}。${s.caption}" xmlns="http://www.w3.org/2000/svg">`
+ let weights=''
+ for(const k of s.edges?s.edges.split(' '):g.edges){
+   const [u,v]=k
+   if(s.drop?.includes(u)||s.drop?.includes(v)||s.only&&!s.only.includes(k)||s.remove?.includes(k))continue
+   const [x,y]=nodes[u], [X,Y]=nodes[v],sel=s.e.includes(k)
+   const col=sel?'var(--red)':'var(--light)',b=s.curve?.[k]||0
+   const length=Math.hypot(Y-y,X-x)||1,mx=(X+x)/2-(Y-y)/length*b,my=(Y+y)/2+(X-x)/length*b
+   let d=u===v?`M${x-11},${y-12} c-63,-78 85,-78 22,0`:`M${x},${y} Q${mx},${my} ${X},${Y}`
+   t+=`<path d="${d}" fill="none" stroke="${col}" stroke-opacity="${sel?1:0.72}" stroke-width="${sel?5:2.6}" ${s.dashed?.includes(k)?'stroke-dasharray="7 4"':''}/>`
+   if(s.arrows){
+     const deg=u===v?128:Math.atan2(Y-my,X-mx)*180/Math.PI
+     t+=`<path d="M-18,0 l-13,-6 v12 Z" fill="${col}" transform="translate(${X},${Y}) rotate(${deg})"/>`
+   }
+   if(s.weight?.[k])weights+=`<g transform="translate(${(x+X)/2},${(y+Y)/2})"><circle r="13" fill="var(--paper)"/><text fill="var(--ink)" y="6" font-size="17" text-anchor="middle">${s.weight[k]}</text></g>`
+ }
+ t+=weights
+ for(const [v,[x,y]] of Object.entries(nodes)){
+  if(s.drop?.includes(v))continue
+  const index=s.h.includes(v)?1:s.blue?.includes(v)?2:s.gold?.includes(v)?3:0
+  const col=[null,paint.a,paint.b,paint.c][index],name=s.tags?.[v]??(s.tones?.includes(v)?v+'·'+index:s.label?v+'·'+s.label[v]:v)
+  t+=`<g transform="translate(${x},${y})"><circle r="${r}" stroke-width="2.2" stroke="${col||'var(--ink)'}" fill="${col||'var(--paper)'}"/><text font-size="${name.length>1?14:r<15?15:17}" text-anchor="middle" font-weight="bold" fill="${col?'white':'var(--ink)'}" y="5.5">${name}</text></g>`
+ }
+ for(const [x,y,str] of s.text||[]) t+=`<text x="${x}" y="${y}" text-anchor="middle" font-size="16" fill="var(--ink)">${str}</text>`
+ return t+'</svg>'
+}
+function initDemo(el){
+ const g=pictures[el.dataset.demo],end=g.steps.length-1
+ let i=0
+ el.innerHTML=`<div class="step"><strong>${g.name}</strong><div class="stepbtn"><button>上一步</button><button>下一步</button></div></div><div class="plot"></div><div class="caption" aria-live="polite"></div><div class="snapshots">${[0,end].map(j=>'<figure>'+drawGraph(g,g.steps[j])+'<figcaption>'+g.steps[j].caption+'</figcaption></figure>').join('')}</div>`
+ const [back,next]=el.querySelectorAll('button')
+ function renderPlot(){
+   el.querySelector('.plot').innerHTML=drawGraph(g,g.steps[i])
+   el.querySelector('.caption').innerHTML=`<b>${i+1} / ${end+1}</b>${g.steps[i].caption}`
+   back.disabled=!i
+   next.textContent=i===end?'重看':'下一步'
+ }
+ back.onclick=()=>{if(i)i--;renderPlot()}
+ next.onclick=()=>{i=(i+1)%(end+1);renderPlot()}
+ renderPlot()
+}
+const one=s=>document.querySelector(s), all=s=>Array.from(document.querySelectorAll(s))
+const articles=all('article'),lessons=all('section'),toc=one('#contents'),side=one('#side'),modal=one('#finder'),term=one('#term'),out=one('#results')
+const title=s=>s.querySelector('h2').textContent, pick=id=>lessons.find(s=>s.id===id)
+const storeKey='graph-2026-v1'
+let state={marks:{}}
+try{const old=JSON.parse(localStorage.getItem(storeKey));if(old?.marks)state=old}catch{}
+function save(){
+ try{localStorage.setItem(storeKey,JSON.stringify(state))}
+ catch{one('.sidetip').textContent='浏览器未允许保存，进度本次有效'}
+}
+function theme(){
+ document.documentElement.classList.toggle('dark',!!state.dark)
+ one('#mode').textContent=state.dark?'浅色':'深色'
+}
+one('#mode').onclick=()=>{state.dark=!state.dark;theme();save()}
+theme()
+all('.demo').forEach(initDemo)
+let article,visible=[],anchor
+function showMarks(){
+ for(const s of lessons){
+   const now=state.marks[s.id]
+   s.querySelectorAll('[data-state]').forEach(b=>b.setAttribute('aria-pressed',String(now===b.dataset.state)))
+   const badge=toc.querySelector('a[href="#'+s.id+'"] b')
+   if(badge)badge.textContent=now==='retry'?'↺':now==='done'?'✓':''
+ }
+ const done=lessons.filter(s=>state.marks[s.id]==='done').length
+ one('#progress').textContent=`全书已掌握　${done} / ${lessons.length} 节`
+ one('progress').value=done
+ one('#again').textContent='再练 '+lessons.filter(s=>state.marks[s.id]==='retry').length
+}
+function track(){
+ const offset=one('header').offsetHeight+45
+ const current=visible.filter(s=>s.getBoundingClientRect().top<=offset).at(-1)||visible[0]
+ if(anchor!==current){
+   anchor=current
+   toc.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+anchor.id))
+ }
+ one('#up').hidden=scrollY<400
+}
+function render(){
+ const target=document.getElementById(location.hash.slice(1))
+ const quiz=target?.matches('details.quiz')?target:null
+ const s=quiz?.closest('section')||pick(location.hash.slice(1))||lessons[0]
+ article=s.closest('article')
+ visible=[...article.querySelectorAll('section')]
+ articles.forEach(a=>a.hidden=a!==article)
+ one('#sideHead strong').textContent=article.dataset.name+'　/　'+visible.length+' 节'
+ toc.innerHTML=visible.map(a=>`<a href="#${a.id}"><small>${a.dataset.num.padStart(2,'0')}</small><span>${a.dataset.kind==='★'?'<i>★ </i>':''}${title(a)}</span><b></b></a>`).join('')
+ for(const link of all('#tabs a')){
+    const active=link.dataset.ch===article.dataset.ch
+    link.classList.toggle('active',active)
+    if(active){
+      link.setAttribute('aria-current','page')
+      const nav=one('#tabs')
+      nav.scrollLeft+=link.getBoundingClientRect().left-nav.clientWidth/2+link.clientWidth/2
+    }else link.removeAttribute('aria-current')
+ }
+ side.classList.remove('open')
+ anchor=null
+ document.title=article.dataset.name+' · 图论入门与复习'
+ one('#up').href='#'+visible[0].id
+ showMarks()
+ if(quiz)quiz.scrollIntoView({block:'start'})
+ else if(s===visible[0]) window.scrollTo(0,0)
+ else s.scrollIntoView({block:'start'})
+ track()
+}
+if('scrollRestoration' in history)history.scrollRestoration='manual'
+addEventListener('hashchange',render)
+addEventListener('scroll',track,{passive:true})
+document.addEventListener('click',e=>{
+ const a=e.target.closest('a[href^="#"]')
+ if(a&&!e.ctrlKey&&!e.metaKey){
+    if(modal.open)modal.close()
+    if(a.hash===location.hash){e.preventDefault();render()}
+ }
+ const mark=e.target.closest('button[data-state]')
+ if(mark){
+    const id=mark.closest('section').id,v=mark.dataset.state
+    if(state.marks[id]===v)delete state.marks[id]
+    else state.marks[id]=v
+    save();showMarks()
+ }
+ if(!e.target.closest('#side,#catalog'))side.classList.remove('open')
+})
+one('#catalog').onclick=()=>side.classList.toggle('open')
+one('#closeSide').onclick=()=>side.classList.remove('open')
+const norm=s=>s.toLowerCase().replace(/\s/g,'').replace(/彼[得德]森/g,'彼得森').replace(/哈密尔顿/g,'哈密顿')
+const searchData=lessons.map(s=>({s,txt:norm(s.textContent),heading:norm(title(s))}))
+let filter=''
+function list(){
+ out.replaceChildren()
+ const q=norm(term.value)
+ const matched=q.match(/^(?:习题)?(\d+)[.．](\d+)(?:$|[^0-9])/)
+ const exercise=matched&&document.getElementById('q'+matched[1]+'_'+matched[2])
+ if(exercise&&!filter){
+    const a=document.createElement('a')
+    a.href='#'+exercise.id
+    const meta=document.createElement('small')
+    meta.textContent='指定作业　·　直接定位到题目'
+    a.append(meta,exercise.querySelector('summary').textContent)
+    out.append(a)
+ }
+ const entries=searchData.filter(({s,txt})=>(
+   (!filter||filter==='retry'&&state.marks[s.id]==='retry'||filter==='star'&&s.dataset.kind==='★')&&txt.includes(q)
+ )).sort((a,b)=>Number(b.heading.includes(q))-Number(a.heading.includes(q)))
+ for(const {s} of entries){
+    const a=document.createElement('a')
+    a.href='#'+s.id
+    const meta=document.createElement('small')
+    meta.textContent=s.closest('article').dataset.name+'　'+s.dataset.num+(s.dataset.kind==='★'?'　★ 优先':'')
+    a.append(meta,title(s))
+    if(q){
+       const hit=[...s.querySelectorAll('p,h3,li,summary,tr,pre')].find(x=>norm(x.textContent).includes(q))
+       if(hit){
+         const preview=document.createElement('small')
+         const line=hit.textContent.replace(/\s+/g,' ').trim()
+         const start=Math.max(0,line.toLowerCase().indexOf(term.value.toLowerCase().trim())-14)
+         preview.textContent=(start?'…':'')+line.slice(start,start+82)+(line.length>start+82?'…':'')
+         a.append(preview)
+       }
+    }
+    out.append(a)
+ }
+ if(!out.children.length)out.textContent=filter==='retry'&&!q?'还没有标记。遇到卡住的地方，点本节末尾的「再练」。':'没有匹配的小节，试试更短的关键词。'
+ out.scrollTop=0
+}
+function openList(type=''){
+ filter=type
+ one('#label').textContent=type==='retry'?'再练清单':type==='star'?'建议优先复习':'搜索全书'
+ term.value=''
+ list()
+ modal.showModal()
+ term.focus()
+}
+one('#search').onclick=()=>openList()
+one('#again').onclick=()=>openList('retry')
+one('#star').onclick=()=>openList('star')
+term.oninput=list
+term.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter')out.querySelector('a')?.click()}
+addEventListener('keydown',e=>{
+ if(e.key==='Escape')side.classList.remove('open')
+ if(e.key==='/'&&!e.ctrlKey&&!e.metaKey&&!one('dialog[open]')){e.preventDefault();openList()}
+})
+const printing=one('#printing')
+one('#print').onclick=()=>printing.showModal()
+let closed
+function before(){
+ if(closed)return
+ closed=all('.quiz:not([open])')
+ closed.forEach(s=>s.open=true)
+}
+function after(){
+ closed?.forEach(s=>s.open=false)
+ closed=null
+ document.body.classList.remove('all')
+}
+function printPage(full){
+ printing.close()
+ document.body.classList.toggle('all',full)
+ before()
+ window.print()
+}
+one('#current').onclick=()=>printPage(false)
+one('#entire').onclick=()=>printPage(true)
+addEventListener('beforeprint',before)
+addEventListener('afterprint',after)
+render()</script>
+</body></html>

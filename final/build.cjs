@@ -12,6 +12,7 @@ const chapters=[
  ['11','索引','索引技术','把一个结点当作一整页，逐步画出关键码、指针和颜色的变化。'],
  ['12','高级结构','高级数据结构','从矩阵下标到树的旋转，先找出每一步必须保持的性质。'],
  ['paper','往年卷','2021–22 逐题复盘','17 道题，先独立做，再展开推导。题号对应原卷 PDF 第 2–5 页。'],
+ ['replay','回放','回放索引与课堂练习','按章节找到要回听的片段，再用一道小题检查是否掌握。'],
  ['recap','速查','合卷速查与计划','看题眼，回忆第一步。需要重学的地方可以直接跳回讲解。']
 ].map(([id,short,title,desc],i)=>{
  const sections=read('notes/'+id+'.md').split(/^## /m).slice(1).map((part,j)=>{
@@ -39,7 +40,7 @@ function page(c,i){
  let intro=i===0?`<div class="titleart">${read('cover.svg')}</div><div class="eyebrow">2026 秋　/　数据结构与算法 A</div>
  <h1>期末复习笔记</h1><p>从零开始学第 7–12 章，跟着例题走完每一步。</p>
  <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#past1">做往年卷 ↗</a><a href="review.pdf" download="数算A-2026秋-期末复习笔记.pdf">下载 PDF ↓</a></div>`:
- `<div class="eyebrow">${i<=6?'CHAPTER　'+c.id:i===7?'PRACTICE　/　17':'REVIEW　/　06'}</div><h1>${c.title}</h1><p>${c.desc}</p>`
+ `<div class="eyebrow">${i<=6?'CHAPTER　'+c.id:i===7?'PRACTICE　/　17':i===8?'LECTURES　/　2026':'REVIEW　/　06'}</div><h1>${c.title}</h1><p>${c.desc}</p>`
  return `<article data-ch="${c.id}" data-name="${c.title}">
   <div class="intro ${i===0?'hero':''}">${intro}</div>
   ${c.sections.map(s=>`<section id="${s.key}" data-kind="${s.type}" data-num="${s.num}">
@@ -78,7 +79,7 @@ const output=`<!doctype html>
  <div class="options"><button id="current">本章</button><button id="entire">全书</button></div></dialog>
 <a id="up" href="#map" aria-label="回到本章开头">↑</a>
 <script>${read('labs.js')}\n${read('book.js')}</script>
-</body></html>`
+</body></html>`.replaceAll('href="../','href="https://lh314-pku.github.io/pku-dsa-2026-review/')
 const ids=Array.from(output.matchAll(/ id="([^"]+)"/g),m=>m[1])
 if (ids.length!==new Set(ids).size) throw Error('duplicate id')
 for (const [,id] of output.split('<script>')[0].matchAll(/href="#([^"]+)"/g)) if(!ids.includes(id)) throw Error(id)

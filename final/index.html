@@ -211,11 +211,11 @@ body.all article+article{break-before:page}
  <a class="brand" href="#map"><b>算</b>数算 A <em>期末笔试</em></a>
  <button id="catalog" class="mobile">目录</button>
  <button id="search">搜索 <kbd>/</kbd></button><button id="mode">深色</button><button id="print">打印</button>
- <a class="old" href="../index.html">机考站 ↗</a></div>
- <nav id="tabs" aria-label="章节"><a data-ch="start" href="#map">导读</a><a data-ch="07" href="#graph"><small>07</small>图</a><a data-ch="08" href="#cost"><small>08</small>内排序</a><a data-ch="09" href="#run"><small>09</small>外排序</a><a data-ch="10" href="#asl"><small>10</small>检索</a><a data-ch="11" href="#index"><small>11</small>索引</a><a data-ch="12" href="#matrix"><small>12</small>高级结构</a><a data-ch="paper" href="#past1">往年卷</a><a data-ch="recap" href="#sprint">速查</a></nav></header>
+ <a class="old" href="https://lh314-pku.github.io/pku-dsa-2026-review/index.html">机考站 ↗</a></div>
+ <nav id="tabs" aria-label="章节"><a data-ch="start" href="#map">导读</a><a data-ch="07" href="#graph"><small>07</small>图</a><a data-ch="08" href="#cost"><small>08</small>内排序</a><a data-ch="09" href="#run"><small>09</small>外排序</a><a data-ch="10" href="#asl"><small>10</small>检索</a><a data-ch="11" href="#index"><small>11</small>索引</a><a data-ch="12" href="#matrix"><small>12</small>高级结构</a><a data-ch="paper" href="#past1">往年卷</a><a data-ch="replay" href="#listen">回放</a><a data-ch="recap" href="#sprint">速查</a></nav></header>
 <div class="layout">
  <aside id="side"><div id="sideHead"><strong>本章目录</strong><button class="mobile" id="closeSide">收起</button></div>
- <nav id="contents" aria-label="本章目录"></nav><div class="record"><span id="progress"></span><progress value="0" max="50"></progress>
+ <nav id="contents" aria-label="本章目录"></nav><div class="record"><span id="progress"></span><progress value="0" max="52"></progress>
  <div><button id="again">再练清单</button><button id="star">全部重点</button></div></div>
  <div class="sidetip">进度仅保存在此浏览器</div></aside>
  <main><article data-ch="start" data-name="从零开始">
@@ -276,6 +276,7 @@ body.all article+article{break-before:page}
 <td>算地址，周游广义表，识别 Trie、Patricia、最佳 BST，做 AVL 与伸展树区间题</td>
 </tr>
 </tbody></table></div>
+<p><a href="#listen">按时间回听数算 A</a>　·　<a href="https://lh314-pku.github.io/pku-dsa-2026-review/graph/index.html">集合论与图论的图论笔记</a>　·　<a href="https://lh314-pku.github.io/pku-dsa-2026-review/graph/index.html#listen">图论回放索引</a></p>
 <h3>第一次接触这门课怎么读</h3>
 <ol>
 <li>先看下面的<a href="#tools">符号和工具</a>。看到「出队」「树高」时能在纸上画出来，就可以开始第 7 章。</li>
@@ -2993,6 +2994,160 @@ X ← R.left
    <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
   </section>
   <nav class="ends"><a href="#matrix">←　高级数据结构</a>
+  <a href="#listen">下一章　回放索引与课堂练习 →</a></nav></article><article data-ch="replay" data-name="回放索引与课堂练习">
+  <div class="intro "><div class="eyebrow">LECTURES　/　2026</div><h1>回放索引与课堂练习</h1><p>按章节找到要回听的片段，再用一道小题检查是否掌握。</p></div>
+  <section id="listen" data-kind="读" data-num="1">
+   <div class="tagline"><span class="tag">导读</span><span>01</span><a href="#listen" aria-label="定位本节">#</a></div>
+   <h2>从图到检索 · 听课时停在哪一步</h2><div class="ref">数算 A 课堂回放 · 10 月 23 日至 11 月 25 日</div>
+   <div class="lesson"><p>本章按教学网<strong>播放器进度</strong>定位。根据本地语音识别得到的课堂音轨片段对照课件整理，时间给出便于回听的区间。选段覆盖第 7–12 章，未逐节完整听完。表中的自测为配套练习。<strong>考试范围、星号和题型均以<a href="#map">2026 秋复习大纲</a>为准</strong>。需要图论的证明与独立课程回放时，另见<a href="https://lh314-pku.github.io/pku-dsa-2026-review/graph/index.html#listen">图论站</a>。</p>
+<h3>第 7 章　每次更新的到底是什么</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>回放位置</th>
+<th>听到这里，先暂停</th>
+<th>检查答案</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10/23　00:48–52</td>
+<td>图中增加或删除一条边，哪些存储位置要改？</td>
+<td>有向矩阵改一格。无向通常改对称两格。邻接表要到对应链上找结点，不能把“已知指针删除”和“只知端点删除”的代价混用。<a href="#graph">存储</a></td>
+</tr>
+<tr>
+<td>10/23　01:32–36</td>
+<td>搜索中得到的树把所有扫描过的边都画进去了吗？</td>
+<td>只有第一次发现新点的那条边进入生成森林。n 点 c 棵树恰 n−c 条树边。<a href="#visit">周游</a></td>
+</tr>
+<tr>
+<td>10/28　00:28–32</td>
+<td>DFS 中一个点要等哪些点处理完才输出？</td>
+<td>沿先修→后修的弧搜索，退栈时先得到结束顺序。求拓扑序还要反过来读，并确认没有回边。<a href="#topo">拓扑排序</a></td>
+</tr>
+<tr>
+<td>10/28　00:48–52、01:12–16</td>
+<td>直接到某点与经过已确定点绕行，哪条更短？</td>
+<td>暂定距离可以多次变小，只有每轮选出的最小者才固定。距离改善时同步改前驱。<a href="#dij">最短路</a></td>
+</tr>
+<tr>
+<td>11/06　01:12–16</td>
+<td>Kruskal 看到下一条轻边，什么时候一定跳过？</td>
+<td>两端属于同一集合就跳过。否则接受并合并两个集合。不要仅判断两端是否都出现过。<a href="#mst">最小树</a></td>
+</tr>
+<tr>
+<td>11/06　01:32–36</td>
+<td>事件的最早发生时间与活动最晚开始时间怎么区分？</td>
+<td>前者取前驱结束的最大值，后者用终点最晚时刻减活动时长。<a href="#paths">工期</a></td>
+</tr>
+</tbody></table></div>
+<details class="quiz"><summary>对边 AB=2、BC=2、AC=3，从 A 出发。Prim 与 Dijkstra 在确定 B 后，对 C 填几？</summary><div class="answer"><p>Prim 把 C 连向已有集合的最轻单边改成 BC 的 2，最后树总权 4。Dijkstra 试 A–B–C 得 2+2=4，仍保留 AC 的 3。一个表记录最轻接入边，另一个记录从源点出发的整条路。</p>
+</div></details>
+<h3>第 8–10 章　把比较、搬动、访外分开数</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>回放位置</th>
+<th>值得复现的动作</th>
+<th>容易丢分的细节</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>11/11　00:28–32</td>
+<td>二分找插入位置，先在有序段画出空位，再后移</td>
+<td>减的是定位比较，待插入记录前面的逆序仍要靠移动消除。稳定时放在相等键之后。<a href="#insert">插入</a></td>
+</tr>
+<tr>
+<td>11/11　00:48–52</td>
+<td>把冒泡和直接选择的第一趟画在一起</td>
+<td>相邻严格逆序才交换能保持相等记录的次序。远距离交换可能跨过相等记录。<a href="#select">稳定性</a></td>
+</tr>
+<tr>
+<td>11/13　00:28–32、00:48–52</td>
+<td>桶里只存数量能否复原记录？从低位一轮轮分配时先前顺序如何保留？</td>
+<td>只求整数频数可以计数。带附加信息的记录要保留身份，低位优先的每趟必须稳定。<a href="#radix">基数</a></td>
+</tr>
+<tr>
+<td>11/18　00:28–32、00:48–52</td>
+<td>把内存装不下的文件分成顺串，画出读块、处理、写回的先后</td>
+<td>顺串长度、内存记录数、磁盘块数是三种单位。题目若问全程，要确认是否包含初始顺串生成。<a href="#run">外排</a></td>
+</tr>
+<tr>
+<td>11/20　00:04–12</td>
+<td>多路归并中更新某一路的当前记录后，需要重新比哪些对手？</td>
+<td>沿原获胜路径与保存的败者重赛。路数影响树高和归并趟数，不能把比较次数当 I/O 次数。<a href="#loser">败者树</a></td>
+</tr>
+<tr>
+<td>11/25　01:12–16、01:32–36</td>
+<td>把每个键的初始地址和最终落点写在两列，比较碰撞与堆积</td>
+<td>同义词初址相同，初址不同也会被已有连续占用区拖慢。双散列要检查第二步长是否能走遍整张表。<a href="#probe">探测</a></td>
+</tr>
+</tbody></table></div>
+<details class="quiz"><summary>用长度 7 的空表，h(k)=k mod 7，线性探测，依次插入 1、8、2。哪个例子是同义词？再删 8 如何查 2？</summary><div class="answer"><p>1 与 8 初址都是 1，落在 1、2。键 2 的初址为 2，却被挤到 3。删 8 时第 2 槽标墓碑，从初址 2 查找必须跳过墓碑，下一格才命中。直接改成从未使用会误报失败。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="listenTrees" data-kind="读" data-num="2">
+   <div class="tagline"><span class="tag">导读</span><span>02</span><a href="#listenTrees" aria-label="定位本节">#</a></div>
+   <h2>索引和高级结构 · 一次把三类旋转讲清</h2><div class="ref">数算 A 课堂回放 · 11 月 27 日至 12 月 18 日</div>
+   <div class="lesson"><h3>第 11 章　先保住结构，再看代价</h3>
+<ul>
+<li><strong>11/27 00:28–32、00:48–52</strong>，主文件存记录，索引帮助定位。倒排把属性值或词映到持有它的记录编号集合。例如“图”对应 {1,3,7}，“树”对应 {2,3,7}，同时出现就取交集 {3,7}。见<a href="#index">索引与倒排</a>。</li>
+<li><strong>12/02 00:04–12</strong>，先复核 B 树的阶、孩子数和键数。B 树上溢分裂要分别写出留在左边的键、上移的中位键、右边的键，再把指针分配好。见<a href="#btree">B 树</a>。</li>
+<li><strong>12/02 01:04–12</strong>，红黑树插入时先问“新点该用什么颜色”。一般先红，避免立刻改变这条路径的黑高。双红再按叔父颜色与折线方向修。见<a href="#rb">插入演示</a>。</li>
+<li><strong>12/04 00:08–16</strong>，回顾 B+ 树、红黑树。先看题图的复写规则，检验叶层是否仍含全体关键码。红黑树另外逐条数黑高。见<a href="#plus">B+</a>与<a href="#rbdel">删除</a>。</li>
+</ul>
+<details class="quiz"><summary>5 阶 B 树叶结点原有 10、20、30、40，插入 25 怎么分裂？若是 B+ 树叶层，应先检查什么？</summary><div class="answer"><p>按 5 阶最多 5 个孩子的约定，B 树最多 4 键。排序得 10、20、25、30、40，25 上移，左右分为 10、20 和 30、40。B+ 先看题目规定的叶容量以及索引取每个孩子的最大值还是分隔键。即使复写到上层，叶中的数据键仍要保留。</p>
+</div></details>
+<h3>第 12 章　按访问目标选结构</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>回放区间</th>
+<th>跟着动笔</th>
+<th>纸上验收</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12/04　00:32–48</td>
+<td>数组按行或按列存，先数完整的行或列</td>
+<td>三行四列，零起点，(1,2) 行优先偏移 6 个元素，列优先偏移 7 个，最后再乘元素字节数。<a href="#matrix">矩阵</a></td>
+</tr>
+<tr>
+<td>12/04　01:12–24</td>
+<td>先看稀疏矩阵一行的起止位置，再看广义表的表头与表尾</td>
+<td>对 ((a,b),c) 取头是子表 (a,b)，取尾仍是表 (c)。<a href="#glist">广义表</a></td>
+</tr>
+<tr>
+<td>12/09　00:40–48、01:12–24</td>
+<td>把检索概率挂在对应结点或空隙上，尝试不同根</td>
+<td>某个键特别常查时，根靠近它可能更好，不能只找高度最低的树。<a href="#obst">最佳 BST</a></td>
+</tr>
+<tr>
+<td>12/09　01:36–52、12/11　00:08–12</td>
+<td>AVL 插入后沿原路向上找失衡点</td>
+<td>看第一个失衡祖先到新点的前两个方向。以课件的平衡因子约定标正负，旋转后中序必须一样。<a href="#avl">AVL</a></td>
+</tr>
+<tr>
+<td>12/11　00:48–52、01:04–12</td>
+<td>伸展树中同向双旋和折线双旋次序不同。对照一次代价与均摊代价</td>
+<td>一棵高链上的单次访问可能走很长，不能把均摊对数写成每次最坏对数。<a href="#splay">伸展树</a></td>
+</tr>
+<tr>
+<td>12/11　01:20–28、01:40–44</td>
+<td>先找能把区间夹出来的两个边界，再比较三种树为何旋转</td>
+<td>把左边界的前驱转到根，右边界的后继转到根的右孩子。目标在后继的左子树，操作后更新大小。<a href="#range">区间</a></td>
+</tr>
+</tbody></table></div>
+<p><strong>把三类树放在同一张纸上</strong>。AVL 从插入点向上找第一处高度失衡。红黑树先认双红或黑高亏损，允许只变色。Splay 的目标是把指定点上移到目标位置，旋转前树完全可能平衡。共同检查中序序列、没参与旋转的中间子树接回哪边、父指针和附加信息。</p>
+<details class="quiz"><summary>同样从根 30、左孩子 20、左孙 10 出发，AVL 插入修复与 Splay 访问 10 分别得到什么？</summary><div class="answer"><p>AVL 的 LL 对 30 右旋一次，得到 20 为根，10、30 分列两侧。Splay 的同向双旋先对 30 右旋，再对 20 右旋，最后 10 为根，右链 20、30。两者的中序仍为 10、20、30。红黑树若缺颜色信息就不能唯一确定修法。</p>
+</div></details>
+<h3>口头提醒如何与正式考纲一起用</h3>
+<p>12 月 2 日约 1:56 的课尾提到了第 7–12 章。12 月 11 日课堂演示也谈到了 AVL 删除，正式考纲写明不考 AVL 删除算法，但可能考相关性质。12 月 18 日约 00:04–08 把图像检索与理解作为拓展引入。这里按正式大纲安排笔试复习，优先训练 AVL 插入、伸展区间和广义表周游。转写中无法可靠辨别的单项口头答疑，不据此删减考纲。</p>
+<p><a href="#sprint">回到六章速查</a>　·　<a href="#past1">做 2021–22 卷</a>　·　<a href="https://lh314-pku.github.io/pku-dsa-2026-review/graph/index.html">图论九单元</a></p>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section>
+  <nav class="ends"><a href="#past1">←　2021–22 逐题复盘</a>
   <a href="#sprint">下一章　合卷速查与计划 →</a></nav></article><article data-ch="recap" data-name="合卷速查与计划">
   <div class="intro "><div class="eyebrow">REVIEW　/　06</div><h1>合卷速查与计划</h1><p>看题眼，回忆第一步。需要重学的地方可以直接跳回讲解。</p></div>
   <section id="sprint" data-kind="读" data-num="1">
@@ -3179,7 +3334,7 @@ X ← R.left
 </div>
    <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
   </section>
-  <nav class="ends"><a href="#past1">←　2021–22 逐题复盘</a>
+  <nav class="ends"><a href="#listen">←　回放索引与课堂练习</a>
   <a href="#map">回到导读 ↑</a></nav></article></main>
 </div>
 <dialog id="finder"><form method="dialog"><strong id="label">搜索全书</strong><button>关闭</button></form>
