@@ -172,6 +172,196 @@ trees('plus','B+ 叶分裂、借与并',[
  }
  labs.run={title:'置换选择 · 工作区',steps}
 }
+// Auxiliary matrix/panel helper for Floyd, Merge, Radix
+function matGrid(headers,rows,piv=-1,hot=[]){
+ let h='<div class="cells" style="flex-direction:column;gap:4px;align-items:center">'
+ h+='<div style="display:grid;grid-template-columns:34px repeat('+headers.length+',46px);gap:4px;font:12px Consolas,monospace;color:var(--light)"><span></span>'+headers.map((x,j)=>`<span style="text-align:center;font-weight:${j===piv?'700':'400'};color:${j===piv?'var(--red)':'var(--light)'}">${x}</span>`).join('')+'</div>'
+ rows.forEach((r,i)=>{
+  h+='<div style="display:grid;grid-template-columns:34px repeat('+headers.length+',46px);gap:4px;align-items:center">'
+  h+=`<span style="text-align:center;font:12px Consolas,monospace;font-weight:${i===piv?'700':'400'};color:${i===piv?'var(--red)':'var(--light)'}">${headers[i]}</span>`
+  r.forEach((v,j)=>{
+   const isHot=hot.some(([a,b])=>a===i&&b===j)
+   const isPiv=i===piv||j===piv
+   const bg=isHot?'var(--red)':isPiv?'var(--tint)':'var(--paper)'
+   const fg=isHot?'var(--paper)':'var(--ink)'
+   h+=`<b style="display:block;padding:6px 4px;border:1px solid ${isPiv?'var(--red)':'var(--line)'};background:${bg};color:${fg};border-radius:6px;font:600 14px Consolas,monospace;text-align:center">${v}</b>`
+  })
+  h+='</div>'
+ })
+ return h+'</div>'
+}
+{
+ const coords=[[50,99],[172,35],[314,35],[172,164],[314,164],[453,97]]
+ const edges=[[0,1],[0,3],[1,2],[1,4],[2,5],[3,4],[4,2],[4,5],[5,0]]
+ function dfsFrame(gray,black,tree,back,note){
+  let body=''
+  for(const [a,b] of edges){
+   const [x,y]=coords[a],[u,v]=coords[b],t=Math.atan2(v-y,u-x),len=Math.hypot(v-y,u-x)
+   const isBack=back&&back[0]===a&&back[1]===b
+   const isTree=tree.some(([p,q])=>p===a&&q===b)
+   const col=isBack?'var(--red)':isTree?'var(--green)':'var(--light)'
+   body+=`<g transform="translate(${x} ${y}) rotate(${t*180/Math.PI})" opacity="${isBack||isTree?1:.45}"><path stroke="${col}" stroke-width="${isBack||isTree?3:1.6}" ${isBack?'stroke-dasharray="6 4"':''} d="M22 0 H${len-30}"/><path d="M${len-32} -5 l10 5 -10 5Z" fill="${col}"/></g>`
+  }
+  coords.forEach(([x,y],i)=>{
+   const g=gray.includes(i),k=black.includes(i)
+   const fill=g?'#c97a16':k?'var(--green)':'var(--paper)'
+   const stroke=g?'#c97a16':k?'var(--green)':'var(--light)'
+   body+=`<circle cx="${x}" cy="${y}" r="20" stroke="${stroke}" stroke-width="2" fill="${fill}"/><text x="${x}" y="${y+6}" font-size="18" text-anchor="middle" fill="${g||k?'#fff':'var(--ink)'}">${i}</text>`
+  })
+  body+=`<text x="252" y="194" font-size="13" text-anchor="middle" fill="var(--light)">${note}</text>`
+  return svg(504,205,'DFS 三色状态 '+note,body)
+ }
+ labs.dfs={title:'DFS 三色判环 · 白未访 / 橙在栈 / 绿已退',steps:[
+  [dfsFrame([0],[],[],null,'栈：[0]'),'从 0 进入并标灰（在递归栈中）。'],
+  [dfsFrame([0,1,2,5],[],[[0,1],[1,2],[2,5]],null,'栈：[0, 1, 2, 5]'),'按小编号深入 0→1→2→5，四个顶点都在栈中。'],
+  [dfsFrame([0,1,2,5],[],[[0,1],[1,2],[2,5]],[5,0],'发现回边 5→0（指向栈中灰点）！'),'扫描 5→0 时，0 仍为灰色，证明存在有向环 0→1→2→5→0。'],
+  [dfsFrame([0,1],[5,2],[[0,1],[1,2],[2,5]],null,'退栈完成：5, 2 · 栈：[0, 1]'),'5 与 2 没有更多未访邻点，依次标黑退栈。'],
+  [dfsFrame([0,1,4],[5,2],[[0,1],[1,2],[2,5],[1,4]],null,'栈：[0, 1, 4] · 4→2、4→5 指黑点非环'),'回到 1 发现 4；4 的出边都指向已完成的黑点，不构成环。'],
+  [dfsFrame([],[5,2,4,1,3,0],[[0,1],[1,2],[2,5],[1,4],[0,3]],null,'完成序：5 2 4 1 3 0'),'4、1 退栈后，0 进入 3（3→4 指黑点），最终 3、0 退栈。']
+ ]}
+}
+{
+ const pos={A:[68,54],B:[68,150],C:[210,150],D:[210,54],E:[368,102]}
+ const edges=[['A','D'],['B','C'],['B','D'],['C','E'],['D','E']]
+ function topoFrame(done,indeg,cur,q){
+  let body=''
+  for(const [a,b] of edges){
+   const [x,y]=pos[a],[u,v]=pos[b],t=Math.atan2(v-y,u-x),len=Math.hypot(v-y,u-x)
+   const gone=done.includes(a),hot=a===cur
+   const col=hot?'var(--red)':'var(--light)'
+   body+=`<g transform="translate(${x} ${y}) rotate(${t*180/Math.PI})" opacity="${gone&&!hot?.2:hot?1:.7}"><path stroke="${col}" stroke-width="${hot?3:1.8}" ${hot?'stroke-dasharray="5 3"':''} d="M22 0 H${len-30}"/><path d="M${len-32} -5 l10 5 -10 5Z" fill="${col}"/></g>`
+  }
+  for(const [k,[x,y]] of Object.entries(pos)){
+   const isDone=done.includes(k),isCur=k===cur,zero=!isDone&&indeg[k]===0
+   const fill=isCur?'var(--red)':isDone?'var(--green)':zero?'var(--tint)':'var(--paper)'
+   const stroke=isCur?'var(--red)':isDone?'var(--green)':zero?'var(--red)':'var(--light)'
+   body+=`<circle cx="${x}" cy="${y}" r="20" stroke="${stroke}" stroke-width="2" fill="${fill}"/><text x="${x}" y="${y+6}" font-size="16" font-weight="700" text-anchor="middle" fill="${isCur||isDone?'#fff':'var(--ink)'}">${k}</text>`
+   body+=`<text x="${x}" y="${y-25}" font-size="12" text-anchor="middle" fill="var(--light)">in=${indeg[k]}</text>`
+  }
+  body+=`<text x="220" y="196" font-size="13" text-anchor="middle" fill="var(--light)">队列 Q：[${q.join(', ')||'空'}]　已输出：${done.join(' → ')||'无'}</text>`
+  return svg(440,206,'Kahn 拓扑排序 '+done.join(''),body)
+ }
+ labs.topo={title:'Kahn 队列法 · 逐步删零入度点',steps:[
+  [topoFrame([],{A:0,B:0,C:1,D:2,E:2},'',['A','B']),'统计入度：仅 A、B 入度为 0，一起入队。'],
+  [topoFrame(['A'],{A:0,B:0,C:1,D:1,E:2},'A',['B']),'A 出队，删 A→D 使 D 入度 2→1（尚未归零）。'],
+  [topoFrame(['A','B'],{A:0,B:0,C:0,D:0,E:2},'B',['C','D']),'B 出队，C 与 D 入度同时归零，依次入队。'],
+  [topoFrame(['A','B','C'],{A:0,B:0,C:0,D:0,E:1},'C',['D']),'C 出队，E 入度 2→1。'],
+  [topoFrame(['A','B','C','D'],{A:0,B:0,C:0,D:0,E:0},'D',['E']),'D 出队，E 入度归零入队。'],
+  [topoFrame(['A','B','C','D','E'],{A:0,B:0,C:0,D:0,E:0},'E',[]),'E 出队，输出 A→B→C→D→E，共 5 点，无环。']
+ ]}
+}
+{
+ const pos={A:[48,66],B:[164,34],C:[164,158],D:[296,34],E:[296,158],F:[416,158],G:[416,34]}
+ const es=[['A','B',2],['A','C',5],['B','C',3],['B','D',4],['C','D',6],['C','E',2],['D','E',5],['D','F',7],['E','F',4],['E','G',6],['F','G',3],['D','G',8]]
+ function mstFrame(sel,nodes,note){
+  let body='',ws=''
+  for(const [a,b,w] of es){
+   const [x,y]=pos[a],[u,v]=pos[b],on=sel.includes(a+b)
+   body+=`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${on?'var(--red)':'var(--light)'}" stroke-width="${on?3.4:1.4}" opacity="${on?1:.45}"/>`
+   ws+=`<g transform="translate(${(x+u)/2},${(y+v)/2})"><circle r="10" fill="var(--paper)"/><text y="4" font-size="12" text-anchor="middle" font-weight="${on?700:400}" fill="${on?'var(--red)':'var(--light)'}">${w}</text></g>`
+  }
+  body+=ws
+  for(const [k,[x,y]] of Object.entries(pos)){
+   const on=nodes.includes(k)
+   body+=`<circle cx="${x}" cy="${y}" r="16" stroke="${on?'var(--red)':'var(--light)'}" stroke-width="2" fill="${on?'var(--red)':'var(--paper)'}"/><text x="${x}" y="${y+5}" font-size="15" font-weight="700" text-anchor="middle" fill="${on?'#fff':'var(--ink)'}">${k}</text>`
+  }
+  body+=`<text x="234" y="196" font-size="13" text-anchor="middle" fill="var(--light)">${note}</text>`
+  return svg(468,205,'MST '+note,body)
+ }
+ labs.mst={title:'Prim 与 Kruskal · 同一张图逐步连边',steps:[
+  [mstFrame([],[],'初始 7 点 12 边 · 目标总权最小'),'先记住最小权边：AB(2)、CE(2)、BC(3)、FG(3)。'],
+  [mstFrame(['AB','BC'],'ABC','Prim 从 A：AB(2) → BC(3)'),'Prim 从 A 长大：先接 AB(2)，再从树外挑最轻的 BC(3)。'],
+  [mstFrame(['AB','BC','CE'],'ABCE','Prim：新点 C 露出更轻的 CE(2)！'),'C 入树后立刻发现 CE(2)，入选边权可比上一步更小。'],
+  [mstFrame(['AB','BC','CE','BD','EF','FG'],'ABCDEFG','Prim 完成：总权 2+3+2+4+4+3 = 18'),'再依次接 BD(4)、EF(4)、FG(3)，连齐 7 点。'],
+  [mstFrame(['AB','CE','BC','FG'],'ABCEFG','Kruskal 全局升序：AB(2), CE(2), BC(3), FG(3)'),'换用 Kruskal：按权从小到大避圈，允许同时长出多片森林。'],
+  [mstFrame(['AB','CE','BC','FG','BD','EF'],'ABCDEFG','Kruskal 完成：跳过成圈边，总权同为 18'),'接 BD(4)、EF(4) 把森林并为一棵树，AC(5) 等成圈边跳过。']
+ ]}
+}
+labs.floyd={title:'Floyd · 依次放开中转点 A、B、C',steps:[
+ [matGrid(['A','B','C'],[[0,4,11],['∞',0,2],[3,'∞',0]]), '初始 D⁽⁰⁾：只保留直接边，对角线为 0。'],
+ [matGrid(['A','B','C'],[[0,4,11],['∞',0,2],[3,7,0]],0,[[2,1]]), '放开 A（圈 A 行/列）：C→A→B = 3+4 = 7，更新 D[C,B]。'],
+ [matGrid(['A','B','C'],[[0,4,6],['∞',0,2],[3,7,0]],1,[[0,2]]), '放开 B（圈 B 行/列）：A→B→C = 4+2 = 6 < 11，更新 D[A,C]。'],
+ [matGrid(['A','B','C'],[[0,4,6],[5,0,2],[3,7,0]],2,[[1,0]]), '放开 C（圈 C 行/列）：B→C→A = 2+3 = 5，全部点对最短路完成。']
+]}
+{
+ function heapFrame(tree,arr,hot){
+  return `<div style="display:flex;flex-direction:column;align-items:center;gap:6px">${drawTree(tree)}${cells(arr,hot)}</div>`
+ }
+ labs.heap={title:'堆排序 · 自底向上建最大堆与取顶下筛',steps:[
+  [heapFrame([4,[1,2,null],3],[4,1,3,2],[1,3]),'原始 [4,1,3,2]。从最后非叶结点下标 1（值 1）开始下筛。'],
+  [heapFrame([4,[2,1,null],3],[4,2,3,1],[1,3]),'1 与唯一孩子 2 交换，得到 [4,2,3,1]；根 4 ≥ max(2,3)，最大堆建好！'],
+  [heapFrame([3,2,1],[3,2,1,'|4'],[0,3]),'交换顶 4 与末位 1，4 归位；新顶 1 与较大孩子 3 交换。'],
+  [heapFrame([2,1,null],[2,1,'|3','4'],[0,2]),'交换顶 3 与末位 1，3 归位；新顶 1 与孩子 2 交换。'],
+  [heapFrame(1,[1,'|2','3','4'],[0,1]),'最后交换 2 与 1，剩余长度 1 结束，全表升序 [1,2,3,4]。']
+ ]}
+}
+{
+ const L=['2','4甲','7'],R=['1','4乙','6']
+ function mergeFrame(i,j,out,inv){
+  const mk=(lbl,a,p)=>`<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0"><span style="font:13px Consolas,monospace;color:var(--light);min-width:44px">${lbl}</span>`+cells(a,p<a.length?[p]:[])+'</div>'
+  return mk('左段',L,i)+mk('右段',R,j)+`<div style="margin-top:8px;font:14px Consolas,monospace">输出：[ <b>${out.join(' , ')||'空'}</b> ]　｜　累计跨段逆序对：<b style="color:var(--red)">${inv}</b></div>`
+ }
+ labs.merge={title:'归并排序 · 合并并统计跨段逆序对',steps:[
+  [mergeFrame(0,0,[],0),'初始：左段 [2, 4甲, 7]、右段 [1, 4乙, 6] 各自有序。'],
+  [mergeFrame(0,1,['1'],3),'比较 2 与 1：右更小，取 1！左边剩 3 项全大于 1，逆序 +3。'],
+  [mergeFrame(1,1,['1','2'],3),'比较 2 与 4乙：左更小，取 2（不增加逆序）。'],
+  [mergeFrame(2,1,['1','2','4甲'],3),'比较 4甲 与 4乙：相等取左 4甲，既稳定又不误算逆序！'],
+  [mergeFrame(2,2,['1','2','4甲','4乙'],4),'比较 7 与 4乙：右更小，取 4乙，左边剩 1 项 (7)，逆序 +1。'],
+  [mergeFrame(2,3,['1','2','4甲','4乙','6'],5),'比较 7 与 6：右更小，取 6，逆序 +1；最后抄下左段余项 7，总计 5 对。']
+ ]}
+}
+series('radix','LSD 基数排序 · 跟踪 42甲 与 42乙 的稳定顺序',[
+ [['42甲',17,58,'06',93,'42乙',71,25,80,13,65,31],[0,5],'初始序列。42甲 在 42乙 之前。'],
+ [[80,71,31,'42甲','42乙',93,13,25,65,'06',17,58],[3,4],'第 1 趟按个位分桶并稳定收回：0→80，1→71,31，2→42甲,42乙…'],
+ [['06',13,17,25,31,'42甲','42乙',58,65,71,80,93],[5,6],'第 2 趟按十位分桶并稳定收回：同十位保留个位序，42甲 仍在 42乙 前。']
+])
+trees('optimal','三路最佳归并树 · 先补 0 再反复合最小三项',[
+ ['[0,4,7,9,12,18,25,31,44]','8 串做 3 路归并：(8−1) 不能被 2 整除，补 1 个零权虚串 0。'],
+ [['[11]','0','4','7'],'第 1 步合并最小三项 0+4+7=11（累计读 11）。候选剩 9,11,12,18,25,31,44。'],
+ [['[32]','9',['[11]','0','4','7'],'12'],'第 2 步合并 9+11+12=32（累计读 43）。'],
+ [['[74]','18','25','31'],'第 3 步合并 18+25+31=74（累计读 117）。'],
+ [['[150]',['[32]','9',['[11]','0','4','7'],'12'],'44',['[74]','18','25','31']],'第 4 步合 32+44+74=150。读 267 写 267 共 534 次 I/O，最重串 44 仅深 1 层。']
+])
+trees('bdel','四阶 B 树删除 · 依次删 35、25、60、40',[
+ [['[40]',['[15,25]','[5,10]','[20]','[30,35]'],['[55]','[45,50]','[60]']],'起始 3 层四阶 B 树（非根叶下限 1 键）。'],
+ [['[40]',['[15,25]','[5,10]','[20]','[30]'],['[55]','[45,50]','[60]']],'删 35：[30,35] 变 [30]，恰满足下限 1 键，直接结束。'],
+ [['[40]',['[15]','[5,10]','[20,30]'],['[55]','[45,50]','[60]']],'删 25：后继 30 顶上，原叶空；左兄弟 [20] 不能借，下拉 30 合并为 [20,30]。'],
+ [['[40]',['[15]','[5,10]','[20,30]'],['[50]','[45]','[55]']],'删 60：最右叶空；左兄弟 [45,50] 有余量，55 下去、50 上来。'],
+ [['[15,45]','[5,10]','[20,30]','[50,55]'],'删 40：后继 45 替根，[50,55] 合并后右内页空且左内页 [15] 不能借，下拉根 45 并降高！']
+])
+trees('avlpaper','真题二·6 · AVL 连续插 2 再插 11',[
+ [[4,[1,null,3],[8,7,[10,9,12]]],'旧卷初始 AVL 树。'],
+ [[4,[1,null,[3,2,null]],[8,7,[10,9,12]]],'插入 2 到 3 左侧：最近失衡点是 1（1→3→2 属于 RL）。'],
+ [[4,[2,1,3],[8,7,[10,9,12]]],'对 3 右旋再对 1 左旋，局部根变 2，全树恢复平衡。'],
+ [[4,[2,1,3],[8,7,[10,9,[12,11,null]]]],'再插 11 到 12 左侧：向上查 bf，12(−1)、10(+1)，直到 8 才为 +2！'],
+ [[4,[2,1,3],[10,[8,7,9],[12,11,null]]],'8→10→12 为 RR：单次左旋 8（不是旋根 4！），9 改挂 8 右侧。']
+])
+{
+ const p1={s:[60,100],a:[210,42],b:[210,158],t:[370,100]}
+ const p2={s:[48,100],x1:[130,52],a:[215,40],b:[215,160],x2:[300,148],t:[385,100]}
+ function b12(nodes,edges,hi,dist,note){
+  let body='',ws=''
+  for(const [u,v,w] of edges){
+   const [x,y]=nodes[u],[X,Y]=nodes[v],on=hi.includes(u+v)||hi.includes(v+u)
+   body+=`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${on?'var(--red)':'var(--light)'}" stroke-width="${on?3.2:1.7}"/>`
+   if(w)ws+=`<g transform="translate(${(x+X)/2},${(y+Y)/2})"><circle r="10" fill="var(--paper)"/><text y="4" font-size="12" text-anchor="middle" fill="${w===2?'var(--red)':'var(--light)'}">${w}</text></g>`
+  }
+  body+=ws
+  for(const [k,[x,y]] of Object.entries(nodes)){
+   const isV=k.startsWith('x'),d=dist[k]
+   const fill=d!==undefined?(isV?'var(--tint)':'var(--green)'):'var(--paper)'
+   body+=`<circle cx="${x}" cy="${y}" r="${isV?13:17}" stroke="${isV?'var(--red)':'var(--green)'}" ${isV?'stroke-dasharray="4 2"':''} stroke-width="2" fill="${fill}"/><text x="${x}" y="${y+5}" font-size="${isV?12:15}" font-weight="700" text-anchor="middle" fill="${d!==undefined&&!isV?'#fff':'var(--ink)'}">${k}</text>`
+   if(d!==undefined)body+=`<text x="${x}" y="${y-20}" font-size="12" text-anchor="middle" fill="var(--red)">d=${d}</text>`
+  }
+  body+=`<text x="220" y="196" font-size="13" text-anchor="middle" fill="var(--light)">${note}</text>`
+  return svg(440,205,'权值 1/2 拆点 BFS '+note,body)
+ }
+ labs.bfs12={title:'真题四·1 · 权值 2 拆虚点 + 线性 BFS',steps:[
+  [b12(p1,[['s','a',2],['s','b',1],['a','t',1],['b','t',2]],[],{},'原图含权 1 与权 2 边'),'原图直接跑普通 BFS 会忽略权值，用 Dijkstra 则多出 log 因子。'],
+  [b12(p2,[['s','x1',1],['x1','a',1],['s','b',1],['a','t',1],['b','x2',1],['x2','t',1]],['sx1','x1a','bx2','x2t'],{},'每条权 2 边独占一个虚点 x₁、x₂'),'把每条权 2 边拆成两条权 1 边；绝不能让不同边共用虚点！'],
+  [b12(p2,[['s','x1',1],['x1','a',1],['s','b',1],['a','t',1],['b','x2',1],['x2','t',1]],['sb','bx2','x2t'],{s:0,x1:1,b:1,a:2,x2:2,t:3},'单位边 BFS 逐层推进：O(n+m) 算出 d[t]=3'),'新图点数 n+q、边数 m+q，直接 BFS 即可 O(n+m) 求得精确最短距。']
+ ]}
+}
 function initDemo(el){
  const {title,steps}=labs[el.dataset.demo]
  let pos=0

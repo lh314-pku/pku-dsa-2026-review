@@ -134,6 +134,29 @@ const pictures=(()=>{
   s('2 和 4 之间复制 2–1–4，增加 7。','24','12 14',mail),
   s('另外复制 6–5–8，增加 8。高亮的四条边均走两次。','2468','12 14 56 58',mail)
  ],[460,268])
+ const pertPos={S:[56,104],A:[230,42],B:[230,166],T:[404,104]}
+ const pertOpt={arrows:true,weight:{SA:3,SB:2,AT:2,BT:5}}
+ add('pert','PERT · 正向 TE 与反向 TL',pertPos,'SA SB AT BT',[
+  s('正向按拓扑序取 max：TE(S)=0，TE(A)=3，TE(B)=2，TE(T)=max(5,7)=7。','T','SA SB AT BT',{...pertOpt,label:{S:0,A:3,B:2,T:7}}),
+  s('反向按逆拓扑序取 min：TL(T)=7，TL(A)=5（有 2 天缓冲），TL(B)=2，TL(S)=0。','SBT','SB BT',{...pertOpt,blue:'A',label:{S:0,A:5,B:2,T:7}}),
+  s('总时差 TL(v)−TE(u)−w=0 的活动连成关键路径 S→B→T，最短工期 7。','SBT','SB BT',pertOpt)
+ ],[460,214],20)
+ const tjPos={1:[68,104],2:[196,42],3:[196,166],4:[382,166]}
+ const tjAr={arrows:true,curve:{31:28}}
+ add('tarjan','Tarjan · 一遍 DFS 弹出强连通分支',tjPos,'12 23 31 34',[
+  s('从 1 深入到 4，依次标记 dfn=low=1,2,3,4 并全部压入待分组栈。','1234','12 23 34',{...tjAr,label:{1:1,2:2,3:3,4:4}}),
+  s('点 4 无出弧且 low[4]=dfn[4]=4，立刻从栈顶单独弹出强分支 {4}。','123','12 23',{...tjAr,gold:'4',label:{1:1,2:2,3:3,4:4}}),
+  s('回到 3 发现弧 3→1 指向仍在栈中的 1，low[3] 与 low[2] 沿回溯更新为 1。','123','31',{...tjAr,gold:'4',label:{1:1,2:1,3:1,4:4}}),
+  s('回到 1 满足 low[1]=dfn[1]=1，将栈内 3、2、1 一次弹出，得到 {1,2,3}。','123','12 23 31',{...tjAr,gold:'4'})
+ ],[460,214],20)
+ const flPos={s:[54,104],a:[230,42],b:[230,166],t:[406,104]}
+ const flBase={arrows:true,weight:{sa:3,sb:2,at:2,bt:3,ab:1}}
+ add('flow','最大流与最小割 · 残量增广',flPos,'sa sb at bt ab',[
+  s('初始容量网络：边旁数字为容量上限，从源 s 向汇 t 推送流。','s','',flBase),
+  s('沿 s→a→t 推流 2，再沿 s→b→t 推流 2，累计流值 = 4。','st','sa at sb bt',{arrows:true,weight:{sa:'2/3',sb:'2/2',at:'2/2',bt:'2/3',ab:'0/1'}}),
+  s('最后沿 s→a→b→t 增广 1，累计流值 = 5，残量图再无 s 到 t 路径。','st','sa ab bt',{arrows:true,weight:{sa:'3/3',sb:'2/2',at:'2/2',bt:'3/3',ab:'1/1'}}),
+  s('割 S={s} 向外总容量 3+2 = 5，恰等于当前流值 5，证明最大流已最优！','s','sa sb',{...flBase,blue:'abt',text:[[138,104,'最小割=5']]})
+ ],[460,214],19)
 
  const pet={...ring('01234',155),...ring('abcde',75)}
  const tags={a:'0′',b:'1′',c:'2′',d:'3′',e:'4′'}
@@ -162,7 +185,7 @@ function drawGraph(g,s){
      const deg=u===v?128:Math.atan2(Y-my,X-mx)*180/Math.PI
      t+=`<path d="M-18,0 l-13,-6 v12 Z" fill="${col}" transform="translate(${X},${Y}) rotate(${deg})"/>`
    }
-   if(s.weight?.[k])weights+=`<g transform="translate(${(x+X)/2},${(y+Y)/2})"><circle r="13" fill="var(--paper)"/><text fill="var(--ink)" y="6" font-size="17" text-anchor="middle">${s.weight[k]}</text></g>`
+   if(s.weight?.[k]){const wl=String(s.weight[k]).length;weights+=`<g transform="translate(${(x+X)/2},${(y+Y)/2})"><circle r="${wl>1?17:13}" fill="var(--paper)"/><text fill="var(--ink)" y="${wl>1?4.5:6}" font-size="${wl>1?13:17}" text-anchor="middle">${s.weight[k]}</text></g>`}
  }
  t+=weights
  for(const [v,[x,y]] of Object.entries(nodes)){

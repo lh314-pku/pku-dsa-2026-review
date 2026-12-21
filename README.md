@@ -10,13 +10,13 @@
 
 [在线阅读](https://lh314-pku.github.io/pku-dsa-2026-review/graph/)　[全书 PDF](graph/review.pdf)　[33 道指定作业](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#hw7)　[回放索引](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#listen)　[合卷自测](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#mock)
 
-覆盖教学单元 6–14（70 节讲义、97 个折叠自测、22 组交互分步图）和 33 道指定习题，另附课堂回放定位、彼得森图专题与 45 分钟合卷小测。星号是学习建议。讲义、回放和个人作业原件均不随站发布。用 Node.js 22+ 和 marked 17 执行 `node graph/build.cjs` 可重建网页，打印全书可同步生成 A4 PDF。
+覆盖教学单元 6–14（70 节讲义、97 个折叠自测、25 组交互分步图与核心算法伪代码）和 33 道指定习题，另附课堂回放定位、彼得森图专题与 45 分钟合卷小测。星号是学习建议。讲义、回放和个人作业原件均不随站发布。用 Node.js 22+ 和 marked 17 执行 `node graph/build.cjs` 可重建网页，打印全书可同步生成 A4 PDF。
 
 ## 北大数算 A · 2026 秋期末笔试（第 7–12 章）
 
 [在线阅读](https://lh314-pku.github.io/pku-dsa-2026-review/final/)　[全书 PDF](final/review.pdf)　[往年真题](https://lh314-pku.github.io/pku-dsa-2026-review/final/#past1)　[合卷速查](https://lh314-pku.github.io/pku-dsa-2026-review/final/#sprint)
 
-按 2026 秋考纲整理第 7–12 章（52 节讲义、17 道往年真题逐题复盘、15 组交互演示）。正文和构建文件在 `final/`，执行 `node final/build.cjs` 可重新生成自包含页面。
+按 2026 秋考纲整理第 7–12 章（52 节讲义、17 道往年真题逐题复盘、26 组交互演示与完整算法伪代码）。正文和构建文件在 `final/`，执行 `node final/build.cjs` 可重新生成自包含页面。
 
 ## 历史归档 · 数算 A 机考复习工作台（12 月 16 日已结束）
 

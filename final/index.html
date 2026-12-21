@@ -555,6 +555,7 @@ body.all article+article{break-before:page}
    <div class="lesson"><p><strong>走迷宫</strong>时，DFS 在一个岔口先沿一条路走到底，走不通再退回。BFS 从起点同时向外扩一圈，再扩下一圈。两者都需要一张 visited 表，只有第一次发现新点时才把这条边画进树。继续用上节的图，按小编号优先。</p>
 <div class="demo" data-demo="graph"></div>
 <h3>DFS 看谁还没退栈</h3>
+<div class="demo" data-demo="dfs"></div>
 <p>从 0 进入 1，从 1 进入 2，从 2 进入 5。此时栈是 0、1、2、5，5→0 指回了还在栈里的祖先，得到回路 0→1→2→5→0。退掉 5、2，回到 1 还有 4 没看。4 的两个邻点已结束，退掉 4、1，回到 0 进入 3，此时 4 也已结束。</p>
 <pre><code class="language-text">第一次进入    0 1 2 5 4 3
 完成并退出    5 2 4 1 3 0
@@ -619,6 +620,18 @@ body.all article+article{break-before:page}
 </tr>
 </tbody></table></div>
 <p>顺序是 <strong>0 1 3 2 4 5</strong>。距离分层为 {0}、{1,3}、{2,4}、{5}。0 到 5 最少 3 条边，沿 parent 从 5 倒走到 2、1、0，再反向输出。<strong>入队时标记</strong>能防止从 3 再次把 4 加入队列。完整写法见<a href="#write">设计题模板</a>。</p>
+<pre><code class="language-text">BFS(s):
+    所有 visited ← false，dist ← ∞，parent ← NIL
+    visited[s] ← true，dist[s] ← 0，Q.push(s)
+    while Q 非空:
+        u ← Q.pop()
+        for v in neighbors(u):
+            if not visited[v]:
+                visited[v] ← true      # 务必在入队时立刻标记
+                dist[v] ← dist[u] + 1
+                parent[v] ← u
+                Q.push(v)
+</code></pre>
 <h3>周游和生成树怎样联系</h3>
 <p>连通无向图从一个点出发，全体发现边恰好有 n−1 条。新边总接入一个新点，不会闭环，又连到了所有点，故是生成树。若不连通，外层再逐个扫描顶点，从每个未访问点启动一次，得到生成森林。有向图得到的是按方向可达的搜索树或森林，树的棵数会受起点顺序影响。</p>
 <p>邻接表下每点只进一次，每条边记录扫一次，时间 Θ(n+m)。矩阵下每点要读 n 个格，共 Θ(n²)。访问标记、队列或递归栈各至多 O(n)，不含图本身。</p>
@@ -640,6 +653,7 @@ body.all article+article{break-before:page}
 </code></pre>
 <p><strong>列全部</strong>就像把选择过程画成树。每层试遍当前所有未选的零入度点。每试一个，删它的出边，递归，回来时恢复入度和已选标记。上例共 5 种，不能看见起手有 2 个选择就直接乘后续的选择数，因为分支不等大。</p>
 <h3>只求一种时用队列</h3>
+<div class="demo" data-demo="topo"></div>
 <pre><code class="language-text">统计 indeg，所有入度 0 的顶点入空队列 Q
 ans ← 空序列
 while Q 非空:
@@ -780,6 +794,7 @@ for k in 顶点顺序:
                 D[i,j] ← min(D[i,j], D[i,k] + D[k,j])
 </code></pre>
 <p><strong>手算</strong>先圈出第 k 列与第 k 行。格子 (i,j) 的候选就是同一行走到圈出的列，再沿圈出的行走到 j。设 A→B=4，A→C=11，B→C=2，C→A=3。行列固定为 A、B、C。</p>
+<div class="demo" data-demo="floyd"></div>
 <pre><code class="language-text">    初始         允许 A        再允许 B       再允许 C
   0  4 11       0  4 11       0  4  6       0  4  6
   ∞  0  2       ∞  0  2       ∞  0  2       5  0  2
@@ -796,6 +811,7 @@ for k in 顶点顺序:
    <h2>Prim 与 Kruskal · 让总造价最低</h2><div class="ref">第 7 章 p.119–146，作业 7 第 3 题</div>
    <div class="lesson"><p>铺网线只付每条铺过的边一次。连通无向带权图中，要连接全部顶点、无环、<strong>所选边权之和最小</strong>，得到最小生成树 MST，也叫最小支撑树。负权可以用。图不连通时无法得到覆盖全图的一棵树，可以分别求最小生成森林。</p>
 <h3>一张图做两遍</h3>
+<div class="demo" data-demo="mst"></div>
 <p>边按题设顺序为 AB2、AC5、BC3、BD4、CD6、CE2、DE5、DF7、EF4、EG6、FG3、DG8。平权按列出的次序优先。</p>
 <div class="tablebox" tabindex="0"><table>
 <thead>
@@ -883,6 +899,18 @@ Kruskal:
 <li>从 H 回溯每个取到最大值的前驱，有 A→D→E→F→G→H 与 B→C→E→F→G→H 两条关键路径。并行时最短工期由最长的依赖链决定。</li>
 </ul>
 <p><strong>活动在边上</strong>的 AOE 网，顶点代表事件。按拓扑序算最早时间 ve[v]=max(ve[u]+w)，从终点工期逆序算最晚时间 vl[u]=min(vl[v]−w)。对边 u→v，最早开始 ve[u]，最晚开始 vl[v]−w；二者差为 0 才是关键活动。多个源、汇可补零权虚拟起终点。</p>
+<pre><code class="language-text">CriticalPath(DAG):
+    topo ← 拓扑序（若长度 &lt; n 则有环）
+    所有 ve ← 0
+    for u in topo:                         # 正向算最早发生时间
+        for (u, v, w) in outEdges(u):
+            ve[v] ← max(ve[v], ve[u] + w)
+    T ← max(ve)，所有 vl ← T
+    for u in reverse(topo):                # 逆向算最晚允许时间
+        for (u, v, w) in outEdges(u):
+            vl[u] ← min(vl[u], vl[v] - w)
+    关键活动 = { (u,v,w) | vl[v] - ve[u] - w == 0 }
+</code></pre>
 <p><strong>严格次小生成树</strong>可以试换边。给 MST 加一条非树边 e，会在两端点间形成一个回路。想让总权只增加一点，就从原路径上删去小于 e 的最大边。若删等权边只能换到另一棵最优树。上例加 DE5，原路径 D→B→C→E 的权是 4、3、2，换掉 BD4 可得 19。权均为整数，18 与 19 之间没有更小的严格增量。</p>
 <details class="quiz"><summary>一个活动两端都是关键事件，这个活动也一定关键吗？</summary><div class="answer"><p>不一定。例如从起点到终点一条直接边耗时 1，另一条路径耗时 3。两个端点都不能拖延，直接边却有 2 个单位的余量。</p>
 </div></details>
@@ -1055,11 +1083,37 @@ Kruskal:
    <div class="lesson"><h3>冒泡靠相邻交换</h3>
 <p>课件从右往左扫，每次比较 A[j−1] 与 A[j]，左大才交换。最小值一路向左，到达本趟应在的位置。对 4 2 3 1，第一趟依次为 4 2 1 3 → 4 1 2 3 → 1 4 2 3。另一种从左向右会把最大值送到尾部，<strong>只问第一趟时方向不能混</strong>。</p>
 <p>无提前停止时，无论输入怎样都比 (n−1)+…+1 次。交换次数恰为逆序对数 I，最好 0，最坏 n(n−1)/2。若每趟开头设置 changed=false，发生交换才置 true，一整趟无交换便可停，因为所有相邻对已经有序，正序只比 n−1 次。</p>
+<pre><code class="language-text">BubbleSort(A, n):                     # 课件从右向左冒泡，带提前停
+    for i = 0 .. n-2:
+        changed ← false
+        for j = n-1 downto i+1:
+            if A[j-1] &gt; A[j]:         # 严格大于，保持稳定
+                swap(A[j-1], A[j])
+                changed ← true
+        if not changed: break
+</code></pre>
 <h3>直接选择先记位置，最后才交换</h3>
 <p>每趟从未排序区选最小记录和首项交换。上例第一趟直接交换 4 和 1，变成 1 2 3 4。即使恰好排好，普通选择排序仍会继续扫描。总比较固定 n(n−1)/2。课件每趟无条件调用交换，共 n−1 次；跳过自交换后实际交换在 0 到 n−1 次之间。</p>
 <p><strong>反例</strong> 2甲 2乙 1 → 1 2乙 2甲。远距离交换让甲越过乙，即使找最小时只用严格小于，仍不稳定。若取出最小者、把中间整段向右挪一格再放入，可以稳定，但移动最坏变为平方级。</p>
 <h3>堆排序把重复找最大值变便宜</h3>
 <p>升序通常建最大堆。每次交换堆顶与未排序区末尾，缩短堆长，根向下筛。下筛时两个孩子先选大的，再和父亲比。</p>
+<div class="demo" data-demo="heap"></div>
+<pre><code class="language-text">siftDown(A, i, len):                  # 0 起下标，维护 [0, len-1] 最大堆
+    while 2*i + 1 &lt; len:
+        c ← 2*i + 1                   # 左孩子
+        if c + 1 &lt; len 且 A[c+1] &gt; A[c]:
+            c ← c + 1                 # 选更大孩子
+        if A[i] &gt;= A[c]: break
+        swap(A[i], A[c])
+        i ← c
+
+HeapSort(A, n):
+    for i = floor(n/2)-1 downto 0:    # 自底向上建堆 O(n)
+        siftDown(A, i, n)
+    for end = n-1 downto 1:           # 只取 Top K 时可循环 k 次即停
+        swap(A[0], A[end])
+        siftDown(A, 0, end)
+</code></pre>
 <pre><code class="language-text">原始                  4  1  3  2
 自底向上建最大堆      4  2  3  1
 交换并修复            3  2  1 ｜4
@@ -1084,6 +1138,15 @@ g=1     7    15   23   36乙 36甲 49   58   67   82   91
 </code></pre>
 <p>第一趟第 0 组是下标 0 和 5，36甲 与 23 对调；第 3 组是 3 和 8，67 与 36乙 对调。甲和乙根本没直接比较，就交换了先后。第二趟偶数位原为 23,15,7,91,67，排成 7,15,23,67,91，填回 0,2,4,6,8。单组有序不代表全表有序。</p>
 <p><strong>自检一趟</strong>只需检查所有合法 i 是否有 A[i]≤A[i+g]。折半取增量时非零增量的个数是趟数。课件 p.32 对每组调用一次修改版插入，所以这里是 3 趟、5+2+1=8 次调用。若问实际插入新牌的轮数，则每趟有 n−g 轮，共 22 轮。</p>
+<pre><code class="language-text">ShellSort(A, n):                      # 折半增量版，0 起下标
+    for g = floor(n/2); g &gt;= 1; g ← floor(g/2):
+        for i = g .. n-1:             # 等价于对 0..g-1 每组分别做直接插入
+            x ← A[i]，j ← i - g
+            while j &gt;= 0 且 A[j] &gt; x:
+                A[j+g] ← A[j]
+                j ← j - g
+            A[j+g] ← x
+</code></pre>
 <details class="quiz"><summary>为什么末趟要有 g=1？如果只排偶数位和奇数位呢？</summary><div class="answer"><p>序列 2,1,4,3 的偶数位和奇数位分别递增，全局却没排好。g=1 把全部位置放在同一组，直接插入才保证全局有序。</p>
 </div></details>
 </div>
@@ -1127,6 +1190,15 @@ g=1     7    15   23   36乙 36甲 49   58   67   82   91
 <p>作业数据为 43,18,65,27,52,9,34,71,26,60,15,40。取下中点作轴时下标是 ⌊11/2⌋=5，值 9。与末尾交换后，暂存 9，首项 43 填右坑。剩下全都大于 9，右指针回到开头，得到 <strong>9</strong> 18 65 27 52 40 34 71 26 60 15 43。子问题为 0 和 11，位置居中没有保证数值居中。</p>
 <p>用 <strong>Lomuto</strong> 时轴是末项 40。用 b 记录「下一个应填小数的格子」，起始 b=0。j 从 0 扫到倒数第二项，每见一个 ≤40 的数，就与 A[b] 交换并让 b 加一。最后把轴换到 b。每一步见下方。</p>
 <div class="demo" data-demo="quick"></div>
+<pre><code class="language-text">Lomuto(A, L, R):                      # 末项作轴
+    p ← A[R]，b ← L
+    for j = L .. R-1:
+        if A[j] &lt;= p:
+            swap(A[j], A[b])
+            b ← b + 1
+    swap(A[R], A[b])
+    return b
+</code></pre>
 <p>下表每行只记一次实际交换。检查时看已收好的小数区是不是每次长一格，最后轴左边有 6 项。</p>
 <pre><code class="language-text">换入 18    18 43 65 27 52  9 34 71 26 60 15 40
 换入 27    18 27 65 43 52  9 34 71 26 60 15 40
@@ -1148,6 +1220,7 @@ g=1     7    15   23   36乙 36甲 49   58   67   82   91
    <h2>归并排序与逆序对 · 合并时顺便计数</h2><div class="ref">第 8 章 p.49–54，作业 8 第 4 题，旧卷第三题</div>
    <div class="lesson"><p><strong>分开</strong>时按下标从中间切成两半，递归直到每段只有一个元素。<strong>合并</strong>时左右段已经各自有序。盯着两个段首，总把较小的写入输出，取走谁就移动谁的指针。一段用尽，另一段整体抄走。</p>
 <p>例子中左段 2,4甲,7，右段 1,4乙,6。每次从右边取一个<strong>严格更小</strong>的数，左边剩下的所有数都大于它，因此一下就能数出很多跨段逆序对。</p>
+<div class="demo" data-demo="merge"></div>
 <div class="tablebox" tabindex="0"><table>
 <thead>
 <tr>
@@ -1188,6 +1261,20 @@ g=1     7    15   23   36乙 36甲 49   58   67   82   91
 </tr>
 </tbody></table></div>
 <p>两段本身有序，故总逆序数是 5。一般情形递归返回左内部、右内部，再加跨段三部分，恰好不重不漏。若左区间是闭区间 [L,mid]，当前左指针 i，余量为 <strong>mid−i+1</strong>。也就得到了<a href="#fill">冒泡最少相邻交换数</a>。</p>
+<pre><code class="language-text">MergeCount(A, tmp, L, R):             # 返回 [L, R] 逆序对数并升序排好
+    if L &gt;= R: return 0
+    mid ← floor((L + R) / 2)
+    inv ← MergeCount(A, tmp, L, mid) + MergeCount(A, tmp, mid+1, R)
+    i ← L，j ← mid + 1，k ← L
+    while i &lt;= mid 且 j &lt;= R:
+        if A[i] &lt;= A[j]:              # 相等先取左：保稳定、不误计逆序
+            tmp[k++] ← A[i++]
+        else:
+            tmp[k++] ← A[j++]
+            inv ← inv + (mid - i + 1) # 左段剩余项均严格大于 A[j]
+    把左段或右段剩余元素抄入 tmp，再将 tmp[L..R] 拷回 A[L..R]
+    return inv
+</code></pre>
 <p>长度分别为 a、b 的有序段相并，最少比较 min(a,b) 次，最多 a+b−1 次，但一定写出 a+b 个记录。每层总写入量 Θ(n)，共约 ⌈log₂n⌉ 层。若 n 为 2 的幂，标准版最少比较 (n/2)log₂n，最多 n log₂n−n+1。原数组先复制到临时区再写回，每层约 2n 次记录赋值。复用一个长度 n 的辅助区即可。</p>
 <h3>变式 · 生成全部子集和</h3>
 <p>开始只有 S=[0]。加入 3，得到 [0,3]。再加入 7，不选它的仍为 [0,3]，选它的为 [7,10]。把两段归并即得 [0,3,7,10]。每加一个数 x，S+x 仍有序，即使 x 是负数也成立。两类子集没有重复归类，但不同子集可能同和，<strong>要保留重复值</strong>。总工作量 2+4+…+2ⁿ=Θ(2ⁿ)，直接全部生成再做常规比较排序需 O(n·2ⁿ)。</p>
@@ -1200,6 +1287,7 @@ g=1     7    15   23   36乙 36甲 49   58   67   82   91
    <h2>基数排序 · 低位全局，高位分桶</h2><div class="ref">第 8 章 p.64–100，作业 8 第 2 题</div>
    <div class="lesson"><p>想象有 0 到 9 十只队列，把两位十进制数按一个数字发到对应队伍，再从小号桶开始一个接一个收回。位数不足时左侧补 0。关键码相同的两条记录附加甲乙标识，标识不参与排序。</p>
 <h3>LSD 从个位开始</h3>
+<div class="demo" data-demo="radix"></div>
 <div class="tablebox" tabindex="0"><table>
 <thead>
 <tr>
@@ -1225,6 +1313,16 @@ g=1     7    15   23   36乙 36甲 49   58   67   82   91
 <p>先得 0:[06]、1:[17,13]、2:[25]、3:[31]、4:[42甲,42乙]、5:[58]、6:[65]、7:[71]、8:[80]、9:[93]。只对多元素桶<strong>各自在内部</strong>按个位分配，例如 1 号桶变 [13,17]。若把所有桶打散再次全局按个位排序，会让个位成为主关键码，结果错误。要保留完全相等记录的次序，也要避免在分桶中颠倒它们。</p>
 <h3>桶、计数和空间</h3>
 <p>计数排序先统计每个值有几个，做前缀和得「不大于它的记录有几个」。例如 [2甲,1,2乙]，累计数量为 1→1、2→3。从右向左扫描，2乙 写入下标 3−1，累计数减一，1 写到 0，2甲 写到 1。反向扫描配合桶尾递减才能稳定。</p>
+<pre><code class="language-text">RadixSort_LSD(A, n, d, r):            # d 位、r 进制，每趟调用稳定计数分配
+    for pos = 0 .. d-1:               # 从最低位到最高位
+        cnt[0..r-1] ← 0
+        for i = 0 .. n-1: cnt[digit(A[i], pos)]++
+        for c = 1 .. r-1: cnt[c] ← cnt[c] + cnt[c-1]   # 前缀和得桶尾
+        for i = n-1 downto 0:         # 必须从右向左扫描以保持稳定
+            b ← digit(A[i], pos)
+            out[--cnt[b]] ← A[i]
+        A ← out
+</code></pre>
 <p>若每位 r 个桶、共 d 位，每趟扫 n 条并处理 r 个桶，时间 Θ(d(n+r))，数组辅助空间 Θ(n+r)。数组版每趟分配、收集有 Θ(n) 次记录写入，静态链表版主要改链接。基数太大虽然趟数少，初始化、遍历空桶和空间也会增加。</p>
 <details class="quiz"><summary>想把同学按「院系优先、同院按成绩」排序，只有单关键码稳定排序可用，先排哪个？</summary><div class="answer"><p>先排成绩，再稳定地按院系排。最后一趟决定主关键码，同院同学保留上一趟的成绩顺序。</p>
 </div></details>
@@ -1397,6 +1495,17 @@ g=1     7    15   23   36乙 36甲 49   58   67   82   91
 </tr>
 </tbody></table></div>
 <p>最终三串是 <strong>5 8 11 13 14 18 23 29</strong>、<strong>7 10 16 17 19 24</strong>、<strong>9</strong>。复查长度 8+6+1=15。每次只从活跃区移走一项，新加入的活跃项都 ≥ 上次输出，故当前串非降。每条记录从未读到活跃或冻结，再到输出，既不丢也不重复。</p>
+<pre><code class="language-text">ReplacementSelection(input, M):
+    读前 M 条建活跃最小堆 H，冻结数组 frozen ← 空
+    while H 非空:
+        开启新顺串
+        while H 非空:
+            x ← H.popMin()，写出 x 到当前顺串
+            if input 还有下一条 y:
+                if y &gt;= x: H.push(y)       # 不小于刚输出值，留在当前串
+                else: frozen.append(y)     # 更小则冻结给下一串
+        把 frozen 全部解冻重新建堆 H，frozen ← 空
+</code></pre>
 <h3>最少、最多和平均</h3>
 <p>升序输入一串就完。严格降序每次新来的数都冻结，最坏 ⌈N/M⌉ 串，因为除最后一串外，每一串至少能输出启动时的 M 条。随机输入在经典模型下平均串长约 2M，不能用它保证某次输出。建堆 O(M)，每条主要做一次 O(log M) 的更新，工作区 O(M)。</p>
 <details class="quiz"><summary>2026 条互异记录，工作区 8 条，最多多少串？两个相等的时间戳会强制断串吗？</summary><div class="answer"><p>2026=253×8+2，所以最多 254 串，最后一串只有 2 条。允许非降序时，相等直接加入活跃区。</p>
@@ -1451,6 +1560,14 @@ g=1     7    15   23   36乙 36甲 49   58   67   82   91
 <td>4 6 1 8 2 3 5 7</td>
 </tr>
 </tbody></table></div>
+<pre><code class="language-text">LoserTree_Adjust(s):                  # s 为刚补充新队首的路号（0..k-1，设 k 为 2 的幂）
+    t ← floor((s + k) / 2)            # s 在内部数组 L[1..k-1] 的父结点
+    while t &gt; 0:
+        if key[s] &gt; key[L[t]]:        # 败者留在 L[t]，胜者 s 继续向上比
+            swap(s, L[t])
+        t ← floor(t / 2)
+    L[0] ← s                          # L[0] 记录最终总冠军路号
+</code></pre>
 <h3>不是 2 的幂时怎么办</h3>
 <p>按题给的比赛树逐层画。若使用课件的完全二叉比赛树，k≥2，令 s=⌈log₂k⌉−1，最下层有 low=2(k−2ˢ) 个外部选手。先让最左 low 个选手配对，其余选手从高一层参加。内部从 1 编号，外部选手 i 从 1 开始。i≤low 时父编号为 ⌊(i+2ˢ⁺¹−1)/2⌋，其余为 ⌊(i−low+k−1)/2⌋。例如 5 路先比 R1 和 R2，在内部 4 号位，R3 的父编号为 2。之后每步父编号整除 2。若题目明确补到 2 的幂，就按指定的空叶位置补 ∞。</p>
 <details class="quiz"><summary>八路自底向上建树、正常更新各要几次比较？能推出磁盘 I/O 也按相同比例减少吗？</summary><div class="answer"><p>建树每场淘汰一个，共 7 次。每次完整重赛只走 3 层，比逐路扫描的 7 次少 4 次。这是内存里的比较，归并顺序与缓冲区不变时，磁盘上的数据仍需原样读写。</p>
@@ -1512,6 +1629,7 @@ g=1     7    15   23   36乙 36甲 49   58   67   82   91
 <h3>为什么先补长度为 0 的串</h3>
 <p>满 k 叉树每合一次少 k−1 串，最后要剩 1 串，所以 (m−1) 必须是 k−1 的倍数。不满足时补最少的零权叶子，直到满足。等价于第一步少并几路。它们对读写贡献为 0。<strong>最佳归并树补 0，败者树中耗尽的选手补 ∞</strong>，两者作用不同。</p>
 <h3>八个顺串、三路归并</h3>
+<div class="demo" data-demo="optimal"></div>
 <p>长度为 4,7,9,12,18,25,31,44，共 150 块。8−1=7 是奇数，补一个 0。每次都从包括新结果在内的全部候选里取最小三项。</p>
 <div class="tablebox" tabindex="0"><table>
 <thead>
@@ -1556,6 +1674,17 @@ g=1     7    15   23   36乙 36甲 49   58   67   82   91
        0  4  7
 </code></pre>
 <p>读 267，写 267，合 <strong>534</strong>。也可用 3×(4+7)+2×(9+12+18+25+31)+44=267 复核。对照固定分组 (4,7,9)、(12,18,25)、(31,44)，先生成 20、55、75，再合成 150，读写合计 2×300=600。最佳树多了一层，却让最大的 44 只走一层，少了 66 次 I/O。</p>
+<pre><code class="language-text">OptimalMergeTree(runs, k):            # k 路最佳归并树（k 叉 Huffman）
+    m ← len(runs)
+    rem ← (m - 1) mod (k - 1)
+    if rem != 0: 补 (k - 1 - rem) 个权为 0 的虚串
+    将所有串长放入最小堆 H，readBlocks ← 0
+    while len(H) &gt; 1:
+        sum ← 取出并累加 H 中最小的 k 项
+        readBlocks ← readBlocks + sum
+        H.push(sum)
+    返回 总读写块数 = 2 * readBlocks
+</code></pre>
 <h3>贪心为什么安全</h3>
 <p>同一棵树上，若重叶比轻叶更深，把两者交换不会增加总成本。因此可以让最轻的 k 个叶子成为最深层的一组兄弟。收缩这组兄弟成权重为它们之和的新叶，原问题只多了这组权重之和的固定费用。剩下仍是更小的同类最优化问题，这就是 k 叉 Huffman 的贪心理由。</p>
 <details class="quiz"><summary>10 个顺串做 4 路最佳归并要补几个？11 个呢？</summary><div class="answer"><p>10−1=9 能被 3 整除，不补。11−1=10，还差 2 才能被 3 整除，补两个 0，因此第一步只合两条真串。</p>
@@ -1692,6 +1821,13 @@ return 未找到
 槽 2 至 10 → 空
 </code></pre>
 <p>按题意尾插。查 44 比较到第三个键，花 3 次。成功 ASL=(1+2+3+4+1+2+3)/7=16/7。若失查起点 11 个等概率，只计链上键比较，平均 (4+3)/11=7/11。若题目把最后的空指针也记一次，再加 1。拉链删除只需正确摘链，不必放墓碑。</p>
+<pre><code class="language-text">ChainFind(k):
+    p ← head[h(k)]
+    while p 非空:
+        if p.key == k: return p
+        p ← p.next
+    return NIL
+</code></pre>
 <h3>线性探测 · 冲突就往后试一格</h3>
 <div class="tablebox" tabindex="0"><table>
 <thead>
@@ -1947,6 +2083,14 @@ erase(k):
 → (24,20) → (24,31) → (31,31) ✓ → (40,37) → B 用尽
 </code></pre>
 <p>共 9 次文档号比较，结果 [8,19,31]。与 C=[8,31,40] 再取交集得 [8,31]。总时间与参与合并的表长之和同阶。多词先合较短表，通常可缩小中间结果。要支持相邻短语，还需存每词在文档中的位置，检查位置差。</p>
+<pre><code class="language-text">IntersectSorted(A, B):                # 倒排表双指针求交集 O(|A|+|B|)
+    i ← 0，j ← 0，ans ← 空
+    while i &lt; len(A) 且 j &lt; len(B):
+        if A[i] == B[j]: ans.append(A[i])，i++，j++
+        else if A[i] &lt; B[j]: i++
+        else: j++
+    return ans
+</code></pre>
 <details class="quiz"><summary>一级稠密索引有 5,883 个块，为它建稀疏二级索引要多少项、多少块？</summary><div class="answer"><p>每个一级块一项，共 5,883 项，⌈5883/170⌉=35 块。每往上一层用前一层的块数作新的项目数。</p>
 </div></details>
 </div>
@@ -2057,6 +2201,7 @@ erase(k):
 <li><strong>根已经空了</strong>。若还有唯一孩子，让该孩子成为新根，整体降一层。若原来只剩一条记录，删完就是空树。</li>
 </ol>
 <h3>沿用刚才的树，依次删 35、25、60、40</h3>
+<div class="demo" data-demo="bdel"></div>
 <pre><code class="language-text">删 35    [30,35] → [30]，恰在下限，停。
 
 删 25    后继是 30。上方变为 [15,30]，原 [30] 空了。
@@ -2250,6 +2395,18 @@ erase(k):
 </tbody></table></div>
 <p>如果还没学过「旋」，先看<a href="#avl">旋转的指针图</a>。<strong>换色为什么可能继续向上</strong>，原来经过黑祖父、红父或叔，现在经过红祖父、黑父或叔，路径黑数仍相同。但祖父上面可能还有一个红父。旋转完成时局部根已黑，不会把双红往上送。</p>
 <div class="demo" data-demo="rb"></div>
+<pre><code class="language-text">RB_InsertFixup(x):                    # x 为刚插入的红结点
+    while x != root 且 color[parent[x]] == RED:
+        p ← parent[x]，g ← parent[p]，u ← sibling(p)
+        if color[u] == RED:           # 情况 1：父红、叔红 → 换色并上移
+            color[p] ← BLACK，color[u] ← BLACK，color[g] ← RED
+            x ← g
+        else:                         # 情况 2/3：父红、叔黑 → 至多两次单旋结束
+            if x 与 p 异侧: rotate(p)，swap(x, p)
+            color[p] ← BLACK，color[g] ← RED
+            rotate(g)                 # 同侧单旋后局部根已黑，循环自然退出
+    color[root] ← BLACK
+</code></pre>
 <h3>一个需要先换色再旋转的例子</h3>
 <p>用 B 表黑、R 表红。起始为 11B 的左孩子 2R、右孩子 14B。2 的孩子为 1B 与 7B，7 的孩子为 5R 与 8R。插入 4 到 5 左边，5 和 8 都红，先把它们涂黑并把 7 涂红。7 与 2 又双红，叔 14 黑，走向是 11 的左、2 的右。左旋 2，右旋 11，7 升黑，2、11 红。</p>
 <pre><code class="language-text">       11B                11B                    7B
@@ -2383,6 +2540,15 @@ erase(k):
 <p><strong>CSR</strong> 把相同行号合在一起。val=[5,8,3,7]，col=[1,3,0,2]，rowPtr=[0,2,2,4]。第 i 行在 [rowPtr[i],rowPtr[i+1])，末项一定是非零数，两指针相等说明该行全 0。查 A[2,2]，只在下标 2、3 中找列号 2，得到 7。</p>
 <h3>转置与乘法怎么按非零项做</h3>
 <p>转置先交换行列，但交换后可能不再按新行有序。快速转置先数每一旧列有几项，本例为 [1,1,1,1]。前缀累加得每个新行的起始位置 [0,1,2,3]。顺扫旧三元组，把 (i,j,v) 放到新表 next[j]，写成 (j,i,v)，再令 next[j] 加一。最后得到 (0,2,3)、(1,0,5)、(2,2,7)、(3,0,8)。时间 O(列数+t)。</p>
+<pre><code class="language-text">FastTranspose(T, cols):               # 三元组快速转置 O(cols + |T|)
+    cnt[0..cols-1] ← 0
+    for (r, c, v) in T: cnt[c]++      # 统计每旧列非零元个数
+    next[0] ← 0
+    for c = 1 .. cols-1: next[c] ← next[c-1] + cnt[c-1]   # 新行起始位
+    for (r, c, v) in T:
+        B[next[c]++] ← (c, r, v)
+    return B
+</code></pre>
 <p>矩阵乘法 C[i,j]=Σₖ A[i,k]B[k,j]。对每个非零 A[i,k]，只取 B 第 k 行的非零项 B[k,j]，把乘积加进 C[i,j]。例如 A 第一行是 5 倍 B 第 1 行加 8 倍 B 第 3 行。若题目改给 B 的列索引，可让 A 的行与 B 的列按共同下标 k 做双指针匹配。</p>
 <details class="quiz"><summary>CSR 的 rowPtr 长度为什么要多 1？最后一行为空时末两项怎样？</summary><div class="answer"><p>行 i 的结尾要靠下一项给出。末尾额外放总非零数，最后一行为空时末两项相同。</p>
 </div></details>
@@ -2484,6 +2650,17 @@ X                     头 → [原子 b] → [原子 c] → NIL
 <p>按讲义用 C(i,j) 表示键 i+1 到 j 的最小<strong>加权比较总数</strong>，p 是各键命中频率，q 是各间隙失败频率。空区间 C(i,i)=0，因为到空指针不再比键。W(i,j) 为 pᵢ₊₁ 到 pⱼ 与 qᵢ 到 qⱼ 的权重和。</p>
 <pre><code class="language-text">C(i,j) = W(i,j) + min { C(i,r−1) + C(r,j) }    i &lt; r ≤ j
 </code></pre>
+<pre><code class="language-text">OBST_DP(p[1..n], q[0..n]):            # 区间 DP，时间 O(n³)，空间 O(n²)
+    for i = 0 .. n: C[i][i] ← 0，W[i][i] ← q[i]
+    for len = 1 .. n:                 # 按区间长度从小到大填表
+        for i = 0 .. n - len:
+            j ← i + len
+            W[i][j] ← W[i][j-1] + p[j] + q[j]
+            C[i][j] ← ∞
+            for r = i + 1 .. j:       # 枚举区间内的根 r
+                cand ← W[i][j] + C[i][r-1] + C[r][j]
+                if cand &lt; C[i][j]: C[i][j] ← cand，root[i][j] ← r
+</code></pre>
 <p>W 代表区间里每次查询都要先和根比一次。按区间从短到长填表，记住最小值对应的 r 就能还原树。权重若未归一，将最小加权比较总数除以总频率，即 <strong>ASL=C(0,n)/W(0,n)</strong>。</p>
 <details class="quiz"><summary>可不可以每次直接挑最高频的键做根？</summary><div class="answer"><p>不能保证最优。三个键频率为 4、3、3，最高频 A 做根的最好总成本是 4+6+9=19；B 做根为 8+3+6=17。左右区间的整体成本也会改变。</p>
 </div></details>
@@ -2540,6 +2717,26 @@ X                     头 → [原子 b] → [原子 c] → NIL
 </tr>
 </tbody></table></div>
 <div class="demo" data-demo="avl"></div>
+<pre><code class="language-text">RotateRight(z):                       # 右旋 z，左孩子 y 上升为局部新根
+    y ← z.left
+    z.left ← y.right                  # B 改挂到 z 左侧，保持中序不变
+    y.right ← z
+    更新 height(z)，再更新 height(y)   # 先更新降下去的旧根，再更新新根
+    return y
+
+AVL_Insert(u, key):
+    if u == NIL: return NewNode(key)
+    if key &lt; u.key: u.left ← AVL_Insert(u.left, key)
+    else: u.right ← AVL_Insert(u.right, key)
+    更新 height(u)，bf ← height(u.right) - height(u.left)
+    if bf == -2:                      # 左重：看左孩子偏向判定 LL / LR
+        if key &gt; u.left.key: u.left ← RotateLeft(u.left)
+        return RotateRight(u)
+    if bf == +2:                      # 右重：看右孩子偏向判定 RR / RL
+        if key &lt; u.right.key: u.right ← RotateRight(u.right)
+        return RotateLeft(u)
+    return u
+</code></pre>
 <h3>一道把四种类型都用到的插入题</h3>
 <p>顺序为 40,20,10,25,30,22,50,60。用 根(左,右) 写局部树，空位写 ·。每次调整保留中序，更低的子树也要接回去。</p>
 <div class="tablebox" tabindex="0"><table>
@@ -2928,6 +3125,7 @@ expose(l,r):                    # 真实位置从 1 起
 <p>插 3 是 LL，右旋 13。插 7 父叔红。插 5 是 3→7→5 的 RL。插 2 父叔红，5 变红但 11 黑，停止。插 10 父黑。插 9 是 7→10→9 的 RL。最终从根到任意 NIL 都再经过一个黑实点与一个 NIL，根阶为 2。</p>
 </div></details>
 <details class="quiz"><summary>二·6　从旧卷原图先插 2 再插 11，为什么第二次旋转的位置不是根？</summary><div class="answer"><p>起始 4 的左子树为 1(·,3)，右子树为 8(7,10(9,12))。插 2 在 3 的左边，最近失衡点是 1，方向 RL。先右旋 3，再左旋 1。</p>
+<div class="demo" data-demo="avlpaper"></div>
 <pre><code class="language-text">          4                       4
         /   \                   /   \
        2     8                 2     10
@@ -2970,6 +3168,7 @@ L₃  →  c  →  d  → @L₂ → NIL
    <div class="tagline"><span class="tag">真题</span><span>05</span><a href="#design" aria-label="定位本节">#</a></div>
    <h2>四 · 两道设计与证明题</h2><div class="ref">2021–22 期末卷 PDF p.5，第四题</div>
    <div class="lesson"><details class="quiz"><summary>四·1　稀疏无向连通图，权值只有 1、2，求 s 到 t 的最短距离。能否做到线性时间？</summary><div class="answer"><p><strong>思想</strong>　把每条权 2 的无向边 u—v 换成 u—x—v，x 是这一条边独占的新点，两条新边均为 1；权 1 保持原样。不能让不同的边共用中间点，否则会出现原图不存在的捷径。</p>
+<div class="demo" data-demo="bfs12"></div>
 <p><strong>接口</strong>　邻接表 add(u,v) 加入一条无向单位边，记录两个方向；neighbors(u) 返回相邻点。队列 push(x) 尾插、pop() 移除并返回队首、empty() 判断是否为空。函数输入原图 G 和 s,t，输出整数距离。</p>
 <pre><code class="language-text">建立包含原顶点的新邻接表 H
 对每条原无向边 (u,v,w) 只处理一次:
@@ -3527,6 +3726,196 @@ trees('plus','B+ 叶分裂、借与并',[
     showRun('输出 '+x+'。'+(y===undefined?'输入已读完。':'读入 '+y+(y<x?'，太小，冻结。':'，仍可参加本串。')))
  }
  labs.run={title:'置换选择 · 工作区',steps}
+}
+// Auxiliary matrix/panel helper for Floyd, Merge, Radix
+function matGrid(headers,rows,piv=-1,hot=[]){
+ let h='<div class="cells" style="flex-direction:column;gap:4px;align-items:center">'
+ h+='<div style="display:grid;grid-template-columns:34px repeat('+headers.length+',46px);gap:4px;font:12px Consolas,monospace;color:var(--light)"><span></span>'+headers.map((x,j)=>`<span style="text-align:center;font-weight:${j===piv?'700':'400'};color:${j===piv?'var(--red)':'var(--light)'}">${x}</span>`).join('')+'</div>'
+ rows.forEach((r,i)=>{
+  h+='<div style="display:grid;grid-template-columns:34px repeat('+headers.length+',46px);gap:4px;align-items:center">'
+  h+=`<span style="text-align:center;font:12px Consolas,monospace;font-weight:${i===piv?'700':'400'};color:${i===piv?'var(--red)':'var(--light)'}">${headers[i]}</span>`
+  r.forEach((v,j)=>{
+   const isHot=hot.some(([a,b])=>a===i&&b===j)
+   const isPiv=i===piv||j===piv
+   const bg=isHot?'var(--red)':isPiv?'var(--tint)':'var(--paper)'
+   const fg=isHot?'var(--paper)':'var(--ink)'
+   h+=`<b style="display:block;padding:6px 4px;border:1px solid ${isPiv?'var(--red)':'var(--line)'};background:${bg};color:${fg};border-radius:6px;font:600 14px Consolas,monospace;text-align:center">${v}</b>`
+  })
+  h+='</div>'
+ })
+ return h+'</div>'
+}
+{
+ const coords=[[50,99],[172,35],[314,35],[172,164],[314,164],[453,97]]
+ const edges=[[0,1],[0,3],[1,2],[1,4],[2,5],[3,4],[4,2],[4,5],[5,0]]
+ function dfsFrame(gray,black,tree,back,note){
+  let body=''
+  for(const [a,b] of edges){
+   const [x,y]=coords[a],[u,v]=coords[b],t=Math.atan2(v-y,u-x),len=Math.hypot(v-y,u-x)
+   const isBack=back&&back[0]===a&&back[1]===b
+   const isTree=tree.some(([p,q])=>p===a&&q===b)
+   const col=isBack?'var(--red)':isTree?'var(--green)':'var(--light)'
+   body+=`<g transform="translate(${x} ${y}) rotate(${t*180/Math.PI})" opacity="${isBack||isTree?1:.45}"><path stroke="${col}" stroke-width="${isBack||isTree?3:1.6}" ${isBack?'stroke-dasharray="6 4"':''} d="M22 0 H${len-30}"/><path d="M${len-32} -5 l10 5 -10 5Z" fill="${col}"/></g>`
+  }
+  coords.forEach(([x,y],i)=>{
+   const g=gray.includes(i),k=black.includes(i)
+   const fill=g?'#c97a16':k?'var(--green)':'var(--paper)'
+   const stroke=g?'#c97a16':k?'var(--green)':'var(--light)'
+   body+=`<circle cx="${x}" cy="${y}" r="20" stroke="${stroke}" stroke-width="2" fill="${fill}"/><text x="${x}" y="${y+6}" font-size="18" text-anchor="middle" fill="${g||k?'#fff':'var(--ink)'}">${i}</text>`
+  })
+  body+=`<text x="252" y="194" font-size="13" text-anchor="middle" fill="var(--light)">${note}</text>`
+  return svg(504,205,'DFS 三色状态 '+note,body)
+ }
+ labs.dfs={title:'DFS 三色判环 · 白未访 / 橙在栈 / 绿已退',steps:[
+  [dfsFrame([0],[],[],null,'栈：[0]'),'从 0 进入并标灰（在递归栈中）。'],
+  [dfsFrame([0,1,2,5],[],[[0,1],[1,2],[2,5]],null,'栈：[0, 1, 2, 5]'),'按小编号深入 0→1→2→5，四个顶点都在栈中。'],
+  [dfsFrame([0,1,2,5],[],[[0,1],[1,2],[2,5]],[5,0],'发现回边 5→0（指向栈中灰点）！'),'扫描 5→0 时，0 仍为灰色，证明存在有向环 0→1→2→5→0。'],
+  [dfsFrame([0,1],[5,2],[[0,1],[1,2],[2,5]],null,'退栈完成：5, 2 · 栈：[0, 1]'),'5 与 2 没有更多未访邻点，依次标黑退栈。'],
+  [dfsFrame([0,1,4],[5,2],[[0,1],[1,2],[2,5],[1,4]],null,'栈：[0, 1, 4] · 4→2、4→5 指黑点非环'),'回到 1 发现 4；4 的出边都指向已完成的黑点，不构成环。'],
+  [dfsFrame([],[5,2,4,1,3,0],[[0,1],[1,2],[2,5],[1,4],[0,3]],null,'完成序：5 2 4 1 3 0'),'4、1 退栈后，0 进入 3（3→4 指黑点），最终 3、0 退栈。']
+ ]}
+}
+{
+ const pos={A:[68,54],B:[68,150],C:[210,150],D:[210,54],E:[368,102]}
+ const edges=[['A','D'],['B','C'],['B','D'],['C','E'],['D','E']]
+ function topoFrame(done,indeg,cur,q){
+  let body=''
+  for(const [a,b] of edges){
+   const [x,y]=pos[a],[u,v]=pos[b],t=Math.atan2(v-y,u-x),len=Math.hypot(v-y,u-x)
+   const gone=done.includes(a),hot=a===cur
+   const col=hot?'var(--red)':'var(--light)'
+   body+=`<g transform="translate(${x} ${y}) rotate(${t*180/Math.PI})" opacity="${gone&&!hot?.2:hot?1:.7}"><path stroke="${col}" stroke-width="${hot?3:1.8}" ${hot?'stroke-dasharray="5 3"':''} d="M22 0 H${len-30}"/><path d="M${len-32} -5 l10 5 -10 5Z" fill="${col}"/></g>`
+  }
+  for(const [k,[x,y]] of Object.entries(pos)){
+   const isDone=done.includes(k),isCur=k===cur,zero=!isDone&&indeg[k]===0
+   const fill=isCur?'var(--red)':isDone?'var(--green)':zero?'var(--tint)':'var(--paper)'
+   const stroke=isCur?'var(--red)':isDone?'var(--green)':zero?'var(--red)':'var(--light)'
+   body+=`<circle cx="${x}" cy="${y}" r="20" stroke="${stroke}" stroke-width="2" fill="${fill}"/><text x="${x}" y="${y+6}" font-size="16" font-weight="700" text-anchor="middle" fill="${isCur||isDone?'#fff':'var(--ink)'}">${k}</text>`
+   body+=`<text x="${x}" y="${y-25}" font-size="12" text-anchor="middle" fill="var(--light)">in=${indeg[k]}</text>`
+  }
+  body+=`<text x="220" y="196" font-size="13" text-anchor="middle" fill="var(--light)">队列 Q：[${q.join(', ')||'空'}]　已输出：${done.join(' → ')||'无'}</text>`
+  return svg(440,206,'Kahn 拓扑排序 '+done.join(''),body)
+ }
+ labs.topo={title:'Kahn 队列法 · 逐步删零入度点',steps:[
+  [topoFrame([],{A:0,B:0,C:1,D:2,E:2},'',['A','B']),'统计入度：仅 A、B 入度为 0，一起入队。'],
+  [topoFrame(['A'],{A:0,B:0,C:1,D:1,E:2},'A',['B']),'A 出队，删 A→D 使 D 入度 2→1（尚未归零）。'],
+  [topoFrame(['A','B'],{A:0,B:0,C:0,D:0,E:2},'B',['C','D']),'B 出队，C 与 D 入度同时归零，依次入队。'],
+  [topoFrame(['A','B','C'],{A:0,B:0,C:0,D:0,E:1},'C',['D']),'C 出队，E 入度 2→1。'],
+  [topoFrame(['A','B','C','D'],{A:0,B:0,C:0,D:0,E:0},'D',['E']),'D 出队，E 入度归零入队。'],
+  [topoFrame(['A','B','C','D','E'],{A:0,B:0,C:0,D:0,E:0},'E',[]),'E 出队，输出 A→B→C→D→E，共 5 点，无环。']
+ ]}
+}
+{
+ const pos={A:[48,66],B:[164,34],C:[164,158],D:[296,34],E:[296,158],F:[416,158],G:[416,34]}
+ const es=[['A','B',2],['A','C',5],['B','C',3],['B','D',4],['C','D',6],['C','E',2],['D','E',5],['D','F',7],['E','F',4],['E','G',6],['F','G',3],['D','G',8]]
+ function mstFrame(sel,nodes,note){
+  let body='',ws=''
+  for(const [a,b,w] of es){
+   const [x,y]=pos[a],[u,v]=pos[b],on=sel.includes(a+b)
+   body+=`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${on?'var(--red)':'var(--light)'}" stroke-width="${on?3.4:1.4}" opacity="${on?1:.45}"/>`
+   ws+=`<g transform="translate(${(x+u)/2},${(y+v)/2})"><circle r="10" fill="var(--paper)"/><text y="4" font-size="12" text-anchor="middle" font-weight="${on?700:400}" fill="${on?'var(--red)':'var(--light)'}">${w}</text></g>`
+  }
+  body+=ws
+  for(const [k,[x,y]] of Object.entries(pos)){
+   const on=nodes.includes(k)
+   body+=`<circle cx="${x}" cy="${y}" r="16" stroke="${on?'var(--red)':'var(--light)'}" stroke-width="2" fill="${on?'var(--red)':'var(--paper)'}"/><text x="${x}" y="${y+5}" font-size="15" font-weight="700" text-anchor="middle" fill="${on?'#fff':'var(--ink)'}">${k}</text>`
+  }
+  body+=`<text x="234" y="196" font-size="13" text-anchor="middle" fill="var(--light)">${note}</text>`
+  return svg(468,205,'MST '+note,body)
+ }
+ labs.mst={title:'Prim 与 Kruskal · 同一张图逐步连边',steps:[
+  [mstFrame([],[],'初始 7 点 12 边 · 目标总权最小'),'先记住最小权边：AB(2)、CE(2)、BC(3)、FG(3)。'],
+  [mstFrame(['AB','BC'],'ABC','Prim 从 A：AB(2) → BC(3)'),'Prim 从 A 长大：先接 AB(2)，再从树外挑最轻的 BC(3)。'],
+  [mstFrame(['AB','BC','CE'],'ABCE','Prim：新点 C 露出更轻的 CE(2)！'),'C 入树后立刻发现 CE(2)，入选边权可比上一步更小。'],
+  [mstFrame(['AB','BC','CE','BD','EF','FG'],'ABCDEFG','Prim 完成：总权 2+3+2+4+4+3 = 18'),'再依次接 BD(4)、EF(4)、FG(3)，连齐 7 点。'],
+  [mstFrame(['AB','CE','BC','FG'],'ABCEFG','Kruskal 全局升序：AB(2), CE(2), BC(3), FG(3)'),'换用 Kruskal：按权从小到大避圈，允许同时长出多片森林。'],
+  [mstFrame(['AB','CE','BC','FG','BD','EF'],'ABCDEFG','Kruskal 完成：跳过成圈边，总权同为 18'),'接 BD(4)、EF(4) 把森林并为一棵树，AC(5) 等成圈边跳过。']
+ ]}
+}
+labs.floyd={title:'Floyd · 依次放开中转点 A、B、C',steps:[
+ [matGrid(['A','B','C'],[[0,4,11],['∞',0,2],[3,'∞',0]]), '初始 D⁽⁰⁾：只保留直接边，对角线为 0。'],
+ [matGrid(['A','B','C'],[[0,4,11],['∞',0,2],[3,7,0]],0,[[2,1]]), '放开 A（圈 A 行/列）：C→A→B = 3+4 = 7，更新 D[C,B]。'],
+ [matGrid(['A','B','C'],[[0,4,6],['∞',0,2],[3,7,0]],1,[[0,2]]), '放开 B（圈 B 行/列）：A→B→C = 4+2 = 6 < 11，更新 D[A,C]。'],
+ [matGrid(['A','B','C'],[[0,4,6],[5,0,2],[3,7,0]],2,[[1,0]]), '放开 C（圈 C 行/列）：B→C→A = 2+3 = 5，全部点对最短路完成。']
+]}
+{
+ function heapFrame(tree,arr,hot){
+  return `<div style="display:flex;flex-direction:column;align-items:center;gap:6px">${drawTree(tree)}${cells(arr,hot)}</div>`
+ }
+ labs.heap={title:'堆排序 · 自底向上建最大堆与取顶下筛',steps:[
+  [heapFrame([4,[1,2,null],3],[4,1,3,2],[1,3]),'原始 [4,1,3,2]。从最后非叶结点下标 1（值 1）开始下筛。'],
+  [heapFrame([4,[2,1,null],3],[4,2,3,1],[1,3]),'1 与唯一孩子 2 交换，得到 [4,2,3,1]；根 4 ≥ max(2,3)，最大堆建好！'],
+  [heapFrame([3,2,1],[3,2,1,'|4'],[0,3]),'交换顶 4 与末位 1，4 归位；新顶 1 与较大孩子 3 交换。'],
+  [heapFrame([2,1,null],[2,1,'|3','4'],[0,2]),'交换顶 3 与末位 1，3 归位；新顶 1 与孩子 2 交换。'],
+  [heapFrame(1,[1,'|2','3','4'],[0,1]),'最后交换 2 与 1，剩余长度 1 结束，全表升序 [1,2,3,4]。']
+ ]}
+}
+{
+ const L=['2','4甲','7'],R=['1','4乙','6']
+ function mergeFrame(i,j,out,inv){
+  const mk=(lbl,a,p)=>`<div style="display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0"><span style="font:13px Consolas,monospace;color:var(--light);min-width:44px">${lbl}</span>`+cells(a,p<a.length?[p]:[])+'</div>'
+  return mk('左段',L,i)+mk('右段',R,j)+`<div style="margin-top:8px;font:14px Consolas,monospace">输出：[ <b>${out.join(' , ')||'空'}</b> ]　｜　累计跨段逆序对：<b style="color:var(--red)">${inv}</b></div>`
+ }
+ labs.merge={title:'归并排序 · 合并并统计跨段逆序对',steps:[
+  [mergeFrame(0,0,[],0),'初始：左段 [2, 4甲, 7]、右段 [1, 4乙, 6] 各自有序。'],
+  [mergeFrame(0,1,['1'],3),'比较 2 与 1：右更小，取 1！左边剩 3 项全大于 1，逆序 +3。'],
+  [mergeFrame(1,1,['1','2'],3),'比较 2 与 4乙：左更小，取 2（不增加逆序）。'],
+  [mergeFrame(2,1,['1','2','4甲'],3),'比较 4甲 与 4乙：相等取左 4甲，既稳定又不误算逆序！'],
+  [mergeFrame(2,2,['1','2','4甲','4乙'],4),'比较 7 与 4乙：右更小，取 4乙，左边剩 1 项 (7)，逆序 +1。'],
+  [mergeFrame(2,3,['1','2','4甲','4乙','6'],5),'比较 7 与 6：右更小，取 6，逆序 +1；最后抄下左段余项 7，总计 5 对。']
+ ]}
+}
+series('radix','LSD 基数排序 · 跟踪 42甲 与 42乙 的稳定顺序',[
+ [['42甲',17,58,'06',93,'42乙',71,25,80,13,65,31],[0,5],'初始序列。42甲 在 42乙 之前。'],
+ [[80,71,31,'42甲','42乙',93,13,25,65,'06',17,58],[3,4],'第 1 趟按个位分桶并稳定收回：0→80，1→71,31，2→42甲,42乙…'],
+ [['06',13,17,25,31,'42甲','42乙',58,65,71,80,93],[5,6],'第 2 趟按十位分桶并稳定收回：同十位保留个位序，42甲 仍在 42乙 前。']
+])
+trees('optimal','三路最佳归并树 · 先补 0 再反复合最小三项',[
+ ['[0,4,7,9,12,18,25,31,44]','8 串做 3 路归并：(8−1) 不能被 2 整除，补 1 个零权虚串 0。'],
+ [['[11]','0','4','7'],'第 1 步合并最小三项 0+4+7=11（累计读 11）。候选剩 9,11,12,18,25,31,44。'],
+ [['[32]','9',['[11]','0','4','7'],'12'],'第 2 步合并 9+11+12=32（累计读 43）。'],
+ [['[74]','18','25','31'],'第 3 步合并 18+25+31=74（累计读 117）。'],
+ [['[150]',['[32]','9',['[11]','0','4','7'],'12'],'44',['[74]','18','25','31']],'第 4 步合 32+44+74=150。读 267 写 267 共 534 次 I/O，最重串 44 仅深 1 层。']
+])
+trees('bdel','四阶 B 树删除 · 依次删 35、25、60、40',[
+ [['[40]',['[15,25]','[5,10]','[20]','[30,35]'],['[55]','[45,50]','[60]']],'起始 3 层四阶 B 树（非根叶下限 1 键）。'],
+ [['[40]',['[15,25]','[5,10]','[20]','[30]'],['[55]','[45,50]','[60]']],'删 35：[30,35] 变 [30]，恰满足下限 1 键，直接结束。'],
+ [['[40]',['[15]','[5,10]','[20,30]'],['[55]','[45,50]','[60]']],'删 25：后继 30 顶上，原叶空；左兄弟 [20] 不能借，下拉 30 合并为 [20,30]。'],
+ [['[40]',['[15]','[5,10]','[20,30]'],['[50]','[45]','[55]']],'删 60：最右叶空；左兄弟 [45,50] 有余量，55 下去、50 上来。'],
+ [['[15,45]','[5,10]','[20,30]','[50,55]'],'删 40：后继 45 替根，[50,55] 合并后右内页空且左内页 [15] 不能借，下拉根 45 并降高！']
+])
+trees('avlpaper','真题二·6 · AVL 连续插 2 再插 11',[
+ [[4,[1,null,3],[8,7,[10,9,12]]],'旧卷初始 AVL 树。'],
+ [[4,[1,null,[3,2,null]],[8,7,[10,9,12]]],'插入 2 到 3 左侧：最近失衡点是 1（1→3→2 属于 RL）。'],
+ [[4,[2,1,3],[8,7,[10,9,12]]],'对 3 右旋再对 1 左旋，局部根变 2，全树恢复平衡。'],
+ [[4,[2,1,3],[8,7,[10,9,[12,11,null]]]],'再插 11 到 12 左侧：向上查 bf，12(−1)、10(+1)，直到 8 才为 +2！'],
+ [[4,[2,1,3],[10,[8,7,9],[12,11,null]]],'8→10→12 为 RR：单次左旋 8（不是旋根 4！），9 改挂 8 右侧。']
+])
+{
+ const p1={s:[60,100],a:[210,42],b:[210,158],t:[370,100]}
+ const p2={s:[48,100],x1:[130,52],a:[215,40],b:[215,160],x2:[300,148],t:[385,100]}
+ function b12(nodes,edges,hi,dist,note){
+  let body='',ws=''
+  for(const [u,v,w] of edges){
+   const [x,y]=nodes[u],[X,Y]=nodes[v],on=hi.includes(u+v)||hi.includes(v+u)
+   body+=`<line x1="${x}" y1="${y}" x2="${X}" y2="${Y}" stroke="${on?'var(--red)':'var(--light)'}" stroke-width="${on?3.2:1.7}"/>`
+   if(w)ws+=`<g transform="translate(${(x+X)/2},${(y+Y)/2})"><circle r="10" fill="var(--paper)"/><text y="4" font-size="12" text-anchor="middle" fill="${w===2?'var(--red)':'var(--light)'}">${w}</text></g>`
+  }
+  body+=ws
+  for(const [k,[x,y]] of Object.entries(nodes)){
+   const isV=k.startsWith('x'),d=dist[k]
+   const fill=d!==undefined?(isV?'var(--tint)':'var(--green)'):'var(--paper)'
+   body+=`<circle cx="${x}" cy="${y}" r="${isV?13:17}" stroke="${isV?'var(--red)':'var(--green)'}" ${isV?'stroke-dasharray="4 2"':''} stroke-width="2" fill="${fill}"/><text x="${x}" y="${y+5}" font-size="${isV?12:15}" font-weight="700" text-anchor="middle" fill="${d!==undefined&&!isV?'#fff':'var(--ink)'}">${k}</text>`
+   if(d!==undefined)body+=`<text x="${x}" y="${y-20}" font-size="12" text-anchor="middle" fill="var(--red)">d=${d}</text>`
+  }
+  body+=`<text x="220" y="196" font-size="13" text-anchor="middle" fill="var(--light)">${note}</text>`
+  return svg(440,205,'权值 1/2 拆点 BFS '+note,body)
+ }
+ labs.bfs12={title:'真题四·1 · 权值 2 拆虚点 + 线性 BFS',steps:[
+  [b12(p1,[['s','a',2],['s','b',1],['a','t',1],['b','t',2]],[],{},'原图含权 1 与权 2 边'),'原图直接跑普通 BFS 会忽略权值，用 Dijkstra 则多出 log 因子。'],
+  [b12(p2,[['s','x1',1],['x1','a',1],['s','b',1],['a','t',1],['b','x2',1],['x2','t',1]],['sx1','x1a','bx2','x2t'],{},'每条权 2 边独占一个虚点 x₁、x₂'),'把每条权 2 边拆成两条权 1 边；绝不能让不同边共用虚点！'],
+  [b12(p2,[['s','x1',1],['x1','a',1],['s','b',1],['a','t',1],['b','x2',1],['x2','t',1]],['sb','bx2','x2t'],{s:0,x1:1,b:1,a:2,x2:2,t:3},'单位边 BFS 逐层推进：O(n+m) 算出 d[t]=3'),'新图点数 n+q、边数 m+q，直接 BFS 即可 O(n+m) 求得精确最短距。']
+ ]}
 }
 function initDemo(el){
  const {title,steps}=labs[el.dataset.demo]
