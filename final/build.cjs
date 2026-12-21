@@ -62,13 +62,15 @@ const output=`<!doctype html>
  <a class="brand" href="#map"><b>算</b>数算 A <em>期末笔试</em></a>
  <button id="catalog" class="mobile">目录</button>
  <button id="search">搜索 <kbd>/</kbd></button><button id="mode">深色</button><button id="print">打印</button>
- <a class="old" href="../index.html">机考站 ↗</a></div>
- <nav id="tabs" aria-label="章节">${nav}</nav></header>
+ <a class="old hub" href="../index.html">首页</a>
+ <a class="old" href="../graph/index.html">图论笔记 ↗</a></div>
+ <nav id="tabs" aria-label="章节">${nav}</nav><div id="readbar"></div></header>
 <div class="layout">
  <aside id="side"><div id="sideHead"><strong>本章目录</strong><button class="mobile" id="closeSide">收起</button></div>
  <nav id="contents" aria-label="本章目录"></nav><div class="record"><span id="progress"></span><progress value="0" max="${sections.length}"></progress>
- <div><button id="again">再练清单</button><button id="star">全部重点</button></div></div>
- <div class="sidetip">进度仅保存在此浏览器</div></aside>
+ <div><button id="again">再练清单</button><button id="star">全部重点</button></div>
+ <div><button id="randomQuiz" class="subtle">随机抽题</button><button id="toggleAllQuiz" class="subtle">展开本章解析</button></div></div>
+ <div class="sidetip">进度保存在此浏览器 · 首页可一键备份</div></aside>
  <main>${chapters.map(page).join('')}</main>
 </div>
 <dialog id="finder"><form method="dialog"><strong id="label">搜索全书</strong><button>关闭</button></form>

@@ -43,7 +43,7 @@ const badge={'★':'★ 优先','基':'基础','补':'补充','读':'导读','�
 function page(c,i){
  let intro=i===0?`<div class="titleart">${read('cover.svg')}</div><div class="eyebrow">2026 秋　/　集合论与图论</div>
  <h1>图论入门与复习</h1><p>教学单元 6–14　·　从第一张图到第一份证明</p>
- <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#hw7">33 道作业 ↗</a><a href="review.pdf" download="图论入门与复习-2026秋.pdf">下载 PDF ↓</a></div>`:
+ <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#hw7">33 道作业 ↗</a><a href="#mock">合卷自测 ↗</a><a href="review.pdf" download="图论入门与复习-2026秋.pdf">下载 PDF ↓</a></div>`:
  `<div class="eyebrow">${i<=9?'UNIT　'+c.id:i===10?'PRACTICE　/　33':'LECTURES　/　2026'}</div><h1>${c.title}</h1><p>${c.desc}</p>`
  return `<article data-ch="${c.id}" data-name="${c.title}">
   <div class="intro ${i===0?'hero':''}">${intro}</div>
@@ -66,13 +66,15 @@ const output=`<!doctype html>
  <a class="brand" href="#map"><b>图</b>图论 <em>集合论与图论</em></a>
  <button id="catalog" class="mobile">目录</button>
  <button id="search">搜索 <kbd>/</kbd></button><button id="mode">深色</button><button id="print">打印</button>
- <a class="old" href="../final/index.html">数算 A ↗</a></div>
- <nav id="tabs" aria-label="章节">${nav}</nav></header>
+ <a class="old hub" href="../index.html">首页</a>
+ <a class="old" href="../final/index.html">数算笔试 ↗</a></div>
+ <nav id="tabs" aria-label="章节">${nav}</nav><div id="readbar"></div></header>
 <div class="layout">
  <aside id="side"><div id="sideHead"><strong>本章目录</strong><button class="mobile" id="closeSide">收起</button></div>
  <nav id="contents" aria-label="本章目录"></nav><div class="record"><span id="progress"></span><progress value="0" max="${sections.length}"></progress>
- <div><button id="again">再练清单</button><button id="star">优先复习</button></div></div>
- <div class="sidetip">进度仅保存在此浏览器</div></aside>
+ <div><button id="again">再练清单</button><button id="star">优先复习</button></div>
+ <div><button id="randomQuiz" class="subtle">随机抽题</button><button id="toggleAllQuiz" class="subtle">展开本章解析</button></div></div>
+ <div class="sidetip">进度保存在此浏览器 · 首页可一键备份</div></aside>
  <main>${chapters.map(page).join('')}</main>
 </div>
 <dialog id="finder"><form method="dialog"><strong id="label">搜索全书</strong><button>关闭</button></form>

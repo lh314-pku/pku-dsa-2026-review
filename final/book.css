@@ -12,14 +12,18 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--paper);borde
 button:hover{border-color:var(--red)}
 button:disabled{opacity:.42;cursor:default}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#readbar{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--red),var(--green));transition:width .12s ease-out;pointer-events:none}
 .bar,#tabs,.layout{max-width:1216px;margin:auto;padding:0 28px}
 .bar,.brand,#tabs,#tabs a,.begin,.ends,.mark,.record>div,.tagline,form,.options,#sideHead,.step,.stepbtn{display:flex;align-items:center}
 .bar{gap:10px;height:62px}
 .brand{font-weight:750;font-size:18px;gap:10px;margin-right:auto;white-space:nowrap}
 .brand b{background:#941923;color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-size:20px}
 .brand em{border-left:1px solid var(--line);padding-left:12px;font-size:15px;font-style:normal;font-weight:550;color:var(--light)}
-.old{color:var(--red);font-size:14px;margin-left:8px}
+.old{color:var(--red);font-size:13px;padding:4px 9px;border-radius:7px;background:var(--tint);font-weight:600;white-space:nowrap}
+.old:hover{background:var(--red);color:#fff}
+.old.hub{background:transparent;border:1px solid var(--line);color:var(--light);font-weight:500}
+.old.hub:hover{border-color:var(--red);color:var(--red);background:var(--tint)}
 #search{background:var(--page);min-width:123px;text-align:left;color:var(--light)}
 kbd{padding:0 6px;background:var(--paper);border:1px solid var(--line);border-radius:4px;float:right}
 #tabs{gap:clamp(12px,2.5vw,42px);overflow-x:auto;scrollbar-width:none}
@@ -41,7 +45,10 @@ progress{display:block;width:100%;height:6px;border-radius:8px;border:none;margi
 progress::-webkit-progress-bar{background:var(--line)}
 progress::-webkit-progress-value{background:var(--green)}
 .record>div,.options{gap:8px}
+.record>div+div{margin-top:8px}
 .record button,.options button{flex:1}
+.record button.subtle{background:var(--page);font-size:13px;color:var(--light)}
+.record button.subtle:hover{color:var(--red);background:var(--paper)}
 .sidetip{font-size:12px;margin:12px 6px;color:var(--light)}
 .mobile{display:none}
 main{min-width:0;padding-bottom:80px}
@@ -53,7 +60,7 @@ section,.intro{background:var(--paper);border:1px solid var(--line);border-radiu
 .eyebrow{font-size:13px;color:var(--red);font-weight:bold;letter-spacing:1.4px}
 h1{font:700 clamp(30px,3.2vw,44px)/1.4 var(--serif);letter-spacing:.5px;margin:8px 0}
 .intro p{font-size:16px;color:var(--light);margin:4px 0 0}
-.begin{gap:24px;margin-top:23px;color:var(--red);font-size:15px;font-weight:600}
+.begin{gap:16px 22px;flex-wrap:wrap;margin-top:23px;color:var(--red);font-size:15px;font-weight:600}
 .solid,.solid:hover{background:#941923;border-radius:8px;color:white;padding:8px 18px}
 .solid:hover{background:#730d15}
 section{scroll-margin-top:calc(var(--top) + 14px);overflow-wrap:anywhere}
@@ -152,7 +159,8 @@ td,th{max-width:250px;padding:9px 11px}
 @media(max-width:540px){
 .bar,.layout,#tabs{padding-inline:11px}
 .bar button{padding:5px 7px}
-.old{font-size:12px;margin-left:2px}
+.old{font-size:12px;padding:4px 7px}
+.old.hub{display:none}
 section,.intro{border-radius:12px;margin-bottom:12px;padding:22px 16px}
 .hero{padding:26px 17px}
 .hero p{font-size:14px;max-width:72%}
@@ -177,12 +185,12 @@ pre{padding:12px 10px;font-size:14px}
 .plot svg{min-width:min(100%,260px)}
 [data-demo=btree] .plot svg{min-width:390px}
 }
-@media(max-width:365px){.brand b,.titleart{display:none}.hero p{max-width:100%}}
+@media(max-width:365px){.brand b,.titleart{display:none}.hero p{max-width:100%}.bar{gap:4px}.bar button{padding:4px 5px;font-size:12px}.old{padding:3px 5px;font-size:11px}}
 @media print{
 @page{size:A4;margin:15mm 14mm}
 :root,:root.dark{--paper:white;--page:white;--ink:#181818;--line:#bbb;--red:#81141c;--green:#154637;--light:#555;--mint:#f1f6f2;--code:#f4f4f4;color-scheme:light}
 body{background:white;font-size:10.5pt;line-height:1.57}
-header,aside,.ends,.begin,.mark,.demo,.tagline a,#up,.titleart,dialog,summary:after{display:none!important}
+header,aside,.ends,.begin,.mark,.demo,.tagline a,#up,.titleart,dialog,summary:after,#readbar{display:none!important}
 .layout,main{display:block;padding:0;margin:0}
 section,.intro{box-shadow:none;border-radius:0;border:0;padding:0;margin-bottom:16pt}
 section+section{padding-top:12pt;border-top:1px solid #ccc}

@@ -1,240 +1,319 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>2026 北大数算A · 机考 考点与例题</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2394070a'/><text x='50' y='67' font-size='54' text-anchor='middle' fill='white' font-family='sans-serif' font-weight='bold'>算</text></svg>" />
-  <link rel="stylesheet" href="styles.css" />
-  <link rel="stylesheet" href="study.css" />
-  <link rel="stylesheet" href="recall.css" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2026 秋 · 北大期末笔试复习台（数算 A & 图论）</title>
+<meta name="theme-color" content="#05665e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23941923'/%3E%3Cstop offset='1' stop-color='%2305665e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='36' height='36' fill='url(%23g)' rx='9'/%3E%3Ctext x='8' y='25' font-size='20' fill='white' font-weight='bold'%3E考%3C/text%3E%3C/svg%3E">
+<style>
+:root{
+  --page:#f4f5f3;--paper:#ffffff;--line:#dfe2de;--ink:#1f2321;--light:#606763;
+  --dsa:#941923;--dsa-tint:#f9ecea;--dsa-hover:#730d15;
+  --graph:#05665e;--graph-tint:#e4f3ef;--graph-hover:#08554e;
+  --blue:#2d5682;--blue-tint:#eef4fa;
+  --shade:0 12px 32px #0f1f1b0a;
+  --font:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;
+  --serif:"Songti SC","STSong","SimSun",serif;
+  color-scheme:light;
+}
+:root.dark{
+  --page:#15181a;--paper:#1e2225;--line:#32383d;--ink:#eae8e3;--light:#a6ada9;
+  --dsa:#f3948d;--dsa-tint:#3a2225;--dsa-hover:#ffb1ab;
+  --graph:#6ce0d1;--graph-tint:#133a37;--graph-hover:#92ece0;
+  --blue:#96c2f2;--blue-tint:#1c2939;
+  --shade:0 14px 36px #00000038;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--page);color:var(--ink);font:15.5px/1.75 var(--font);min-height:100dvh;display:flex;flex-direction:column}
+a{text-decoration:none;color:inherit}
+button{font:inherit;color:inherit;cursor:pointer;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:6px 12px;font-size:13.5px;transition:all .15s}
+button:hover{border-color:var(--graph);color:var(--graph)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.bar,.wrap{max-width:1080px;margin:auto;padding:0 24px;width:100%}
+.bar{height:60px;display:flex;align-items:center;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:750;font-size:17px;margin-right:auto;white-space:nowrap}
+.brand i{display:grid;place-items:center;width:32px;height:32px;border-radius:9px;font-style:normal;color:#fff;font-size:17px;background:linear-gradient(135deg,#941923,#05665e)}
+.brand em{border-left:1px solid var(--line);padding-left:11px;font-style:normal;font-weight:500;font-size:14px;color:var(--light)}
+main{flex:1;padding:30px 0 56px}
+.hero{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:32px 36px;box-shadow:var(--shade);margin-bottom:22px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#941923 0%,#05665e 100%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:650;letter-spacing:.8px;color:var(--graph);background:var(--graph-tint);padding:3px 10px;border-radius:999px}
+.hero h1{font:700 clamp(26px,3.1vw,36px)/1.38 var(--serif);margin:12px 0 8px}
+.hero p{margin:0;color:var(--light);max-width:66ch;font-size:15px}
+.summary{display:flex;flex-wrap:wrap;gap:14px;margin-top:18px;font-size:13.5px;color:var(--light)}
+.summary span{background:var(--page);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.summary strong{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-bottom:22px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:28px;box-shadow:var(--shade);display:flex;flex-direction:column;transition:transform .16s,border-color .16s}
+.card:hover{transform:translateY(-2px)}
+.card.dsa{--accent:var(--dsa);--accent-tint:var(--dsa-tint);--accent-hover:var(--dsa-hover)}
+.card.graph{--accent:var(--graph);--accent-tint:var(--graph-tint);--accent-hover:var(--graph-hover)}
+.card:hover{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}
+.card-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.badge-icon{width:42px;height:42px;border-radius:11px;display:grid;place-items:center;font-size:22px;font-weight:800;color:#fff;flex-shrink:0}
+.dsa .badge-icon{background:#941923}
+.graph .badge-icon{background:#05665e}
+.card-title{margin:0;font-size:21px;line-height:1.35}
+.card-sub{font-size:13px;color:var(--light);margin-top:2px}
+.card-desc{margin:0 0 18px;font-size:14.5px;color:var(--light)}
+.prog-box{background:var(--page);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:18px}
+.prog-meta{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--light);margin-bottom:8px;gap:8px}
+.prog-meta strong{color:var(--ink)}
+.retry-pill{background:var(--accent-tint);color:var(--accent);padding:1px 8px;border-radius:999px;font-weight:600;font-size:12px}
+.bar-track{height:7px;background:var(--line);border-radius:999px;overflow:hidden}
+.bar-fill{height:100%;width:0;border-radius:999px;background:var(--accent);transition:width .35s ease}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
+.btn-main{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:9px 18px;border-radius:9px;font-weight:650;font-size:14.5px;color:#fff;background:var(--accent);transition:background .15s}
+:root.dark .dsa .btn-main{background:#941923;color:#fff}
+:root.dark .graph .btn-main{background:#05665e;color:#fff}
+.btn-main:hover{filter:brightness(1.08)}
+.btn-pdf{display:inline-flex;align-items:center;gap:6px;padding:9px 14px;border-radius:9px;font-size:14px;font-weight:600;color:var(--accent);background:var(--accent-tint)}
+.btn-pdf:hover{filter:brightness(.97)}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:14px;border-top:1px dashed var(--line)}
+.links a{font-size:13px;color:var(--light);background:var(--page);border:1px solid var(--line);border-radius:7px;padding:4px 10px;transition:all .15s}
+.links a:hover{color:var(--accent);border-color:var(--accent);background:var(--accent-tint)}
+.panel{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:24px 28px;box-shadow:var(--shade);margin-bottom:18px}
+.panel h2{margin:0 0 6px;font-size:18px}
+.panel p.sub{margin:0 0 16px;font-size:14px;color:var(--light)}
+.overlap-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.overlap-item{border:1px solid var(--line);border-radius:11px;padding:12px 13px;background:var(--page)}
+.overlap-item strong{display:block;font-size:14px;margin-bottom:6px}
+.overlap-links{display:flex;gap:8px;font-size:12.5px;font-weight:600}
+.overlap-links a.d{color:var(--dsa)}
+.overlap-links a.g{color:var(--graph)}
+.overlap-links a:hover{text-decoration:underline}
+.tools-bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.tools-actions{display:flex;flex-wrap:wrap;gap:8px}
+.archive{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;border:1px dashed var(--line);border-radius:12px;color:var(--light);font-size:13.5px}
+.archive a{color:var(--blue);font-weight:600}
+.archive a:hover{text-decoration:underline}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:13.5px;box-shadow:var(--shade);z-index:20}
+.toast[hidden]{display:none}
+@media(max-width:860px){
+  .grid{grid-template-columns:1fr}
+  .overlap-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero,.card,.panel{padding:22px 20px}
+}
+@media(max-width:520px){
+  .bar,.wrap{padding:0 14px}
+  .brand em{display:none}
+  .overlap-grid{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <div class="brand">
-        <div class="brand-mark">算</div>
+<header>
+  <div class="bar">
+    <a class="brand" href="./index.html"><i>考</i>期末笔试复习台 <em>2026 秋 · 北京大学</em></a>
+    <button id="btnTheme" aria-label="切换主题">深色</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <span class="eyebrow">机考已结束 · 专注期末笔试冲刺</span>
+    <h1>数据结构与算法 A &amp; 集合论与图论</h1>
+    <p>两本零基础友好、支持离线阅读与 A4 打印的期末复习讲义。所有交互演示、折叠自测与学习进度均保存在当前浏览器，随时无缝切换两门课。</p>
+    <div class="summary">
+      <span>总复习进度：<strong id="totalDone">0 / 122 节</strong></span>
+      <span>待二刷再练：<strong id="totalRetry">0 节</strong></span>
+      <span>快捷提示：站内按 <strong>/</strong> 随时全文搜定理或题号</span>
+    </div>
+  </section>
+
+  <section class="grid" aria-label="两门期末笔试入口">
+    <article class="card dsa">
+      <div class="card-head">
+        <div class="badge-icon">算</div>
         <div>
-          <div class="brand-title">数算 A　/　机考复习</div>
-          <div class="brand-sub">北京大学 · 非实验班　2026 秋</div>
+          <h2 class="card-title">数算 A · 期末笔试（第 7–12 章）</h2>
+          <div class="card-sub">52 节讲义 · 17 道往年真题 · 15 组交互动画</div>
         </div>
       </div>
-
-      <div class="topbar-right">
-        <div class="countdown-pill" id="examCountdown" title="预计考试时间：2026-12-16 10:10">
-          <span class="dot-live"></span>
-          <span id="countdownText">加载倒计时...</span>
+      <p class="card-desc">严格对齐 2026 秋笔试考纲，覆盖图、内排序、外排序、检索、索引与高级数据结构，按步手推每个算法表格与复杂度。</p>
+      <div class="prog-box">
+        <div class="prog-meta">
+          <span>已掌握 <strong id="dsaDone">0 / 52</strong> 节</span>
+          <span class="retry-pill" id="dsaRetry">再练 0</span>
         </div>
-        <button class="icon-btn" id="btnExport" title="导出复习进度 JSON">导出进度</button>
-        <label class="icon-btn" title="导入复习进度 JSON">
-          导入进度
-          <input type="file" id="inputImport" accept=".json" hidden />
-        </label>
-        <button class="icon-btn" id="btnTheme" title="切换深色/浅色主题">🌙</button>
+        <div class="bar-track"><div class="bar-fill" id="dsaBar"></div></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn-main" href="./final/index.html">进入数算笔试笔记 →</a>
+        <a class="btn-pdf" href="./final/review.pdf" download="数算A-2026秋-期末复习笔记.pdf">下载全书 PDF ↓</a>
+      </div>
+      <div class="links">
+        <a href="./final/index.html#map">考纲地图</a>
+        <a href="./final/index.html#graph">第 7 章 图</a>
+        <a href="./final/index.html#past1">往年真题 17 题</a>
+        <a href="./final/index.html#listen">课堂回放索引</a>
+        <a href="./final/index.html#sprint">考前合卷速查</a>
+      </div>
+    </article>
+
+    <article class="card graph">
+      <div class="card-head">
+        <div class="badge-icon">图</div>
+        <div>
+          <h2 class="card-title">集合论与图论 · 图论入门与复习</h2>
+          <div class="card-sub">单元 6–14 · 70 节讲义 · 33 道指定作业 · 22 组分步图</div>
+        </div>
+      </div>
+      <p class="card-desc">零基础助教精修版：拆解每一步证明与构造逻辑，覆盖基本概念、连通性、欧拉/哈密顿、树、矩阵、平面图、着色、匹配与图算法。</p>
+      <div class="prog-box">
+        <div class="prog-meta">
+          <span>已掌握 <strong id="graphDone">0 / 70</strong> 节</span>
+          <span class="retry-pill" id="graphRetry">再练 0</span>
+        </div>
+        <div class="bar-track"><div class="bar-fill" id="graphBar"></div></div>
+      </div>
+      <div class="cta-row">
+        <a class="btn-main" href="./graph/index.html">进入图论复习笔记 →</a>
+        <a class="btn-pdf" href="./graph/review.pdf" download="图论入门与复习-2026秋.pdf">下载全书 PDF ↓</a>
+      </div>
+      <div class="links">
+        <a href="./graph/index.html#tools">数学先修与起手式</a>
+        <a href="./graph/index.html#hw7">33 道指定作业</a>
+        <a href="./graph/index.html#petersen">彼得森图专题</a>
+        <a href="./graph/index.html#memo">六轮自查与易错点</a>
+        <a href="./graph/index.html#mock">45 分钟合卷自测</a>
+      </div>
+    </article>
+  </section>
+
+  <section class="panel">
+    <h2>两门课公共图算法 · 一站联动复习</h2>
+    <p class="sub">数算 A 第 7 章与图论第 14 单元共享四大核心图算法。合在一起复习一次，同时兼顾数算表格手算与图论证明题。</p>
+    <div class="overlap-grid">
+      <div class="overlap-item">
+        <strong>BFS / DFS 与强连通</strong>
+        <div class="overlap-links">
+          <a class="d" href="./final/index.html#visit">数算手算 →</a>
+          <a class="g" href="./graph/index.html#flow">图论原理 →</a>
+        </div>
+      </div>
+      <div class="overlap-item">
+        <strong>最小生成树（Prim / Kruskal）</strong>
+        <div class="overlap-links">
+          <a class="d" href="./final/index.html#mst">数算手算 →</a>
+          <a class="g" href="./graph/index.html#mst">图论割性质 →</a>
+        </div>
+      </div>
+      <div class="overlap-item">
+        <strong>最短路（Dijkstra / Floyd）</strong>
+        <div class="overlap-links">
+          <a class="d" href="./final/index.html#dij">数算松弛表 →</a>
+          <a class="g" href="./graph/index.html#mst">图论对比 →</a>
+        </div>
+      </div>
+      <div class="overlap-item">
+        <strong>关键路径 / 拓扑与矩阵</strong>
+        <div class="overlap-links">
+          <a class="d" href="./final/index.html#graph">数算存储 →</a>
+          <a class="g" href="./graph/index.html#pert">图论 PERT →</a>
+        </div>
       </div>
     </div>
+  </section>
 
-    <nav class="nav-tabs" role="tablist">
-      <a href="./final/index.html" style="align-self:center;white-space:nowrap;background:var(--pku);color:white;border-radius:7px;padding:6px 13px;font-size:14px;font-weight:650;text-decoration:none">期末笔试笔记 →</a>
-      <a href="./graph/index.html" style="align-self:center;white-space:nowrap;background:#05665e;color:white;border-radius:7px;padding:6px 13px;font-size:14px;font-weight:650;text-decoration:none">图论笔记 →</a>
-      <button class="nav-tab active" data-tab="plan">复习计划</button>
-      <button class="nav-tab" data-tab="concepts">知识讲义</button>
-      <button class="nav-tab" data-tab="recall">算法默写</button>
-      <button class="nav-tab" data-tab="problems">分层题库</button>
-      <button class="nav-tab" data-tab="mock">限时模考</button>
-    </nav>
-  </header>
-
-  <main class="container">
-    <!-- TAB 1: PLAN & DASHBOARD -->
-    <section class="tab-panel active" id="tab-plan">
-      <div class="cover"><small>12 月 16 日　 /　 C++17　 /　 闭卷训练</small><h1>保 3 争 4，先独立写完一题。</h1>
-        <button class="btn" id="goRead">先看考点，再做例题 →</button> <button class="btn" id="goRetry">复习卡壳题</button>
-      </div>
-      <div class="stats-grid" id="statsGrid"></div>
-
-      <details class="protocol-card"><summary>闭卷手写训练法　·　3 个步骤</summary>
-        <div class="protocol-head">
-          <span class="badge badge-pku">戒 AI Coding 三步训练法</span>
-          <span class="protocol-tip">痛点对策：看得懂思路，但脱 AI 手写易卡壳 / 忘 STL / 错边界</span>
-        </div>
-        <div class="protocol-steps">
-          <div class="protocol-step">
-            <div class="step-num">01</div>
-            <div>
-              <strong>物理断 AI + 3 分钟注释</strong>
-              <p>关闭 IDE 自动补全；写前在文件顶写清 4 行：① 数据范围（<code>long long</code>/快读）② 选用 STL ③ 核心步骤 ④ 输入输出坑。</p>
-            </div>
-          </div>
-          <div class="protocol-step">
-            <div class="step-num">02</div>
-            <div>
-              <strong>15 分钟红线 + 合窗盲打</strong>
-              <p>点开题目右侧内置的 <strong>15 分钟红线计时器</strong>；卡壳超 15 分钟再点「查看思路」，看懂后<strong>关掉思路隔 10 分钟从空白文件重敲</strong>。</p>
-            </div>
-          </div>
-          <div class="protocol-step">
-            <div class="step-num">03</div>
-            <div>
-              <strong>红灯卡壳本 + 次日盲默</strong>
-              <p>卡壳题标为 🟡「需二刷」并记下写错的那 1 行；次日开工前用「知识点 → 🙈 遮住关键行」功能盲默 15 分钟。</p>
-            </div>
-          </div>
-        </div>
-      </details>
-      <div id="days" class="study-nav"></div>
-      <div class="schedule-list" id="scheduleList"></div>
-
-      <div class="pitfalls-card">
-        <h3>⚠️ 考前必查 · 6 个常见失分点</h3>
-        <div class="pitfalls-grid">
-          <div class="pitfall-item"><strong>1. 爆 int</strong><span>所有数对计数、逆序对、边权和、连通块点对一律 <code>long long</code>，乘法写 <code>1LL * a * b</code>。</span></div>
-          <div class="pitfall-item"><strong>2. 多组数据忘清空</strong><span>每次 <code>while(T--)</code> 开始前，邻接表 <code>g[i].clear()</code>、入度、并查集 <code>fa/sz</code>、答案全部重置。</span></div>
-          <div class="pitfall-item"><strong>3. 小根堆别写反</strong><span><code>priority_queue&lt;int, vector&lt;int&gt;, greater&lt;int&gt;&gt;</code> 是小根堆；<code>sort</code> 中 <code>greater</code> 是降序，两者相反！</span></div>
-          <div class="pitfall-item"><strong>4. cin 混 getline</strong><span><code>cin &gt;&gt; n</code> 后接 <code>getline</code> 必须先 <code>cin.ignore()</code> 吃换行；不定长整数行用 <code>getline + stringstream</code>。</span></div>
-          <div class="pitfall-item"><strong>5. 格式逐字核对</strong><span><code>v1 v3</code>（拓扑排序）、<code>2N-1</code> 幻方、<code>No duplicates.</code> 句号（方便记忆的电话号码）、<code>Case 1:</code>（宗教信仰）、<code>YES/NO</code> 大小写。</span></div>
-          <div class="pitfall-item"><strong>6. 大数据 IO 超时</strong><span>只要 <code>n &gt;= 10^5</code>，开头必写 <code>ios::sync_with_stdio(false); cin.tie(nullptr);</code>，用 <code>'\n'</code> 替代 <code>endl</code>。</span></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 2: CONCEPTS -->
-    <section class="tab-panel" id="tab-concepts">
-      <div class="study-nav"><button id="overviewMode">考点总览</button><button id="readMode">理论与例题</button><button id="quickMode">速查 · 实验室 · 盲默</button></div>
-      <article class="concept-main notes" id="overview"></article>
-      <div id="reader" class="concepts-layout" hidden></div>
-      <div class="concepts-layout">
-        <aside class="concept-sidebar" id="conceptSidebar"></aside>
-        <article class="concept-main" id="conceptMain"></article>
-      </div>
-    </section>
-
-    <section class="tab-panel" id="tab-recall">
-      <nav class="study-nav" id="recallModes" aria-label="算法训练模式">
-        <button data-mode="learn">练习编写</button>
-        <button data-mode="test">闭卷默写</button>
-        <button data-mode="sheet">一页汇总</button>
-      </nav>
-      <div id="recallSheet" hidden></div>
-      <div class="study-nav" id="recallBar"></div>
-      <div class="concepts-layout">
-        <aside class="concept-sidebar" id="recallList"></aside>
-        <article class="concept-main" id="recallEditor"></article>
-      </div>
-    </section>
-
-    <!-- TAB 3: 45 PROBLEMS -->
-    <section class="tab-panel" id="tab-problems">
-      <div class="study-nav"><h2>分层题库</h2><span id="resultCount"></span><button id="resetFilters">清空筛选</button></div>
-      <div class="filter-bar">
-        <div class="filter-group" id="tierFilters">
-          <button class="chip active" data-tier="ALL">全部 (45)</button>
-          <button class="chip chip-p0" data-tier="P0">P0 必刷 (14)</button>
-          <button class="chip chip-p1" data-tier="P1">P1 保分 (17)</button>
-          <button class="chip chip-p2" data-tier="P2">P2 冲4 (8)</button>
-          <button class="chip chip-p3" data-tier="P3">P3 放过 (6)</button>
-        </div>
-        <div class="filter-controls">
-          <select id="filterSource">
-            <option value="ALL">全部来源</option>
-            <option value="作业题">本学期作业 (25)</option>
-            <option value="练习题">独立往年真题 (20)</option>
-            <option value="SUBMIT">待补交 Ch8 作业 (3)</option>
-          </select>
-          <select id="filterStatus">
-            <option value="ALL">全部状态</option>
-            <option value="todo">⬜ 未开始</option>
-            <option value="stuck">🟡 卡壳需二刷</option>
-            <option value="ac">✅ 已独立 AC</option>
-          </select>
-          <select id="filterModule">
-            <option value="ALL">全部知识模块</option>
-          </select>
-          <input type="search" id="searchInput" placeholder="搜索题名 / 题号 / 考点..." />
-        </div>
-      </div>
-
-      <div class="table-wrap">
-        <table class="prob-table">
-          <thead>
-            <tr>
-              <th style="width:92px;">状态</th>
-              <th style="width:74px;">分层</th>
-              <th>题目 & 来源</th>
-              <th>核心考点</th>
-              <th style="width:110px;">建议时段</th>
-              <th style="width:140px;">操作</th>
-            </tr>
-          </thead>
-          <tbody id="problemTableBody"></tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- TAB 4: MOCK EXAM -->
-    <section class="tab-panel" id="tab-mock">
-      <div class="mock-header-card">
-        <div>
-          <h2>限时模考　/　120 分钟</h2>
-          <p class="muted">考场节奏建议：前 10 分钟通读 5 题认领「签到 + 作业 + 往年」→ 60 分钟稳拿 3 题 → 剩余 50 分钟冲第 4 题，单题 Debug 超 25 分钟果断换题！</p>
-        </div>
-        <div class="mock-timer-box">
-          <div class="mock-clock" id="mockClock">02:00:00</div>
-          <div class="mock-timer-actions">
-            <button class="btn btn-primary" id="btnMockStart">开始计时</button>
-            <button class="btn" id="btnMockPause">暂停</button>
-            <button class="btn" id="btnMockReset">重置</button>
-          </div>
-          <label class="exam-lock-toggle">
-            <input type="checkbox" id="chkExamStrict" checked />
-            <span>严考模式（点开题目自动隐藏思路/标签）</span>
-          </label>
-        </div>
-      </div>
-
-      <div class="mock-presets" id="mockPresets"></div>
-      <div class="mock-paper" id="mockPaper"></div>
-    </section>
-  </main>
-
-  <!-- SLIDE-OVER PROBLEM DRAWER -->
-  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
-  <aside class="drawer" id="problemDrawer" aria-hidden="true">
-    <div class="drawer-head">
+  <section class="panel">
+    <div class="tools-bar">
       <div>
-        <div class="drawer-badges" id="drawerBadges"></div>
-        <h2 class="drawer-title" id="drawerTitle">题目详情</h2>
+        <h2>跨设备同步学习进度</h2>
+        <p class="sub" style="margin:0">一键导出/恢复两门课的「已掌握」与「再练」标记（JSON 文件），换电脑或 iPad 接着刷。</p>
       </div>
-      <button class="icon-btn" id="btnCloseDrawer" title="关闭 (ESC)">✕</button>
-    </div>
-
-    <div class="drawer-toolbar">
-      <div class="status-segmented" id="drawerStatusBtns">
-        <button data-status="todo">⬜ 未做</button>
-        <button data-status="stuck">🟡 卡壳需二刷</button>
-        <button data-status="ac">✅ 独立 AC</button>
-      </div>
-      <div class="redline-timer" id="redlineBox">
-        <span class="redline-label">15m 红线</span>
-        <strong id="redlineClock">00:00</strong>
-        <button class="mini-btn" id="btnRedlineToggle">开始</button>
-        <button class="mini-btn" id="btnRedlineReset">重置</button>
+      <div class="tools-actions">
+        <button id="btnExport">导出两科进度 JSON</button>
+        <button id="btnImport">导入进度 JSON</button>
+        <input type="file" id="fileImport" accept=".json" hidden>
       </div>
     </div>
+  </section>
 
-    <div class="drawer-body" id="drawerBody"></div>
-  </aside>
+  <div class="archive">
+    <span>历史归档：数算 A 机考复习工作台（12 月 16 日已结束 · 45 题分层题库 / 算法默写 / 模考计时）</span>
+    <a href="./coding.html">打开机考归档页 ↗</a>
+  </div>
+</main>
 
-  <div class="toast" id="toast" hidden></div>
+<div class="toast" id="toast" hidden></div>
 
-  <script src="data/problems.js"></script>
-  <script src="data/concepts.js"></script>
-  <script src="data/lectures.js"></script>
-  <script src="data/exam.js"></script>
-  <script src="app.js"></script>
-  <script src="study.js"></script>
-  <script src="data/recall.js"></script>
-  <script src="data/recall-guide.js"></script>
-  <script src="recall.js?v=2"></script>
+<script>
+const DSA_KEY='dsa-final-2026-v1', GRAPH_KEY='graph-2026-v1', HUB_THEME='hub-2026-dark';
+const readStore=k=>{try{return JSON.parse(localStorage.getItem(k))||{marks:{}}}catch{return {marks:{}}}};
+const countState=(s,v)=>Object.values(s.marks||{}).filter(x=>x===v).length;
+
+function renderStats(){
+  const dsa=readStore(DSA_KEY), gr=readStore(GRAPH_KEY);
+  const dDone=countState(dsa,'done'), dRetry=countState(dsa,'retry');
+  const gDone=countState(gr,'done'), gRetry=countState(gr,'retry');
+  document.getElementById('dsaDone').textContent=`${dDone} / 52`;
+  document.getElementById('dsaRetry').textContent=`再练 ${dRetry}`;
+  document.getElementById('dsaBar').style.width=`${Math.min(100,dDone/52*100)}%`;
+  document.getElementById('graphDone').textContent=`${gDone} / 70`;
+  document.getElementById('graphRetry').textContent=`再练 ${gRetry}`;
+  document.getElementById('graphBar').style.width=`${Math.min(100,gDone/70*100)}%`;
+  document.getElementById('totalDone').textContent=`${dDone+gDone} / 122 节`;
+  document.getElementById('totalRetry').textContent=`${dRetry+gRetry} 节`;
+}
+
+let dark=false;
+try{
+  const saved=localStorage.getItem(HUB_THEME);
+  dark=saved!==null?saved==='1':Boolean(readStore(GRAPH_KEY).dark||readStore(DSA_KEY).dark);
+}catch{}
+function applyTheme(){
+  document.documentElement.classList.toggle('dark',dark);
+  document.getElementById('btnTheme').textContent=dark?'浅色':'深色';
+}
+document.getElementById('btnTheme').onclick=()=>{
+  dark=!dark;
+  applyTheme();
+  try{localStorage.setItem(HUB_THEME,dark?'1':'0')}catch{}
+};
+applyTheme();
+renderStats();
+window.addEventListener('storage',renderStats);
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;t.hidden=false;
+  clearTimeout(showToast._id);
+  showToast._id=setTimeout(()=>t.hidden=true,2400);
+}
+
+document.getElementById('btnExport').onclick=()=>{
+  const payload={exportedAt:new Date().toISOString(),[DSA_KEY]:readStore(DSA_KEY),[GRAPH_KEY]:readStore(GRAPH_KEY)};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='pku-2026-finals-progress.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  showToast('已导出两门课复习进度');
+};
+
+const fileInput=document.getElementById('fileImport');
+document.getElementById('btnImport').onclick=()=>fileInput.click();
+fileInput.onchange=async e=>{
+  const file=e.target.files?.[0];
+  if(!file)return;
+  try{
+    const data=JSON.parse(await file.text());
+    let imported=0;
+    if(data[DSA_KEY]?.marks){localStorage.setItem(DSA_KEY,JSON.stringify(data[DSA_KEY]));imported++;}
+    if(data[GRAPH_KEY]?.marks){localStorage.setItem(GRAPH_KEY,JSON.stringify(data[GRAPH_KEY]));imported++;}
+    if(!imported)throw new Error('empty');
+    renderStats();
+    showToast('复习进度导入成功');
+  }catch{
+    showToast('文件格式不匹配，请选择导出的 JSON');
+  }finally{
+    fileInput.value='';
+  }
+};
+</script>
 </body>
 </html>

@@ -16,14 +16,18 @@ button{cursor:pointer;border:1px solid var(--line);background:var(--paper);borde
 button:hover{border-color:var(--red)}
 button:disabled{opacity:.42;cursor:default}
 button:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid var(--green);outline-offset:3px}
-header{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
+header{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--paper) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+#readbar{position:absolute;left:0;bottom:0;height:2px;width:0;background:linear-gradient(90deg,var(--red),var(--green));transition:width .12s ease-out;pointer-events:none}
 .bar,#tabs,.layout{max-width:1216px;margin:auto;padding:0 28px}
 .bar,.brand,#tabs,#tabs a,.begin,.ends,.mark,.record>div,.tagline,form,.options,#sideHead,.step,.stepbtn{display:flex;align-items:center}
 .bar{gap:10px;height:62px}
 .brand{font-weight:750;font-size:18px;gap:10px;margin-right:auto;white-space:nowrap}
 .brand b{background:#941923;color:white;display:grid;place-items:center;width:34px;height:34px;border-radius:9px;font-size:20px}
 .brand em{border-left:1px solid var(--line);padding-left:12px;font-size:15px;font-style:normal;font-weight:550;color:var(--light)}
-.old{color:var(--red);font-size:14px;margin-left:8px}
+.old{color:var(--red);font-size:13px;padding:4px 9px;border-radius:7px;background:var(--tint);font-weight:600;white-space:nowrap}
+.old:hover{background:var(--red);color:#fff}
+.old.hub{background:transparent;border:1px solid var(--line);color:var(--light);font-weight:500}
+.old.hub:hover{border-color:var(--red);color:var(--red);background:var(--tint)}
 #search{background:var(--page);min-width:123px;text-align:left;color:var(--light)}
 kbd{padding:0 6px;background:var(--paper);border:1px solid var(--line);border-radius:4px;float:right}
 #tabs{gap:clamp(12px,2.5vw,42px);overflow-x:auto;scrollbar-width:none}
@@ -45,7 +49,10 @@ progress{display:block;width:100%;height:6px;border-radius:8px;border:none;margi
 progress::-webkit-progress-bar{background:var(--line)}
 progress::-webkit-progress-value{background:var(--green)}
 .record>div,.options{gap:8px}
+.record>div+div{margin-top:8px}
 .record button,.options button{flex:1}
+.record button.subtle{background:var(--page);font-size:13px;color:var(--light)}
+.record button.subtle:hover{color:var(--red);background:var(--paper)}
 .sidetip{font-size:12px;margin:12px 6px;color:var(--light)}
 .mobile{display:none}
 main{min-width:0;padding-bottom:80px}
@@ -57,7 +64,7 @@ section,.intro{background:var(--paper);border:1px solid var(--line);border-radiu
 .eyebrow{font-size:13px;color:var(--red);font-weight:bold;letter-spacing:1.4px}
 h1{font:700 clamp(30px,3.2vw,44px)/1.4 var(--serif);letter-spacing:.5px;margin:8px 0}
 .intro p{font-size:16px;color:var(--light);margin:4px 0 0}
-.begin{gap:24px;margin-top:23px;color:var(--red);font-size:15px;font-weight:600}
+.begin{gap:16px 22px;flex-wrap:wrap;margin-top:23px;color:var(--red);font-size:15px;font-weight:600}
 .solid,.solid:hover{background:#941923;border-radius:8px;color:white;padding:8px 18px}
 .solid:hover{background:#730d15}
 section{scroll-margin-top:calc(var(--top) + 14px);overflow-wrap:anywhere}
@@ -156,7 +163,8 @@ td,th{max-width:250px;padding:9px 11px}
 @media(max-width:540px){
 .bar,.layout,#tabs{padding-inline:11px}
 .bar button{padding:5px 7px}
-.old{font-size:12px;margin-left:2px}
+.old{font-size:12px;padding:4px 7px}
+.old.hub{display:none}
 section,.intro{border-radius:12px;margin-bottom:12px;padding:22px 16px}
 .hero{padding:26px 17px}
 .hero p{font-size:14px;max-width:72%}
@@ -181,12 +189,12 @@ pre{padding:12px 10px;font-size:14px}
 .plot svg{min-width:min(100%,260px)}
 [data-demo=btree] .plot svg{min-width:390px}
 }
-@media(max-width:365px){.brand b,.titleart{display:none}.hero p{max-width:100%}}
+@media(max-width:365px){.brand b,.titleart{display:none}.hero p{max-width:100%}.bar{gap:4px}.bar button{padding:4px 5px;font-size:12px}.old{padding:3px 5px;font-size:11px}}
 @media print{
 @page{size:A4;margin:15mm 14mm}
 :root,:root.dark{--paper:white;--page:white;--ink:#181818;--line:#bbb;--red:#81141c;--green:#154637;--light:#555;--mint:#f1f6f2;--code:#f4f4f4;color-scheme:light}
 body{background:white;font-size:10.5pt;line-height:1.57}
-header,aside,.ends,.begin,.mark,.demo,.tagline a,#up,.titleart,dialog,summary:after{display:none!important}
+header,aside,.ends,.begin,.mark,.demo,.tagline a,#up,.titleart,dialog,summary:after,#readbar{display:none!important}
 .layout,main{display:block;padding:0;margin:0}
 section,.intro{box-shadow:none;border-radius:0;border:0;padding:0;margin-bottom:16pt}
 section+section{padding-top:12pt;border-top:1px solid #ccc}
@@ -211,13 +219,15 @@ body.all article+article{break-before:page}
  <a class="brand" href="#map"><b>算</b>数算 A <em>期末笔试</em></a>
  <button id="catalog" class="mobile">目录</button>
  <button id="search">搜索 <kbd>/</kbd></button><button id="mode">深色</button><button id="print">打印</button>
- <a class="old" href="https://lh314-pku.github.io/pku-dsa-2026-review/index.html">机考站 ↗</a></div>
- <nav id="tabs" aria-label="章节"><a data-ch="start" href="#map">导读</a><a data-ch="07" href="#graph"><small>07</small>图</a><a data-ch="08" href="#cost"><small>08</small>内排序</a><a data-ch="09" href="#run"><small>09</small>外排序</a><a data-ch="10" href="#asl"><small>10</small>检索</a><a data-ch="11" href="#index"><small>11</small>索引</a><a data-ch="12" href="#matrix"><small>12</small>高级结构</a><a data-ch="paper" href="#past1">往年卷</a><a data-ch="replay" href="#listen">回放</a><a data-ch="recap" href="#sprint">速查</a></nav></header>
+ <a class="old hub" href="https://lh314-pku.github.io/pku-dsa-2026-review/index.html">首页</a>
+ <a class="old" href="https://lh314-pku.github.io/pku-dsa-2026-review/graph/index.html">图论笔记 ↗</a></div>
+ <nav id="tabs" aria-label="章节"><a data-ch="start" href="#map">导读</a><a data-ch="07" href="#graph"><small>07</small>图</a><a data-ch="08" href="#cost"><small>08</small>内排序</a><a data-ch="09" href="#run"><small>09</small>外排序</a><a data-ch="10" href="#asl"><small>10</small>检索</a><a data-ch="11" href="#index"><small>11</small>索引</a><a data-ch="12" href="#matrix"><small>12</small>高级结构</a><a data-ch="paper" href="#past1">往年卷</a><a data-ch="replay" href="#listen">回放</a><a data-ch="recap" href="#sprint">速查</a></nav><div id="readbar"></div></header>
 <div class="layout">
  <aside id="side"><div id="sideHead"><strong>本章目录</strong><button class="mobile" id="closeSide">收起</button></div>
  <nav id="contents" aria-label="本章目录"></nav><div class="record"><span id="progress"></span><progress value="0" max="52"></progress>
- <div><button id="again">再练清单</button><button id="star">全部重点</button></div></div>
- <div class="sidetip">进度仅保存在此浏览器</div></aside>
+ <div><button id="again">再练清单</button><button id="star">全部重点</button></div>
+ <div><button id="randomQuiz" class="subtle">随机抽题</button><button id="toggleAllQuiz" class="subtle">展开本章解析</button></div></div>
+ <div class="sidetip">进度保存在此浏览器 · 首页可一键备份</div></aside>
  <main><article data-ch="start" data-name="从零开始">
   <div class="intro hero"><div class="titleart"><svg viewBox="0 0 310 210" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
 <defs><pattern id="dot" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="4" cy="4" r="1.2" fill="currentColor" opacity=".13"/></pattern></defs>
@@ -3560,7 +3570,8 @@ function showMarks(){
    if(badge)badge.textContent=now==='retry'?'↺':now==='done'?'✓':''
  }
  const done=lessons.filter(s=>state.marks[s.id]==='done').length
- one('#progress').textContent=`全书已掌握　${done} / ${lessons.length} 节`
+ const chDone=visible.filter(s=>state.marks[s.id]==='done').length
+ one('#progress').textContent=`全书 ${done}/${lessons.length} 节 · 本章 ${chDone}/${visible.length}`
  one('progress').value=done
  one('#again').textContent='再练 '+lessons.filter(s=>state.marks[s.id]==='retry').length
 }
@@ -3572,6 +3583,19 @@ function track(){
    toc.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+anchor.id))
  }
  one('#up').hidden=scrollY<400
+ const bar=one('#readbar')
+ if(bar){
+   const max=document.documentElement.scrollHeight-innerHeight
+   bar.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%'
+ }
+}
+function syncToggleQuiz(){
+ const btn=one('#toggleAllQuiz')
+ if(!btn||!article)return
+ const qs=[...article.querySelectorAll('.quiz')]
+ btn.disabled=!qs.length
+ const allOpen=qs.length>0&&qs.every(q=>q.open)
+ btn.textContent=allOpen?'收起本章解析':'展开本章解析'
 }
 function render(){
  const s=pick(location.hash.slice(1))||lessons[0]
@@ -3594,6 +3618,7 @@ function render(){
  document.title=article.dataset.name+' · 数算 A 期末复习'
  one('#up').href='#'+visible[0].id
  showMarks()
+ syncToggleQuiz()
  if(s===visible[0]) window.scrollTo(0,0)
  else s.scrollIntoView({block:'start'})
  track()
@@ -3659,6 +3684,26 @@ function openList(type=''){
 one('#search').onclick=()=>openList()
 one('#again').onclick=()=>openList('retry')
 one('#star').onclick=()=>openList('star')
+one('#toggleAllQuiz')?.addEventListener('click',()=>{
+ if(!article)return
+ const qs=[...article.querySelectorAll('.quiz')]
+ const open=!qs.every(q=>q.open)
+ qs.forEach(q=>q.open=open)
+ syncToggleQuiz()
+})
+one('#randomQuiz')?.addEventListener('click',()=>{
+ const allQ=all('.quiz')
+ if(!allQ.length)return
+ const pool=allQ.filter(q=>state.marks[q.closest('section')?.id]!=='done')
+ const list=pool.length?pool:allQ
+ const picked=list[Math.floor(Math.random()*list.length)]
+ picked.open=false
+ const targetId=picked.closest('section').id
+ location.hash=targetId
+ render()
+ setTimeout(()=>picked.scrollIntoView({block:'center',behavior:'smooth'}),40)
+})
+document.addEventListener('toggle',e=>{if(e.target.matches?.('.quiz'))syncToggleQuiz()},true)
 term.oninput=list
 term.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter')out.querySelector('a')?.click()}
 addEventListener('keydown',e=>{

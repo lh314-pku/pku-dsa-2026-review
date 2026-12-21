@@ -24,7 +24,8 @@ function showMarks(){
    if(badge)badge.textContent=now==='retry'?'↺':now==='done'?'✓':''
  }
  const done=lessons.filter(s=>state.marks[s.id]==='done').length
- one('#progress').textContent=`全书已掌握　${done} / ${lessons.length} 节`
+ const chDone=visible.filter(s=>state.marks[s.id]==='done').length
+ one('#progress').textContent=`全书 ${done}/${lessons.length} 节 · 本章 ${chDone}/${visible.length}`
  one('progress').value=done
  one('#again').textContent='再练 '+lessons.filter(s=>state.marks[s.id]==='retry').length
 }
@@ -36,6 +37,19 @@ function track(){
    toc.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+anchor.id))
  }
  one('#up').hidden=scrollY<400
+ const bar=one('#readbar')
+ if(bar){
+   const max=document.documentElement.scrollHeight-innerHeight
+   bar.style.width=(max>0?Math.min(100,Math.max(0,scrollY/max*100)):0)+'%'
+ }
+}
+function syncToggleQuiz(){
+ const btn=one('#toggleAllQuiz')
+ if(!btn||!article)return
+ const qs=[...article.querySelectorAll('.quiz')]
+ btn.disabled=!qs.length
+ const allOpen=qs.length>0&&qs.every(q=>q.open)
+ btn.textContent=allOpen?'收起本章解析':'展开本章解析'
 }
 function render(){
  const target=document.getElementById(location.hash.slice(1))
@@ -60,6 +74,7 @@ function render(){
  document.title=article.dataset.name+' · 图论入门与复习'
  one('#up').href='#'+visible[0].id
  showMarks()
+ syncToggleQuiz()
  if(quiz)quiz.scrollIntoView({block:'start'})
  else if(s===visible[0]) window.scrollTo(0,0)
  else s.scrollIntoView({block:'start'})
@@ -136,6 +151,26 @@ function openList(type=''){
 one('#search').onclick=()=>openList()
 one('#again').onclick=()=>openList('retry')
 one('#star').onclick=()=>openList('star')
+one('#toggleAllQuiz')?.addEventListener('click',()=>{
+ if(!article)return
+ const qs=[...article.querySelectorAll('.quiz')]
+ const open=!qs.every(q=>q.open)
+ qs.forEach(q=>q.open=open)
+ syncToggleQuiz()
+})
+one('#randomQuiz')?.addEventListener('click',()=>{
+ const allQ=all('.quiz')
+ if(!allQ.length)return
+ const pool=allQ.filter(q=>state.marks[q.closest('section')?.id]!=='done')
+ const list=pool.length?pool:allQ
+ const picked=list[Math.floor(Math.random()*list.length)]
+ picked.open=false
+ const targetId=picked.id||picked.closest('section').id
+ location.hash=targetId
+ render()
+ setTimeout(()=>picked.scrollIntoView({block:'center',behavior:'smooth'}),40)
+})
+document.addEventListener('toggle',e=>{if(e.target.matches?.('.quiz'))syncToggleQuiz()},true)
 term.oninput=list
 term.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter')out.querySelector('a')?.click()}
 addEventListener('keydown',e=>{
