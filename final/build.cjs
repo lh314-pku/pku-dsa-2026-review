@@ -39,7 +39,7 @@ const badge={'★':'★ 重点','基':'基础','补':'补充','读':'导读','�
 function page(c,i){
  let intro=i===0?`<div class="titleart">${read('cover.svg')}</div><div class="eyebrow">2026 秋　/　数据结构与算法 A</div>
  <h1>期末复习笔记</h1><p>从零开始学第 7–12 章，跟着例题走完每一步。</p>
- <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#years">做往年卷 ↗</a><a href="review.pdf" download="数算A-2026秋-期末复习笔记.pdf">下载 PDF ↓</a></div>`:
+ <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#focus">课堂重点与练习</a><a href="#years">做往年卷 ↗</a><a href="review.pdf" download="数算A-2026秋-期末复习笔记.pdf">旧版 PDF ↓</a></div>`:
  `<div class="eyebrow">${i<=6?'CHAPTER　'+c.id:i===7?'PRACTICE　/　40':i===8?'LECTURES　/　2026':'REVIEW　/　06'}</div><h1>${c.title}</h1><p>${c.desc}</p>`
  return `<article data-ch="${c.id}" data-name="${c.title}">
   <div class="intro ${i===0?'hero':''}">${intro}</div>
@@ -77,10 +77,10 @@ const output=`<!doctype html>
  <input id="term" type="search" autocomplete="off" placeholder="试试「墓碑」「分裂」「中转」" aria-label="搜索笔记">
  <div id="results"></div></dialog>
 <dialog id="printing"><form method="dialog"><strong>打印或另存 PDF</strong><button>关闭</button></form>
- <p>打印时会自动展开答案。选择打印范围后，在系统对话框中选择打印机或另存为 PDF。也可以<a style="color:var(--red)" href="review.pdf" download="数算A-2026秋-期末复习笔记.pdf">下载排好版的全书</a>。</p>
+ <p>打印时会自动展开答案。选择打印范围后，在系统对话框中选择打印机或另存为 PDF。也可以<a style="color:var(--red)" href="review.pdf" download="数算A-2026秋-期末复习笔记.pdf">下载扩写前的 58 节版 PDF</a>。</p>
  <div class="options"><button id="current">本章</button><button id="entire">全书</button></div></dialog>
 <a id="up" href="#map" aria-label="回到本章开头">↑</a>
-<script>${read('labs.js')}\n${read('book.js')}</script>
+<script>${read('labs.js')}\n${read('guides.js')}\n${read('book.js')}</script>
 </body></html>`.replaceAll('href="../','href="https://lh314-pku.github.io/pku-dsa-2026-review/')
 const ids=Array.from(output.matchAll(/ id="([^"]+)"/g),m=>m[1])
 if (ids.length!==new Set(ids).size) throw Error('duplicate id')

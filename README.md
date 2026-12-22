@@ -14,9 +14,9 @@
 
 ## 北大数算 A · 2026 秋期末笔试（第 7–12 章）
 
-[在线阅读](https://lh314-pku.github.io/pku-dsa-2026-review/final/)　[全书 PDF](final/review.pdf)　[历年题型](https://lh314-pku.github.io/pku-dsa-2026-review/final/#years)　[外排序真题](https://lh314-pku.github.io/pku-dsa-2026-review/final/#extPast)　[合卷速查](https://lh314-pku.github.io/pku-dsa-2026-review/final/#sprint)
+[在线阅读](https://lh314-pku.github.io/pku-dsa-2026-review/final/)　[旧版 PDF（58 节）](final/review.pdf)　[历年题型](https://lh314-pku.github.io/pku-dsa-2026-review/final/#years)　[外排序真题](https://lh314-pku.github.io/pku-dsa-2026-review/final/#extPast)　[合卷速查](https://lh314-pku.github.io/pku-dsa-2026-review/final/#sprint)
 
-按 2026 秋考纲整理第 7–12 章（58 节讲义、2021 与 2022 两套卷共 35 题逐题讲解、5 道外排序变式、28 组交互演示与算法伪代码）。[外排序双面练习纸](final/external.pdf)正面留空，背面有分步解答。正文和构建文件在 `final/`，执行 `node final/build.cjs` 可重新生成自包含页面。
+按 2026 秋考纲整理第 7–12 章，共 88 节讲义、144 道自测和 44 组交互演示，自测含 2021 与 2022 两套卷的 35 题及 5 道外排序变式。[课堂重点与练习](final/#focus)按回放时间索引手算题，复习范围以正式考纲为准。[外排序双面练习纸](final/external.pdf)正面留空，背面有分步解答。正文和构建文件在 `final/`，执行 `node final/build.cjs` 可重新生成自包含页面。
 
 ## 历史归档 · 数算 A 机考复习工作台（12 月 16 日已结束）
 

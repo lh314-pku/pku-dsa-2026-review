@@ -35,6 +35,12 @@ function track(){
  if(anchor!==current){
    anchor=current
    toc.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+anchor.id))
+   const item=toc.querySelector('.active')
+   if(item && side.clientHeight){
+      const box=item.getBoundingClientRect(), bounds=side.getBoundingClientRect()
+      if(box.top<bounds.top || box.bottom>bounds.bottom)
+        side.scrollTop+=box.top-bounds.top-side.clientHeight/3
+   }
  }
  one('#up').hidden=scrollY<400
  const bar=one('#readbar')

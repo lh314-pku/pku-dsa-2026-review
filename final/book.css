@@ -116,6 +116,13 @@ dialog::backdrop{background:#18171666}
 .stepbtn button{padding:4px 10px}
 .plot{background:var(--code);padding:14px 10px;overflow:auto;text-align:center}
 .plot svg{max-width:100%;height:auto;vertical-align:middle}
+.labrow{color:var(--light);font-size:13px;margin:7px 0 2px}
+.blockrow,.pointers{display:flex;align-items:center;justify-content:center;gap:6px;min-width:max-content;margin:7px 0;font-size:14px}
+.blockrow strong{width:3.2em;text-align:left}
+.blockrow span,.pointers span,.pointers b{font:16px/1.6 Consolas,monospace;padding:3px 7px;border:1px solid var(--line);border-radius:5px;background:var(--paper)}
+.pointers .xlink,.pointers b{color:var(--green);background:var(--mint);border-color:var(--green)}
+[data-demo=plusMove] .plot svg{min-width:560px}
+[data-demo=innerBorrow] .plot svg{min-width:420px}
 .runview{display:grid;grid-template-columns:6em 1fr;gap:6px;align-items:center;max-width:415px;min-height:230px;margin:auto;font-size:15px}
 .runview b,.runview span{padding:5px 8px;background:var(--paper);border-radius:6px}
 .runview b{text-align:left;word-spacing:6px;white-space:pre-wrap}
@@ -194,6 +201,9 @@ pre{padding:12px 10px;font-size:14px}
 .answer{padding:2px 12px}
 .step{font-size:14px;padding:10px}
 .stepbtn button{font-size:13px;padding:4px 8px}
+.step{gap:8px;flex-wrap:wrap}
+.blockrow,.pointers{gap:4px}
+.blockrow span,.pointers span,.pointers b{font-size:14px;padding:3px 4px}
 .cell b{min-width:29px;padding:4px 3px;font-size:14px}
 .plot:has(.cell:nth-child(9)){padding:10px 4px}
 .cells:has(.cell:nth-child(9)){gap:2px}
@@ -203,6 +213,11 @@ pre{padding:12px 10px;font-size:14px}
 [data-demo=btree] .plot svg{min-width:390px}
 }
 @media(max-width:365px){.brand b,.titleart{display:none}.hero p{max-width:100%}.bar{gap:4px}.bar button{padding:4px 5px;font-size:12px}.old{padding:3px 5px;font-size:11px}}
+@media(max-width:365px){
+ [data-demo=listLinks] .plot{padding-inline:3px}
+ .pointers{font-size:12px;gap:2px}
+ .pointers span,.pointers b{font-size:12px;padding:3px}
+}
 @media print{
 @page{size:A4;margin:15mm 14mm}
 :root,:root.dark{--paper:white;--page:white;--ink:#181818;--line:#bbb;--red:#81141c;--green:#154637;--light:#555;--mint:#f1f6f2;--code:#f4f4f4;color-scheme:light}
@@ -220,6 +235,7 @@ td,th,table,pre,summary,.answer,blockquote,.intro p{font-size:9pt;line-height:1.
 td,th{padding:4px 5px;min-width:0;overflow-wrap:anywhere}
 pre{white-space:pre-wrap;padding:8px;overflow-wrap:anywhere}
 tr,pre,blockquote{break-inside:avoid}
+#sums,#rbWalk h3:nth-of-type(2),#design .quiz:last-child{break-before:page}
 #map th:first-child{width:14%}
 .quiz{border:0;margin-top:9pt}
 summary{padding:5px 0;border-top:1px solid #ccc}

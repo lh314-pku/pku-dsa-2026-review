@@ -129,23 +129,24 @@ main{flex:1;padding:30px 0 56px}
         <div class="badge-icon">算</div>
         <div>
           <h2 class="card-title">数算 A · 期末笔试（第 7–12 章）</h2>
-          <div class="card-sub">58 节讲义 · 两套卷逐题解 · 28 组交互演示</div>
+          <div class="card-sub">88 节讲义 · 144 道自测 · 44 组交互演示</div>
         </div>
       </div>
       <p class="card-desc">严格对齐 2026 秋笔试考纲，覆盖图、内排序、外排序、检索、索引与高级数据结构，按步手推每个算法表格与复杂度。</p>
       <div class="prog-box">
         <div class="prog-meta">
-          <span>已掌握 <strong id="dsaDone">0 / 58</strong> 节</span>
+          <span>已掌握 <strong id="dsaDone">0 / 88</strong> 节</span>
           <span class="retry-pill" id="dsaRetry">再练 0</span>
         </div>
         <div class="bar-track"><div class="bar-fill" id="dsaBar"></div></div>
       </div>
       <div class="cta-row">
         <a class="btn-main" href="./final/index.html">进入数算笔试笔记 →</a>
-        <a class="btn-pdf" href="./final/review.pdf" download="数算A-2026秋-期末复习笔记.pdf">下载全书 PDF ↓</a>
+        <a class="btn-pdf" href="./final/review.pdf" download="数算A-2026秋-期末复习笔记.pdf">旧版 PDF（58 节）↓</a>
       </div>
       <div class="links">
         <a href="./final/index.html#map">考纲地图</a>
+        <a href="./final/index.html#focus">课堂重点与练习</a>
         <a href="./final/index.html#graph">第 7 章 图</a>
         <a href="./final/index.html#years">历年题型与两套卷</a>
         <a href="./final/index.html#extPast">外排序真题</a>
@@ -250,9 +251,9 @@ function renderStats(){
   const dsa=readStore(DSA_KEY), gr=readStore(GRAPH_KEY);
   const dDone=countState(dsa,'done'), dRetry=countState(dsa,'retry');
   const gDone=countState(gr,'done'), gRetry=countState(gr,'retry');
-  document.getElementById('dsaDone').textContent=`${dDone} / 58`;
+  document.getElementById('dsaDone').textContent=`${dDone} / 88`;
   document.getElementById('dsaRetry').textContent=`再练 ${dRetry}`;
-  document.getElementById('dsaBar').style.width=`${Math.min(100,dDone/58*100)}%`;
+  document.getElementById('dsaBar').style.width=`${Math.min(100,dDone/88*100)}%`;
   document.getElementById('graphDone').textContent=`${gDone} / 70`;
   document.getElementById('graphRetry').textContent=`再练 ${gRetry}`;
   document.getElementById('graphBar').style.width=`${Math.min(100,gDone/70*100)}%`;

@@ -1,6 +1,6 @@
 // Each frame shows the state after the action in its caption.
 const labs = {}
-const cells=(arr,hot=[])=>'<div class="cells">'+arr.map((v,i)=>`<div class="cell ${hot.includes(i)?'hot':''}"><small>${i}</small><b>${v}</b></div>`).join('')+'</div>'
+const cells=(arr,hot=[],label=i=>i)=>'<div class="cells">'+arr.map((v,i)=>`<div class="cell ${hot.includes(i)?'hot':''}"><small>${label(i)}</small><b>${v}</b></div>`).join('')+'</div>'
 function series(key,title,rows){
   labs[key]={title,steps:rows.map(([a,h,text])=>[cells(a,h),text])}
 }
@@ -74,7 +74,7 @@ labs.graph={title:'BFS 首次发现的边',steps:[
 function drawTree(data){
  const edges=[],pts=[]
  let cursor=0,depth=0
- const isB=Array.isArray(data)&&String(data[0]).includes('[')
+ const isB=String(Array.isArray(data)?data[0]:data).startsWith('[')
  const dx=isB?120:63,dy=isB?57:62
  function walk(row,d){
     if(row==null){cursor++;return null}
