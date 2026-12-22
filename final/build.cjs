@@ -11,7 +11,7 @@ const chapters=[
  ['10','检索','检索','把一次查找走完，再计算所有情况的平均代价。'],
  ['11','索引','索引技术','把一个结点当作一整页，逐步画出关键码、指针和颜色的变化。'],
  ['12','高级结构','高级数据结构','从矩阵下标到树的旋转，先找出每一步必须保持的性质。'],
- ['paper','往年卷','2021–22 逐题复盘','17 道题，先独立做，再展开推导。题号对应原卷 PDF 第 2–5 页。'],
+ ['paper','往年卷','历年题型与题解','按卷面日期查考点。2021 和 2022 两卷逐题讲解，另有五道外排序变式。'],
  ['replay','回放','回放索引与课堂练习','按章节找到要回听的片段，再用一道小题检查是否掌握。'],
  ['recap','速查','合卷速查与计划','看题眼，回忆第一步。需要重学的地方可以直接跳回讲解。']
 ].map(([id,short,title,desc],i)=>{
@@ -39,8 +39,8 @@ const badge={'★':'★ 重点','基':'基础','补':'补充','读':'导读','�
 function page(c,i){
  let intro=i===0?`<div class="titleart">${read('cover.svg')}</div><div class="eyebrow">2026 秋　/　数据结构与算法 A</div>
  <h1>期末复习笔记</h1><p>从零开始学第 7–12 章，跟着例题走完每一步。</p>
- <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#past1">做往年卷 ↗</a><a href="review.pdf" download="数算A-2026秋-期末复习笔记.pdf">下载 PDF ↓</a></div>`:
- `<div class="eyebrow">${i<=6?'CHAPTER　'+c.id:i===7?'PRACTICE　/　17':i===8?'LECTURES　/　2026':'REVIEW　/　06'}</div><h1>${c.title}</h1><p>${c.desc}</p>`
+ <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#years">做往年卷 ↗</a><a href="review.pdf" download="数算A-2026秋-期末复习笔记.pdf">下载 PDF ↓</a></div>`:
+ `<div class="eyebrow">${i<=6?'CHAPTER　'+c.id:i===7?'PRACTICE　/　40':i===8?'LECTURES　/　2026':'REVIEW　/　06'}</div><h1>${c.title}</h1><p>${c.desc}</p>`
  return `<article data-ch="${c.id}" data-name="${c.title}">
   <div class="intro ${i===0?'hero':''}">${intro}</div>
   ${c.sections.map(s=>`<section id="${s.key}" data-kind="${s.type}" data-num="${s.num}">

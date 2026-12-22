@@ -362,6 +362,76 @@ trees('avlpaper','真题二·6 · AVL 连续插 2 再插 11',[
   [b12(p2,[['s','x1',1],['x1','a',1],['s','b',1],['a','t',1],['b','x2',1],['x2','t',1]],['sb','bx2','x2t'],{s:0,x1:1,b:1,a:2,x2:2,t:3},'单位边 BFS 逐层推进：O(n+m) 算出 d[t]=3'),'新图点数 n+q、边数 m+q，直接 BFS 即可 O(n+m) 求得精确最短距。']
  ]}
 }
+// 2022 paper. Preserve the identity of each run while its leading key changes.
+{
+ const input=[10,7,9,4,8,5,6,3,2,1], steps=[], runs=[[]]
+ let live=input.slice(0,3), frozen=[], unread=input.slice(3)
+ function frame(note) {
+   live.sort((a,b)=>a-b)
+   const show=a=>a.length?a.join('  '):'—'
+   const view='<div class="runview">'+
+     [['未读',show(unread)],['可选',show(live)],['冻结',show(frozen)],
+      ...runs.map((r,i)=>['第 '+(i+1)+' 串',show(r)])]
+     .map(([name,value])=>'<span>'+name+'</span><b>'+value+'</b>').join('')+'</div>'
+   steps.push([view,note])
+ }
+ frame('先装前三条，候选栏按从小到大列出。下一次输出谁？')
+ while(live.length||frozen.length){
+   if(!live.length){
+     live=frozen; frozen=[]; runs.push([])
+     frame('本段已经没有可选记录，解除冻结，开始第 '+runs.length+' 串。')
+   }
+   const x=live.shift(), y=unread.shift()
+   runs.at(-1).push(x)
+   if(y!==undefined)(y<x?frozen:live).push(y)
+   frame('输出 '+x+'。'+(y===undefined?(live.length||frozen.length?'没有新的输入，继续排空工作区。':'结束。三串长度分别是 3、4、3。'):
+     '读入 '+y+(y<x?'，比 '+x+' 小，冻结。':'，可以继续参加本段。')))
+ }
+ labs.run22={title:'一·6　冻结与解冻',steps}
+}
+{
+ const steps=[], keys=[0,11,6,20,3,9,4,20,12], L=Array(8).fill(0)
+ const pos=[[232,22],[232,82],[116,143],[348,143],[58,204],[174,204],[290,204],[406,204]]
+ for(let j=0;j<8;j++) pos.push([29+58*j,266])
+ function frame(hot,note){
+   let drawing=''
+   for(let i=1;i<=15;i++){
+     const [x,y]=pos[i], [X,Y]=pos[i>>1]
+     drawing+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="var(--light)" stroke-width="1.4"/>'
+   }
+   pos.forEach(([x,y],i)=>{
+     const selected=hot.includes(i), run=i>=8?i-7:L[i], w=i<8?82:50
+     const color=selected?'var(--red)':i===0?'var(--green)':'var(--ink)'
+     const label=i===0?'冠军':i<8?'L['+i+']':'R'+run
+     const value=!run?'·':i<8?'R'+run+' / '+keys[run]:keys[run]
+     drawing+='<g transform="translate('+x+' '+y+')" text-anchor="middle">'+
+       '<rect x="'+(-w/2)+'" y="-20" rx="8" width="'+w+'" height="40" fill="'+(selected?'var(--tint)':i===0?'var(--mint)':'var(--paper)')+'" stroke="'+(selected?color:'var(--line)')+'" stroke-width="2"/>'+
+       '<text y="-4" fill="'+color+'" font-size="12">'+label+'</text><text y="13" font-size="15" font-weight="bold" fill="'+color+'">'+value+'</text></g>'
+   })
+   steps.push([svg(464,288,'八路败者树。'+note,drawing),note])
+ }
+ function match(p,a,b){
+   const first=keys[a]<=keys[b]
+   L[p]=first?b:a
+   return first?a:b
+ }
+ frame([], '从下往上看。最下方是各路队首，内部每格写输家的路号和关键码。')
+ const a=match(4,1,2), b=match(5,3,4), c=match(6,5,6), d=match(7,7,8)
+ frame([4,5,6,7],'最下面四场留下 R1、R3、R5、R7。往上走的值分别是 6、3、4、12。')
+ const left=match(2,a,b), right=match(3,c,d)
+ frame([2,3],'3 胜 6，4 胜 12。两场输家分别是 R2、R8。')
+ L[0]=match(1,left,right)
+ frame([0,1],'3 胜 4，根留下 R6。冠军 R4 输出关键码 3。')
+ const last=L[0]
+ keys[last]=7; L[0]=0
+ let current=match(5,last,L[5])
+ frame([11,5],'R4 补 7。第一场，7 胜 20，L[5] 仍放 R3。')
+ current=match(2,current,L[2])
+ frame([2],'第二场，7 输给 6。L[2] 改成 R4，R2 带着 6 继续。')
+ L[0]=match(1,current,L[1])
+ frame([1,0],'最后 6 输给 4，R2 留在根。新冠军是 R6，下一次将输出 4。')
+ labs.loser22={title:'二·3　建树与重赛',steps}
+}
 function initDemo(el){
  const {title,steps}=labs[el.dataset.demo]
  let pos=0

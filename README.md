@@ -14,9 +14,9 @@
 
 ## 北大数算 A · 2026 秋期末笔试（第 7–12 章）
 
-[在线阅读](https://lh314-pku.github.io/pku-dsa-2026-review/final/)　[全书 PDF](final/review.pdf)　[往年真题](https://lh314-pku.github.io/pku-dsa-2026-review/final/#past1)　[合卷速查](https://lh314-pku.github.io/pku-dsa-2026-review/final/#sprint)
+[在线阅读](https://lh314-pku.github.io/pku-dsa-2026-review/final/)　[全书 PDF](final/review.pdf)　[历年题型](https://lh314-pku.github.io/pku-dsa-2026-review/final/#years)　[外排序真题](https://lh314-pku.github.io/pku-dsa-2026-review/final/#extPast)　[合卷速查](https://lh314-pku.github.io/pku-dsa-2026-review/final/#sprint)
 
-按 2026 秋考纲整理第 7–12 章（52 节讲义、17 道往年真题逐题复盘、26 组交互演示与完整算法伪代码）。正文和构建文件在 `final/`，执行 `node final/build.cjs` 可重新生成自包含页面。
+按 2026 秋考纲整理第 7–12 章（58 节讲义、2021 与 2022 两套卷共 35 题逐题讲解、5 道外排序变式、28 组交互演示与算法伪代码）。[外排序双面练习纸](final/external.pdf)正面留空，背面有分步解答。正文和构建文件在 `final/`，执行 `node final/build.cjs` 可重新生成自包含页面。
 
 ## 历史归档 · 数算 A 机考复习工作台（12 月 16 日已结束）
 

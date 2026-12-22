@@ -116,6 +116,23 @@ dialog::backdrop{background:#18171666}
 .stepbtn button{padding:4px 10px}
 .plot{background:var(--code);padding:14px 10px;overflow:auto;text-align:center}
 .plot svg{max-width:100%;height:auto;vertical-align:middle}
+.runview{display:grid;grid-template-columns:6em 1fr;gap:6px;align-items:center;max-width:415px;min-height:230px;margin:auto;font-size:15px}
+.runview b,.runview span{padding:5px 8px;background:var(--paper);border-radius:6px}
+.runview b{text-align:left;word-spacing:6px;white-space:pre-wrap}
+.runview :nth-child(3),.runview :nth-child(4){color:var(--green);background:var(--mint)}
+.runview :nth-child(5),.runview :nth-child(6){color:var(--red);background:var(--tint)}
+.plot:has(.runview){min-height:268px}
+.plot:has(.runview) .runview{grid-template-rows:repeat(6,1fr)}
+#extPast [data-demo=loser22] .plot svg{min-width:0;width:100%;max-width:520px}
+@media(max-width:530px){
+ #extPast .plot{padding:10px 3px}
+ #extPast .step{flex-wrap:wrap}
+ #extPast .stepbtn{flex-shrink:0}
+ #extPast .runview{grid-template-columns:4.6em 1fr;gap:3px;font-size:14px}
+ #extPast .runview b{word-spacing:2px}
+ #extPast .plot svg text{font-size:16px}
+ #extPast .plot svg text:last-child{font-size:18px}
+}
 .caption{font-size:15px;color:var(--ink);padding:12px 16px;line-height:1.65}
 .caption b{color:var(--red);font-variant-numeric:tabular-nums;margin-right:12px}
 .cells{display:flex;justify-content:center;gap:4px;margin:6px auto;min-width:max-content}
@@ -210,4 +227,14 @@ summary{padding:5px 0;border-top:1px solid #ccc}
 body.all article[hidden]{display:block}
 body.all article+article{break-before:page}
 .ref{margin:3px 0 10px;padding-bottom:5px}
+article[data-ch="09"] :is(pre,.tablebox){margin-block:7pt}
+article[data-ch="09"] :is(p,ul,ol){margin-block:5pt}
+article[data-ch="09"] :is(td,th){padding-block:3px}
+#extPast :is(pre,.tablebox){margin-block:7pt}
+#extPast :is(p,ul,ol){margin-block:5pt}
+#extPast li{margin-block:3px}
+#extOld .quiz,#extPast .tablebox,#b22 .tablebox{break-inside:avoid}
+#b22 :is(p,ul,ol){margin-block:5pt}
+#b22 :is(pre,.tablebox){margin-block:6pt}
+#b22 :is(td,th){padding-block:3px}
 }

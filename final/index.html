@@ -120,6 +120,23 @@ dialog::backdrop{background:#18171666}
 .stepbtn button{padding:4px 10px}
 .plot{background:var(--code);padding:14px 10px;overflow:auto;text-align:center}
 .plot svg{max-width:100%;height:auto;vertical-align:middle}
+.runview{display:grid;grid-template-columns:6em 1fr;gap:6px;align-items:center;max-width:415px;min-height:230px;margin:auto;font-size:15px}
+.runview b,.runview span{padding:5px 8px;background:var(--paper);border-radius:6px}
+.runview b{text-align:left;word-spacing:6px;white-space:pre-wrap}
+.runview :nth-child(3),.runview :nth-child(4){color:var(--green);background:var(--mint)}
+.runview :nth-child(5),.runview :nth-child(6){color:var(--red);background:var(--tint)}
+.plot:has(.runview){min-height:268px}
+.plot:has(.runview) .runview{grid-template-rows:repeat(6,1fr)}
+#extPast [data-demo=loser22] .plot svg{min-width:0;width:100%;max-width:520px}
+@media(max-width:530px){
+ #extPast .plot{padding:10px 3px}
+ #extPast .step{flex-wrap:wrap}
+ #extPast .stepbtn{flex-shrink:0}
+ #extPast .runview{grid-template-columns:4.6em 1fr;gap:3px;font-size:14px}
+ #extPast .runview b{word-spacing:2px}
+ #extPast .plot svg text{font-size:16px}
+ #extPast .plot svg text:last-child{font-size:18px}
+}
 .caption{font-size:15px;color:var(--ink);padding:12px 16px;line-height:1.65}
 .caption b{color:var(--red);font-variant-numeric:tabular-nums;margin-right:12px}
 .cells{display:flex;justify-content:center;gap:4px;margin:6px auto;min-width:max-content}
@@ -214,6 +231,16 @@ summary{padding:5px 0;border-top:1px solid #ccc}
 body.all article[hidden]{display:block}
 body.all article+article{break-before:page}
 .ref{margin:3px 0 10px;padding-bottom:5px}
+article[data-ch="09"] :is(pre,.tablebox){margin-block:7pt}
+article[data-ch="09"] :is(p,ul,ol){margin-block:5pt}
+article[data-ch="09"] :is(td,th){padding-block:3px}
+#extPast :is(pre,.tablebox){margin-block:7pt}
+#extPast :is(p,ul,ol){margin-block:5pt}
+#extPast li{margin-block:3px}
+#extOld .quiz,#extPast .tablebox,#b22 .tablebox{break-inside:avoid}
+#b22 :is(p,ul,ol){margin-block:5pt}
+#b22 :is(pre,.tablebox){margin-block:6pt}
+#b22 :is(td,th){padding-block:3px}
 }</style></head>
 <body><header><div class="bar">
  <a class="brand" href="#map"><b>算</b>数算 A <em>期末笔试</em></a>
@@ -221,10 +248,10 @@ body.all article+article{break-before:page}
  <button id="search">搜索 <kbd>/</kbd></button><button id="mode">深色</button><button id="print">打印</button>
  <a class="old hub" href="https://lh314-pku.github.io/pku-dsa-2026-review/index.html">首页</a>
  <a class="old" href="https://lh314-pku.github.io/pku-dsa-2026-review/graph/index.html">图论笔记 ↗</a></div>
- <nav id="tabs" aria-label="章节"><a data-ch="start" href="#map">导读</a><a data-ch="07" href="#graph"><small>07</small>图</a><a data-ch="08" href="#cost"><small>08</small>内排序</a><a data-ch="09" href="#run"><small>09</small>外排序</a><a data-ch="10" href="#asl"><small>10</small>检索</a><a data-ch="11" href="#index"><small>11</small>索引</a><a data-ch="12" href="#matrix"><small>12</small>高级结构</a><a data-ch="paper" href="#past1">往年卷</a><a data-ch="replay" href="#listen">回放</a><a data-ch="recap" href="#sprint">速查</a></nav><div id="readbar"></div></header>
+ <nav id="tabs" aria-label="章节"><a data-ch="start" href="#map">导读</a><a data-ch="07" href="#graph"><small>07</small>图</a><a data-ch="08" href="#cost"><small>08</small>内排序</a><a data-ch="09" href="#run"><small>09</small>外排序</a><a data-ch="10" href="#asl"><small>10</small>检索</a><a data-ch="11" href="#index"><small>11</small>索引</a><a data-ch="12" href="#matrix"><small>12</small>高级结构</a><a data-ch="paper" href="#years">往年卷</a><a data-ch="replay" href="#listen">回放</a><a data-ch="recap" href="#sprint">速查</a></nav><div id="readbar"></div></header>
 <div class="layout">
  <aside id="side"><div id="sideHead"><strong>本章目录</strong><button class="mobile" id="closeSide">收起</button></div>
- <nav id="contents" aria-label="本章目录"></nav><div class="record"><span id="progress"></span><progress value="0" max="52"></progress>
+ <nav id="contents" aria-label="本章目录"></nav><div class="record"><span id="progress"></span><progress value="0" max="58"></progress>
  <div><button id="again">再练清单</button><button id="star">全部重点</button></div>
  <div><button id="randomQuiz" class="subtle">随机抽题</button><button id="toggleAllQuiz" class="subtle">展开本章解析</button></div></div>
  <div class="sidetip">进度保存在此浏览器 · 首页可一键备份</div></aside>
@@ -241,7 +268,7 @@ body.all article+article{break-before:page}
 <g fill="currentColor" font-family="Consolas,monospace" font-weight="bold" font-size="15" dominant-baseline="central" text-anchor="middle">
 <text x="48" y="112">07</text><text x="115" y="40">08</text><text x="156" y="100" fill="var(--paper)">09</text><text x="220" y="55">10</text><text x="260" y="138">11</text><text x="145" y="171">12</text></g></svg></div><div class="eyebrow">2026 秋　/　数据结构与算法 A</div>
  <h1>期末复习笔记</h1><p>从零开始学第 7–12 章，跟着例题走完每一步。</p>
- <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#past1">做往年卷 ↗</a><a href="review.pdf" download="数算A-2026秋-期末复习笔记.pdf">下载 PDF ↓</a></div></div>
+ <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#years">做往年卷 ↗</a><a href="review.pdf" download="数算A-2026秋-期末复习笔记.pdf">下载 PDF ↓</a></div></div>
   <section id="map" data-kind="读" data-num="1">
    <div class="tagline"><span class="tag">导读</span><span>01</span><a href="#map" aria-label="定位本节">#</a></div>
    <h2>考纲地图与考试要求</h2><div class="ref">2026 秋复习大纲 第 1–4 节、末尾六章</div>
@@ -291,7 +318,7 @@ body.all article+article{break-before:page}
 <ol>
 <li>先看下面的<a href="#tools">符号和工具</a>。看到「出队」「树高」时能在纸上画出来，就可以开始第 7 章。</li>
 <li>学一节，用纸盖住推演的下一行，自己算一行再看。只要有一步说不出原因，就把这一节标成「再练」。同一浏览器会保留记录。</li>
-<li>过完六章，再拿出自己手里的 2021–22 卷，限时做 PDF 第 2–5 页。按<a href="#past1">逐题复盘</a>核对。旧卷分值与数量不代表本次安排。</li>
+<li>过完六章，先用<a href="#years">历年题型表</a>找弱项。再限时做 <a href="#past1">2021 卷</a>和 <a href="#a22">2022 卷</a>，做完才展开答案。两卷的外排序题可以集中在<a href="#extPast">这里练</a>。旧卷分值与数量不代表本次安排。</li>
 </ol>
 <blockquote>
 <p><strong>材料的读法</strong>　各节题名下标的是本学期教学网 PDF 页序，作业号按同章计算，旧 PPT 会单独标明。带来源的规则按课件整理。分步算例、证明展开、速记和自测解答为 AI 辅助整理与推演，供核对思路，均非官方答案。讲义与作业约定不同时，两种都讲，做题先按题意。</p>
@@ -1378,7 +1405,8 @@ g=1     7    15   23   36乙 36甲 49   58   67   82   91
   <section id="run" data-kind="★" data-num="9.1">
    <div class="tagline"><span class="tag">★ 重点</span><span>9.1</span><a href="#run" aria-label="定位本节">#</a></div>
    <h2>置换选择 · 让一块内存生成更长的顺串</h2><div class="ref">第 9 章 p.31–37、42–53，作业 9 第 1 题</div>
-   <div class="lesson"><p>文件大到内存放不下，不能一次性排序。先从磁盘分批读入，写出若干段内部有序的记录，每段叫一个<strong>初始顺串</strong>或归并段。再把这些顺串逐步归并成一个。主要成本往往是搬数据，所以要分清三个单位。</p>
+   <div class="lesson"><p><strong>这章怎么考？</strong> <a href="#years">九份往年笔试卷</a>中，既有直接填段数的题，也有补虚段、画败者树、数读写和补代码。学完本章，合上讲义做<a href="#extPast">2022 年外排序三题</a>，再用<a href="#extOld">五道变式</a>检查。</p>
+<p>文件大到内存放不下，不能一次性排序。先从磁盘分批读入，写出若干段内部有序的记录，每段叫一个<strong>初始顺串</strong>或归并段。再把这些顺串逐步归并成一个。主要成本往往是搬数据，所以要分清三个单位。</p>
 <div class="tablebox" tabindex="0"><table>
 <thead>
 <tr>
@@ -1568,6 +1596,7 @@ g=1     7    15   23   36乙 36甲 49   58   67   82   91
         t ← floor(t / 2)
     L[0] ← s                          # L[0] 记录最终总冠军路号
 </code></pre>
+<p><a href="#extPast">看 2022 年八路败者树的建树与重赛</a>　·　<a href="#extOld">对照 2014 年建树代码填空</a></p>
 <h3>不是 2 的幂时怎么办</h3>
 <p>按题给的比赛树逐层画。若使用课件的完全二叉比赛树，k≥2，令 s=⌈log₂k⌉−1，最下层有 low=2(k−2ˢ) 个外部选手。先让最左 low 个选手配对，其余选手从高一层参加。内部从 1 编号，外部选手 i 从 1 开始。i≤low 时父编号为 ⌊(i+2ˢ⁺¹−1)/2⌋，其余为 ⌊(i−low+k−1)/2⌋。例如 5 路先比 R1 和 R2，在内部 4 号位，R3 的父编号为 2。之后每步父编号整除 2。若题目明确补到 2 的幂，就按指定的空叶位置补 ∞。</p>
 <details class="quiz"><summary>八路自底向上建树、正常更新各要几次比较？能推出磁盘 I/O 也按相同比例减少吗？</summary><div class="answer"><p>建树每场淘汰一个，共 7 次。每次完整重赛只走 3 层，比逐路扫描的 7 次少 4 次。这是内存里的比较，归并顺序与缓冲区不变时，磁盘上的数据仍需原样读写。</p>
@@ -2923,11 +2952,656 @@ expose(l,r):                    # 真实位置从 1 起
    <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
   </section>
   <nav class="ends"><a href="#index">←　索引技术</a>
-  <a href="#past1">下一章　2021–22 逐题复盘 →</a></nav></article><article data-ch="paper" data-name="2021–22 逐题复盘">
-  <div class="intro "><div class="eyebrow">PRACTICE　/　17</div><h1>2021–22 逐题复盘</h1><p>17 道题，先独立做，再展开推导。题号对应原卷 PDF 第 2–5 页。</p></div>
-  <section id="past1" data-kind="练" data-num="1">
-   <div class="tagline"><span class="tag">真题</span><span>01</span><a href="#past1" aria-label="定位本节">#</a></div>
-   <h2>一 · 选择与填空的七个判断</h2><div class="ref">2021–22 期末卷 PDF p.2，题面按考点转述</div>
+  <a href="#years">下一章　历年题型与题解 →</a></nav></article><article data-ch="paper" data-name="历年题型与题解">
+  <div class="intro "><div class="eyebrow">PRACTICE　/　40</div><h1>历年题型与题解</h1><p>按卷面日期查考点。2021 和 2022 两卷逐题讲解，另有五道外排序变式。</p></div>
+  <section id="years" data-kind="读" data-num="1">
+   <div class="tagline"><span class="tag">导读</span><span>01</span><a href="#years" aria-label="定位本节">#</a></div>
+   <h2>往年考过什么 · 先看题型再选练习</h2><div class="ref">北大数算 A 期末笔试，按卷面考试日期整理</div>
+   <div class="lesson"><p><strong>第 9 章要练到能在纸上做完。</strong> 2026 秋考纲把「置换选择排序」「多路归并」都标了 ★，后者还点名败者树、最佳归并树、读盘和写盘次数。2021 年只问两空，2022 年连出三题。不要拿某一年的分值来给整章排座次。</p>
+<p><a href="#extPast">先做外排序三题</a>　·　<a href="#extOld">再练五道变式</a>　·　<a href="#a22">2022 卷其余题</a>　·　<a href="#past1">2021 卷逐题解</a></p>
+<h3>外排序在卷子上长什么样</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>卷面日期</th>
+<th>题号</th>
+<th>题目要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/22%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf">2022.12.21</a></td>
+<td>一·6，二·2、3</td>
+<td>写顺串，推导 12 路要补几段，画 8 路败者树并更新一次。共 6 分</td>
+</tr>
+<tr>
+<td><a href="#past1">2021.12.29</a></td>
+<td>一·5</td>
+<td>同一批 250 条记录，内存装 25 条。倒着来、顺着来各有几段？两空共 2 分</td>
+</tr>
+<tr>
+<td><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/17%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf">2018.01.03</a></td>
+<td>一·4，二·3</td>
+<td>手推容量 3 的置换选择，再写赢者树、败者树更新前后的数组。后一道 4 分</td>
+</tr>
+<tr>
+<td>2017.01.04</td>
+<td>一·6</td>
+<td>8 段做 3 路最佳归并，填总读写次数</td>
+</tr>
+<tr>
+<td>2016.01.06</td>
+<td>一·5</td>
+<td>150 条严格降序，内存装 25 条，算初始段数</td>
+</tr>
+<tr>
+<td>2014.01.01</td>
+<td>一·7，三·3</td>
+<td>降序段数的通式，败者树建树函数 Play 的四个空</td>
+</tr>
+<tr>
+<td>2008.01.09</td>
+<td>一·6，二·2</td>
+<td>降序段数，画 8 路败者树，送走冠军后重画</td>
+</tr>
+<tr>
+<td>2007.01.08</td>
+<td>一·5、7，二·3</td>
+<td>解释外排目标，100 段限 3 趟反求路数，简述置换选择</td>
+</tr>
+<tr>
+<td>旧卷「04」</td>
+<td>一·8，二·3</td>
+<td>写第一条顺串，设计 3 路归并方案并算最少读写次数</td>
+</tr>
+</tbody></table></div>
+<p><strong>怎样理解这张表</strong>　可核对题面的 9 份不同数算 A 卷都出现了外排序。它们年份不连续，能找到的旧卷也可能偏向某些班次。另有一份 2012.01.03 的回忆版只记到内排序的二路归并，没记到外排序，无法据此断定当年没考。没有核实到 2023–2025 的同课完整笔试卷，不能推出今年必出或固定分数。</p>
+<p><strong>材料核对</strong>　<a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/tree/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB">公开题库的期末目录</a>中，文件名前缀 04、06、07、13、15、16、17、21、22 对应上表九卷。「04」卷的学年和日期互相矛盾，保留文件名。「14」封面写的是《数据结构与算法实习》，已排除。相同试卷和答案版只算一次，2014 年按题面版编号。题意均经转述，推导为自行整理。</p>
+<h3>六章一起看，哪些做法值得练第二遍</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>章节</th>
+<th>往年怎样变换问法</th>
+<th>这次拿纸练什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>图</td>
+<td>2017 别墅供水，2021 边权只有 1 和 2，2022 红蓝边交替</td>
+<td>给井加虚拟源做<a href="#mst">最小生成树</a>，把权 2 的边拆开做 <a href="#design">BFS</a>，给点附上颜色再做 <a href="#c22">BFS</a></td>
+</tr>
+<tr>
+<td>内排序</td>
+<td>2018 红白蓝三色，2021 数逆序对，2022 反推 Shell 增量和找第 k 大</td>
+<td>写每一趟的变化，说明<a href="#quick">划分</a>后该去哪半边，复习<a href="#fill">相邻交换数</a></td>
+</tr>
+<tr>
+<td>外排序</td>
+<td>2017 问读写总数，2018 和 2022 都要画树，2021 问段数</td>
+<td>写<a href="#extPast">冻结表和败者树</a>，再算<a href="#extOld">不等长归并段</a></td>
+</tr>
+<tr>
+<td>检索</td>
+<td>2018 线性探测和墓碑填空，2021 二次探测和 ASL，2022 双散列</td>
+<td>从初址写到落点，遇到<a href="#tomb">墓碑</a>仍继续查重，区分初址范围和表长</td>
+</tr>
+<tr>
+<td>索引</td>
+<td>2016、2017 画 B 或 B+ 树并数访外，2021 求 B 树界，2022 连续分裂</td>
+<td>每动一页在旁边记读、写，单独记新根。再对照<a href="#rb">红黑树</a>的旋转与变色</td>
+</tr>
+<tr>
+<td>高级结构</td>
+<td>2017 工资阈值，2018 连续访问，2021 文本区间，2022 合并与删除</td>
+<td>先写中序含义，再写<a href="#splay">把哪个结点转到哪里</a>。另练 <a href="#avl">AVL</a> 插入和<a href="#glist">广义表</a>取元素</td>
+</tr>
+</tbody></table></div>
+<p>2021 与 2022 两卷的笔试部分都是 40 分，两年的设计题也都是图 5 分、伸展树 4 分。可以用来练时间分配。正式复习范围仍以<a href="#map">今年考纲</a>为准，尤其别漏掉旧卷恰好没问的星号项目。</p>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="extPast" data-kind="练" data-num="2">
+   <div class="tagline"><span class="tag">真题</span><span>02</span><a href="#extPast" aria-label="定位本节">#</a></div>
+   <h2>外排序 · 2022 年的 6 分怎么拿</h2><div class="ref">2022.12.21 一·6、二·2、二·3，PDF p.2–3</div>
+   <div class="lesson"><p>把这三道题当成一次 15 分钟小测，每道 2 分。第一题需要一张「输出、补入、冻结」表，第二题只要一个等式，第三题要画两棵树。做完<a href="#extOld">再练五道变式</a>。</p>
+<p><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/external.pdf">下载外排序双面练习纸</a>　正面留空手算，背面核对步骤。另附两道段数与读写计算题。</p>
+<h3>一·6　什么时候才能另起一串</h3>
+<p>依次读入 10、7、9、4、8、5、6、3、2、1。可用的最小堆最多装 3 条记录。用置换选择生成非降序的初始顺串，写出段数和每一段。可以先看<a href="#run">置换选择动画</a>。</p>
+<details class="quiz"><summary>写完再核对。为什么顺串能比堆的容量更长？</summary><div class="answer"><p><strong>共 3 段。</strong> 第一段 7、9、10，第二段 4、5、6、8，第三段 1、2、3。</p>
+<div class="demo" data-demo="run22"></div>
+<p>开始时装入 10、7、9，最小的是 7。输出后读到 4，若马上输出，7 后面就会接一个更小的数，第一段便不再有序。所以 4 仍占一个内存位置，先把它冻结。下表按数值列出剩余候选，方便手算。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>本次输出</th>
+<th>新读到</th>
+<th>本段还能选谁</th>
+<th>冻结留给下段</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>7</td>
+<td>4，冻结</td>
+<td>9、10</td>
+<td>4</td>
+</tr>
+<tr>
+<td>9</td>
+<td>8，冻结</td>
+<td>10</td>
+<td>4、8</td>
+</tr>
+<tr>
+<td>10</td>
+<td>5，冻结</td>
+<td>空，换段</td>
+<td>4、5、8</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6，留用</td>
+<td>5、6、8</td>
+<td>空</td>
+</tr>
+<tr>
+<td>5</td>
+<td>3，冻结</td>
+<td>6、8</td>
+<td>3</td>
+</tr>
+<tr>
+<td>6</td>
+<td>2，冻结</td>
+<td>8</td>
+<td>2、3</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1，冻结</td>
+<td>空，换段</td>
+<td>1、2、3</td>
+</tr>
+<tr>
+<td>1、2、3</td>
+<td>输入已空</td>
+<td>依次排空</td>
+<td>空</td>
+</tr>
+</tbody></table></div>
+<p>最关键的一步是输出 4 后补进 6。6 虽然小于堆里的 8，却大于刚输出的 4，可以接着参加本段。因此容量 3 限制的是同时在内存里的条数，第二段完全可以长到 4。最后验算 3+4+3=10。</p>
+</div></details>
+<h3>二·2　120 段做 12 路最佳归并</h3>
+<p>求最少补多少个长度为 0 的虚段，并写出理由。先想一次合并会让段数减少多少。</p>
+<details class="quiz"><summary>120 已经是 12 的倍数了，还需要补虚段吗？</summary><div class="answer"><p>每次取走 12 段，放回合好的一段，净减少 <strong>11</strong> 段。若补 x 段，做 t 次合并后恰剩 1 段，应有 120+x−11t=1。</p>
+<p>所以 119+x 必须是 11 的倍数。119=10×11+9，下一个倍数是 121，故 <strong>x=2</strong>。补后 122 段，做 11 次合并恰好剩一段。实际操作中可让第一次只合 10 条真段。</p>
+<p>注意看单位。若题目换成「最少几趟」，一次可以合 12 段，同一趟能同时做多组合并，得到 120→10→1，只用 <strong>2 趟</strong>。两个答案碰巧同为 2，计算依据完全不同。<a href="#io">对照趟数与路数</a></p>
+</div></details>
+<h3>二·3　八路败者树，输出一次再重画</h3>
+<p>顺串从 1 开始编号，按编号从左到右排叶子。每路最前面的两条记录如下。请画出初始败者树，再画出输出第一个数、补入新数之后的败者树。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>路号</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+<th>7</th>
+<th>8</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一条</td>
+<td>11</td>
+<td>6</td>
+<td>20</td>
+<td>3</td>
+<td>9</td>
+<td>4</td>
+<td>20</td>
+<td>12</td>
+</tr>
+<tr>
+<td>第二条</td>
+<td>12</td>
+<td>15</td>
+<td>31</td>
+<td>7</td>
+<td>12</td>
+<td>5</td>
+<td>40</td>
+<td>13</td>
+</tr>
+</tbody></table></div>
+<details class="quiz"><summary>谁输出第一个数，谁接替冠军？在纸上把变化的结点圈出来。</summary><div class="answer"><div class="demo" data-demo="loser22"></div>
+<p>用 R4(3) 表示「第 4 路，当前值 3」。L[1] 是根，L[2]、L[3] 是它的两个孩子。树内都写输家路号，冠军单放 L[0]。画图时写上值，输出数组时只写路号。</p>
+<pre><code class="language-text">                     冠军 R4(3)
+                       R6(4)
+              /                  \
+           R2(6)                R8(12)
+         /       \            /       \
+      R1(11)    R3(20)     R5(9)     R7(20)
+       11 6      20 3       9 4       20 12
+</code></pre>
+<p>底层是 6、3、4、12 胜出，上一层由 3、4 胜出，最后 3 胜出。输出的是关键码 <strong>3</strong>。它来自 R4，故补进 R4 的第二条 <strong>7</strong>。沿原来的路向上比三次。</p>
+<ol>
+<li>在 L[5]，7 赢了 20。R3 留下，R4 继续。</li>
+<li>在 L[2]，7 输给 6。R4 留下，换成 R2 往上走。</li>
+<li>在 L[1]，6 输给 4。R2 留下，R6 当冠军。R6 的 4 还没输出，此时不能补 5。</li>
+</ol>
+<pre><code class="language-text">                     冠军 R6(4)
+                       R2(6)
+              /                  \
+           R4(7)                R8(12)
+         /       \            /       \
+      R1(11)    R3(20)     R5(9)     R7(20)
+       11 6      20 7       9 4       20 12
+</code></pre>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>路号数组</th>
+<th>L[0]</th>
+<th>L[1]</th>
+<th>L[2]</th>
+<th>L[3]</th>
+<th>L[4]</th>
+<th>L[5]</th>
+<th>L[6]</th>
+<th>L[7]</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初始</td>
+<td>4</td>
+<td>6</td>
+<td>2</td>
+<td>8</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>7</td>
+</tr>
+<tr>
+<td>输出 3 后</td>
+<td>6</td>
+<td>2</td>
+<td>4</td>
+<td>8</td>
+<td>1</td>
+<td>3</td>
+<td>5</td>
+<td>7</td>
+</tr>
+</tbody></table></div>
+<p><strong>验算</strong>　每行都恰好包含 1 到 8 各一次。比较过的位置是 5、2、1，数值真的变化的是 2、1 和冠军位 0。沿路比较不等于沿路必换。<a href="#loser">换一组数再看动画</a></p>
+</div></details>
+<p><a href="#extOld">继续做历年外排题</a>　·　<a href="#a22">回到 2022 选择填空</a>　·　<a href="#b22">接着做二·4 双散列</a></p>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="extOld" data-kind="练" data-num="3">
+   <div class="tagline"><span class="tag">真题</span><span>03</span><a href="#extOld" aria-label="定位本节">#</a></div>
+   <h2>外排序 · 五道变式查漏补缺</h2><div class="ref">2007、2014、2016、2017、2018、2021 年卷，按题型重组</div>
+   <div class="lesson"><h3>同样叫归并，题目在数什么</h3>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>题目在问</th>
+<th>从哪里开始算</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>置换选择产生几段</td>
+<td>看记录总数 N、工作区容量 M 和输入顺序</td>
+</tr>
+<tr>
+<td>最多 p 趟，至少几路</td>
+<td>找最小 k 使 kᵖ≥初始段数</td>
+</tr>
+<tr>
+<td>最佳归并要补几段</td>
+<td>让「补后段数减 1」能被「路数减 1」整除</td>
+</tr>
+<tr>
+<td>一共读写多少块</td>
+<td>先看题目是否含初始段生成，是否要求写回最终结果，再按参与合并的块数累加</td>
+</tr>
+<tr>
+<td>每输出一条比几次</td>
+<td>看败者树中替补叶子到根的路径，八路满树是 3 次</td>
+</tr>
+</tbody></table></div>
+<details class="quiz"><summary>① 2016 一·5、2021 一·5　容量 25，150 条严格降序有几段？换成 250 条呢？顺序反过来呢？</summary><div class="answer"><p>降序每次读入的记录都比刚输出的小，只能放到下一段。除了最后一段，每段恰好 25 条。故分别为 <strong>6、10</strong> 段。两种规模的升序输入都只需 <strong>1</strong> 段。</p>
+<p>最坏段数是 ⌈N/M⌉。有的旧答案直接写「整除后加一」，拿 150÷25 就能检验错误。只有还有余数时才多出一段。若改为今年作业的 2026 条、容量 8，最少 1 段，最多 254 段。</p>
+</div></details>
+<details class="quiz"><summary>② 2018 一·4　容量 3，依次读 15、1、3、14、11、2、12、10、4、17。在哪个数后画分隔线？</summary><div class="answer"><p><strong>1、3、11、14、15 ｜ 2、4、10、12、17</strong>。输出 1、3 时补入的 14、11 都能继续参加。输出 11、14、15 时补入的 2、12、10 都要冻结。到这里才换段。解冻后从 2 开始，补进 4、17 都能用，最后排空。</p>
+</div></details>
+<details class="quiz"><summary>③ 2007 一·7　已有 100 个初始顺串，3 趟以内全部归并，至少几路？</summary><div class="answer"><p>4³=64 不够，5³=125 足够，至少 <strong>5 路</strong>。在纸上写成 100→20→4→1。这里已经有初始串，只数合并的趟数。若一条输入路占一个块缓冲区，再留一个给输出，就要准备 6 个缓冲区。</p>
+</div></details>
+<details class="quiz"><summary>④ 2017 一·6　8 段长度为 32、46、56、64、20、87、70、40，三路最佳归并。总读写次数是多少？</summary><div class="answer"><p>按每单位长度读写各一次、只算归并且最终写回的口径。8−1=7 不能被 3−1=2 整除，先补一个 0。每次把新结果放回去，和所有剩余段一起重新比大小。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>合并的三段</th>
+<th>生成的长度</th>
+<th>累计读取</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0、20、32</td>
+<td>52</td>
+<td>52</td>
+</tr>
+<tr>
+<td>40、46、52</td>
+<td>138</td>
+<td>190</td>
+</tr>
+<tr>
+<td>56、64、70</td>
+<td>190</td>
+<td>380</td>
+</tr>
+<tr>
+<td>87、138、190</td>
+<td>415</td>
+<td>795</td>
+</tr>
+</tbody></table></div>
+<p>读 795，写 795，合 <strong>1590</strong>。检查根权重等于原来八段之和 415。若题目只问带权路径长度 WPL，就填 795。若长度是记录条数且每块能装多条，则先按题意换算成块。</p>
+</div></details>
+<details class="quiz"><summary>⑤ 2018 二·3　八路队首为 17、10、2、9、13、15、12、4。冠军出列后原路补 38。赢者树和败者树各怎么变？</summary><div class="answer"><p>两种树用同一批比赛结果。A[1..7] 记每场赢家，B[1..7] 记输家，B[0] 另记总冠军。编号都从第 1 路开始。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>时间</th>
+<th>赢者 A[1..7]</th>
+<th>败者 B[0..7]，首项是冠军</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初始</td>
+<td>3 3 8 2 3 5 8</td>
+<td>3 8 2 5 1 4 6 7</td>
+</tr>
+<tr>
+<td>输出 2，补进 38</td>
+<td>8 4 8 2 4 5 8</td>
+<td>8 4 2 5 1 3 6 7</td>
+</tr>
+</tbody></table></div>
+<p>R3 的 38 先输给 R4 的 9，9 再胜过 R2 的 10，最后输给 R8 的 4。可以用队首最小值检查总冠军，初始是 R3，更新后是 R8。</p>
+</div></details>
+<h3>代码需要看到哪一层</h3>
+<p>2014 年卷三·3 考过课件第 80 页的 <strong>Play 建树填空</strong>。先练前面的手算，再看懂下面四处。建树时父位置可能临时存左边的胜者，等右边也算好才真正决赛。按堆式编号，左孩子为偶数，右孩子为奇数。</p>
+<pre><code class="language-text">在内部位置 p，左右两路分别是 a、b
+B[p] ← 输家(a, b)
+w ← 赢家(a, b)                    # ① 谁往上走
+当 p &gt; 1 且 p 是奇数时重复          # ② 右边已算好，可以开赛
+    q ← ⌊p/2⌋
+    old ← B[q]                    # 此时暂存左边的胜者
+    B[q] ← 输家(w, old)           # ③ 父位留下输家
+    w ← 赢家(w, old)
+    p ← q
+B[⌊p/2⌋] ← w                     # ④ 偶数时暂存，p=1 时写冠军位
+</code></pre>
+<p>和<a href="#loser">输出后的 RePlay</a>区别很大。建树时左场先算好，要停下来等右场。输出一次之后，沿途对手已经在树里，替补沿路径一直比到根，不再检查奇偶。</p>
+<p><strong>只剩半小时</strong>　先花 15 分钟独立做<a href="#extPast">2022 三题</a>，再用 10 分钟做这里的第 ①③④ 题。最后 5 分钟对照今年作业 9 的四题，检查能否解释冻结、重赛、补零和归并趟数。</p>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="a22" data-kind="练" data-num="4">
+   <div class="tagline"><span class="tag">真题</span><span>04</span><a href="#a22" aria-label="定位本节">#</a></div>
+   <h2>2022 卷 · 选择和填空</h2><div class="ref">2022.12.21 一·1–8，PDF p.2，外排序见专题</div>
+   <div class="lesson"><p>按<a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/22%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf">原卷</a>自测时，一·6、二·2、二·3 集中在<a href="#extPast">外排序专题</a>。以下按原编号补齐另外 15 题。题目用自己的话概括，选项字母按原卷标记。</p>
+<details class="quiz"><summary>一·1　n 个顶点的连通无向图，邻接矩阵至少有多少个非零元素？</summary><div class="answer"><p>按无向简单图的 0/1 邻接矩阵，选 <strong>B，2(n−1)</strong>。连通至少要有一棵生成树，共 n−1 条边。每条边在矩阵里占两个对称位置，树本身就能达到下界。n=1 时得到 0，也符合。</p>
+</div></details>
+<details class="quiz"><summary>一·2　无向图的边为 ab、ae、ac、be、cf、fd、ed。从 a 出发，原卷哪个序列可能是 DFS？</summary><div class="answer"><p>选 <strong>D，a、e、d、f、c、b</strong>。从 a 一路走到 e、d、f、c。c 的邻点 a、f 都已访问，退回 f、d、e，在 e 处还能走到 b。</p>
+<p>排除时抓住一条规则，当前点仍有未访问邻居就不能退栈。A 到 e 后仍有 d 可走。C 从 b 退到 e 后也必须先走 d。两者却都跳到了 c。B 到 f 后仍有 d 可走，不能转去 e。手画栈比只检查相邻两个字母是否有边更可靠。</p>
+</div></details>
+<details class="quiz"><summary>一·3　直接插入、冒泡、快排、Shell、归并、直接选择，哪些平均为 n log n，哪些稳定，哪些最好为线性？</summary><div class="answer"><p>按课件典型实现，平均为 n log n 的有 <strong>C、E</strong>，即快排、归并。稳定的是 <strong>A、B、E</strong>，即直接插入、冒泡、归并。最好线性的是 <strong>A、B</strong>，冒泡要有整趟无交换便提前结束的标志。</p>
+<p>归并相等时优先取左边。直接选择即使数组有序，也要继续找剩余最小值。Shell 的表现依赖增量序列，不能把它当作固定的平均 n log n 算法。<a href="#cost">内排序对照表</a></p>
+</div></details>
+<details class="quiz"><summary>一·4　Shell 第一趟把 15、9、7、8、20、−1、4 变成 15、−1、4、8、20、9、7。增量是多少？</summary><div class="answer"><p>9 从下标 1 到 5，只能在同一组内移动，因此增量整除 4，候选为 1、2、4。增量 1 会全部有序。增量 2 要求下标 0、2、4、6 的 15、4、20、7 有序，显然不满足。</p>
+<p>代入 <strong>4</strong> 验证。0 和 4 上的 15、20 不动。1 和 5 上的 9、−1 交换。2 和 6 上的 7、4 交换。下标 3 单独一组，正好得到题给结果。</p>
+</div></details>
+<details class="quiz"><summary>一·5　110、119、763、114、120、122 做最低位优先基数排序。第二趟收集后是什么？</summary><div class="answer"><p>第一趟按个位，0 桶是 110、120，后面依次是 122、763、114、119。第一趟结束得到 110、120、122、763、114、119。</p>
+<p>第二趟按十位，1 桶依次收到 110、114、119，2 桶收到 120、122，6 桶收到 763。所以得到 <strong>110、114、119、120、122、763</strong>。这组数据恰好已经有序，算法还要按规定处理百位。每趟都要沿用上一趟的入桶次序。</p>
+</div></details>
+<p><a href="#extPast">一·6　置换选择，手写所有顺串</a></p>
+<details class="quiz"><summary>一·7　普通 BST、红黑树、AVL、伸展树，谁不能保证增删过程中树高始终为 O(log n)？</summary><div class="answer"><p>选 <strong>A、D</strong>。普通 BST 顺序插入就可能变成链。伸展树也可能呈链形，它保证的是一串操作摊下来的代价，单次访问可以很慢。红黑树的黑高约束和 AVL 的左右高度差约束能分别限制树高。</p>
+</div></details>
+<details class="quiz"><summary>一·8　整型矩阵按行存，每项 4 字节。A[0][0] 地址 644，A[2][2] 地址 772。求 A[3][3]。</summary><div class="answer"><p>先数跨过多少项。地址差 772−644=128 字节，等于 32 项。设每行 n 列，则 2n+2=32，故 n=15。目标位置前面有 3×15+3=48 项，所以地址为 <strong>644+48×4=836</strong>。两项下标都增加 1，也可以从 772 再跳 16 项核对。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="b22" data-kind="练" data-num="5">
+   <div class="tagline"><span class="tag">真题</span><span>05</span><a href="#b22" aria-label="定位本节">#</a></div>
+   <h2>2022 卷 · 简答与辨析</h2><div class="ref">2022.12.21 二·1–6，PDF p.2–3，外排序见专题</div>
+   <div class="lesson"><h3>二·1　把「指定叶子」和「限边数」分开想</h3>
+<p>图是无向完全图，矩阵第 i 行、第 j 列写边 ij 的权。下标从 0 开始。</p>
+<pre><code class="language-text">     0   1   2   3   4
+0    0   1   8   1   4
+1    1   0  12   4   9
+2    8  12   0   7   3
+3    1   4   7   0   2
+4    4   9   3   2   0
+</code></pre>
+<details class="quiz"><summary>二·1　要求 0 为叶子，最小生成树多重？从 1 到 2 最多走三条边，最短多长？</summary><div class="answer"><p><strong>第一问为 10。</strong> 从任何满足条件的树上去掉叶子 0，余下四点仍是一棵树。先在 1、2、3、4 中做 Kruskal，依次取 3–4 的 2、4–2 的 3、1–3 的 4。再把 0 通过 0–1 或 0–3 接入，花 1。两部分都达到各自下界，得到最优解。若同时选 0–1 和 0–3，0 就不是叶子了。</p>
+<p><strong>第二问为 8，走 1→0→4→2</strong>。这次只限制边数，和上一问所选的树无关。用 dₜ(v) 表示从 1 出发、至多 t 条边到 v 的最低费用。保留旧值，再尝试从上一行各点接最后一条边。不能边算边覆盖上一行，否则一轮可能走出多条边。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>至多几条边</th>
+<th>到 0</th>
+<th>到 1</th>
+<th>到 2</th>
+<th>到 3</th>
+<th>到 4</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>0</td>
+<td>∞</td>
+<td>0</td>
+<td>∞</td>
+<td>∞</td>
+<td>∞</td>
+</tr>
+<tr>
+<td>1</td>
+<td>1</td>
+<td>0</td>
+<td>12</td>
+<td>4</td>
+<td>9</td>
+</tr>
+<tr>
+<td>2</td>
+<td>1</td>
+<td>0</td>
+<td>9</td>
+<td>2</td>
+<td>5</td>
+</tr>
+<tr>
+<td>3</td>
+<td>1</td>
+<td>0</td>
+<td>8</td>
+<td>2</td>
+<td>4</td>
+</tr>
+</tbody></table></div>
+<p>最后一步进入 2 时，经过 0、1、3、4 的候选依次为 9、12、9、8。最小值来自上一行到 4 的 5，再接 4–2 的 3。多允许一步就能走 1→0→3→4→2，费用 7，但这条路用了四条边。</p>
+</div></details>
+<p><a href="#extPast">二·2　120 段补虚段，二·3　八路败者树</a></p>
+<details class="quiz"><summary>二·4　依次放入 16、4、23、2、17、9、14、11。装填因子 8/11，初址为 5x mod 7，步长为 5−(x mod 5)。怎样画出散列表？</summary><div class="answer"><p>8 个键除以装填因子得到表长 <strong>11</strong>，下标 0 到 10。只在求初址时模 7，以后按「上一个位置加步长」模 11。</p>
+<div class="tablebox" tabindex="0"><table>
+<thead>
+<tr>
+<th>键</th>
+<th>初址</th>
+<th>步长</th>
+<th>实际探查位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>16</td>
+<td>3</td>
+<td>4</td>
+<td>3</td>
+</tr>
+<tr>
+<td>4</td>
+<td>6</td>
+<td>1</td>
+<td>6</td>
+</tr>
+<tr>
+<td>23</td>
+<td>3</td>
+<td>2</td>
+<td>3→5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>3</td>
+<td>3→6→9</td>
+</tr>
+<tr>
+<td>17</td>
+<td>1</td>
+<td>3</td>
+<td>1</td>
+</tr>
+<tr>
+<td>9</td>
+<td>3</td>
+<td>1</td>
+<td>3→4</td>
+</tr>
+<tr>
+<td>14</td>
+<td>0</td>
+<td>1</td>
+<td>0</td>
+</tr>
+<tr>
+<td>11</td>
+<td>6</td>
+<td>4</td>
+<td>6→10</td>
+</tr>
+</tbody></table></div>
+<p>最终从 0 到 10 是 <strong>14、17、空、16、9、23、4、空、空、2、11</strong>。例如插 2，3 和 6 已经有记录，所以落在 9。如果把整个探查序列都模 7，就永远到不了 9。</p>
+</div></details>
+<h3>二·5　做 B 树题时，把每次落盘写在树旁边</h3>
+<p>三阶 B 树的根是 [4,12]。下一层从左到右是 [2]、[8,10]、[15]。它们各自的孩子依次是 [1] 与 [3]，以及 [5,6]、[9]、[11]，以及 [13,14] 与 [16,17]。每个结点一块，开始无缓存，一次操作过程中已读的页可以复用。</p>
+<details class="quiz"><summary>二·5　分别找 6、找 7、插入 7。插入后画树，求 h 层树插入时最多的读写次数。</summary><div class="answer"><p>三问都从原树冷启动。找 6 和 7 都走 [4,12]→[8,10]→[5,6]，各读 <strong>3</strong> 页。6 命中，7 在叶内找不到。失败时不存在需要再读一次的空指针页。</p>
+<p>插入 7 仍读这 3 页。三阶树每页最多 2 个键，按顺序写出三次分裂。</p>
+<ol>
+<li>叶子 [5,6,7] 提升 6，留下 [5] 和 [7]。</li>
+<li>父页 [6,8,10] 提升 8，留下 [6] 和 [10]。</li>
+<li>根页 [4,8,12] 提升 8，留下 [4] 和 [12]，另建新根 [8]。</li>
+</ol>
+<pre><code class="language-text">                        [8]
+               /                  \
+             [4]                  [12]
+          /       \             /       \
+        [2]       [6]         [10]      [15]
+       /   \     /   \       /   \      /    \
+     [1]   [3] [5]   [7]   [9]  [11] [13,14] [16,17]
+</code></pre>
+<p>三个旧页各分出两个结果页，再写一个新根，共 <strong>3 读、7 写，合 10 次</strong>。推广到 h 层，沿搜索路径读 h 页，最坏每层都分裂，写 2h+1 页，总计 <strong>3h+1</strong>。这里按每个结果页只写一次、不另计元数据的口径。若题目把三问当连续操作且缓存跨问保留，后两问可复用路径上的三页。</p>
+</div></details>
+<details class="quiz"><summary>二·6　有人声称红黑树的单次插入比 AVL 和伸展树需要更多旋转。怎么辨析？</summary><div class="answer"><p>按常规红黑树插入修复，最坏 <strong>2 次单旋</strong>，双旋计两次。父黑时直接结束。父红、叔红时先变色，把冲突向上移，可能重复很多次，但还没有旋转。遇到黑叔时，折线先转成直线，再围绕祖父旋转并变色，修复随即结束。直线只需后一次。</p>
+<p>AVL 插入在第一个失衡祖先处理，一次单旋或一次双旋也最多 2 次。伸展树把目标一路转上去，单次可能线性。题干的比较站不住脚。<strong>变色次数、旋转次数、总运行时间</strong>要分别比较。</p>
+</div></details>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="c22" data-kind="练" data-num="6">
+   <div class="tagline"><span class="tag">真题</span><span>06</span><a href="#c22" aria-label="定位本节">#</a></div>
+   <h2>2022 卷 · 算法填空与设计</h2><div class="ref">2022.12.21 三、四，PDF p.4–5</div>
+   <div class="lesson"><h3>填空先读懂函数参数</h3>
+<details class="quiz"><summary>三·1　从 i 到 j，恰走 len 条边，统计简单路径条数。什么时候返回 1？走向 v 时加上什么？</summary><div class="answer"><p>在已经保证顶点不重复的前提下，到达目标而且恰好用完边数，才算一种走法。两空分别是 <code>i == j &amp;&amp; len == 0</code> 和 <code>sum += GetPathNum_Len(G, v, j, len - 1)</code>。</p>
+<p>把 len 看成还可以买几张车票。每走一条边扣一张。到站太早不能离开再回来，因为简单路径不能重复经过终点。自己写完整程序时可以多加两个提前退出条件。</p>
+<pre><code class="language-text">Count(i, j, len):
+    若 len = 0，返回 (i = j ? 1 : 0)
+    若 i = j 或 len &lt; 0，返回 0
+    标记 i 已用，ans ← 0
+    对 i 的每个未标记出邻点 v:
+        ans ← ans + Count(v, j, len−1)
+    撤销 i 的标记
+    返回 ans
+</code></pre>
+<p>撤销是为了让不同路径可以共用一个点。比如 s→a→c→t 和 s→b→c→t 都经过 c，搜完第一支后必须把 c 放回来。这里枚举路径，完全图上枚举长度 n−1 的简单路径就有 (n−2)! 种走法，不能照抄一次普通 DFS 的复杂度。</p>
+</div></details>
+<details class="quiz"><summary>三·2　用随机枢轴找第 k 大，划分后枢轴在下标 q，目标绝对下标是 index。三个空怎么填？</summary><div class="answer"><p>划分后左侧都不大于枢轴，右侧都大于枢轴。原区间右端点是 r₀，第 1 大的目标下标为 r₀，所以第 k 大的目标下标为 r₀+1−k。这个值只在最初计算一次。</p>
+<pre><code class="language-text">若 q == index，返回 a[q]                         # 第 3 空
+若 q &lt; index，返回 SelectK(a, q+1, r, index)      # 第 4 空
+否则返回 SelectK(a, l, q−1, index)                # 第 5 空的表达式
+</code></pre>
+<p>例如 0 到 7 号位置找第 3 大，目标是 5。若 q=2，就去 3 到 7 中继续找下标 5。每轮只递归一侧。互异键配合均匀随机枢轴时，期望时间 O(n)，最坏 O(n²)。原题这种二路划分碰到大量相等键也可能反复只缩小一格。</p>
+</div></details>
+<h3>四·1　红蓝交替最短路，5 分</h3>
+<p>有向图每条边长度都是 1，颜色为红或蓝。允许自环和平行边。从 0 出发，求到每个顶点的最少边数，要求相邻两条边异色，无法到达时输出 −1。</p>
+<details class="quiz"><summary>为什么只用 visited[v] 会漏解？如何用一次 BFS 算完？</summary><div class="answer"><p>假设从 0 到 a 同时有一条红边和一条蓝边，a 到 b 只有一条红边。若先沿红边到 a 就把 a 整体标成已访问，蓝边到 a 的走法会被忽略，于是错过了合法的「蓝、红」两步路。</p>
+<p><strong>状态</strong>　用 (u,c) 表示人在 u，下一条边必须用颜色 c。每个顶点拆出两种状态。第一步没有限制，因此两个起点的距离都是 0。</p>
+<p><strong>接口</strong>　邻接表 adj[u] 存所有出边的终点和颜色。FIFO 队列的 push 接受一个状态并放到队尾，pop 取出并返回队首，empty 返回是否为空。other(c) 把红蓝互换。</p>
+<pre><code class="language-text">所有 d[u,c] ← ∞，队列 Q 置空
+对 c 取红、蓝:
+    d[0,c] ← 0
+    Q.push((0,c))
+当 Q 非空:
+    (u,c) ← Q.pop()
+    对 adj[u] 里的 (v,颜色):
+        若 颜色 ≠ c，跳过
+        t ← other(c)
+        若 d[v,t] = ∞:
+            d[v,t] ← d[u,c]+1
+            Q.push((v,t))
+对每个 v:
+    ans[v] ← min(d[v,红], d[v,蓝])
+    若 ans[v] 仍为 ∞，改为 −1
+</code></pre>
+<p><strong>证明</strong>　起点两种状态涵盖所有首边。每走一步只允许当前要求的颜色，再把要求翻转，所以状态图中的每条路都符合交替规则。反过来，每条合法路线都能按这个规则逐步走出，且长度不变。状态图的边长全是 1，BFS 首次发现即为最短。对终点的两种状态取小值即可。</p>
+<p>有 2n 个状态，每个入队至多一次。原图每条出边至多被扫描两次，时间 <strong>O(n+m)</strong>，不含原邻接表的额外空间 <strong>O(n)</strong>。自环也可能改变下一步允许的颜色，不能直接丢弃。<a href="#design">对照 2021 权为 1、2 的最短路</a></p>
+</div></details>
+<h3>四·2　合并两棵伸展树，再用合并实现删除，4 分</h3>
+<p>S 中所有键都小于 T 中所有键，树内无重复。写出 Merge(S,T) 和 Delete(H,x)。先考虑「想把 T 整棵挂上去，S 的哪个结点一定空着右孩子」。</p>
+<details class="quiz"><summary>合并为什么选最大键？删除根后为什么能直接复用 Merge？</summary><div class="answer"><p><strong>合并</strong>　顺着 S 的右指针走到底，找到最大键 p，伸展到根。旋转保持中序，p 仍最大，因此它的右子树必为空。把 T 接到这里，左边都比 p 小，右边都比 p 大。</p>
+<p><strong>删除</strong>　先把待删结点 x 伸展到根。摘下它的左右子树 L 和 R，所有左键都小于所有右键。释放旧根，调用 Merge(L,R)。举例，删掉中序为 1、3、5、6、8 的树中的 5，就把含 1、3 的树和含 6、8 的树拼起来，3 成为新根。</p>
+<pre><code class="language-text">Merge(S,T):
+    若 S 为空，返回 T
+    若 T 为空，返回 S
+    p ← S
+    当 p.right 非空，p ← p.right
+    Splay(p, NIL)
+    p.right ← T
+    T.parent ← p
+    pull(p)
+    返回 p
+
+Delete(H,x):                      # x 为树中结点指针
+    Splay(x, NIL)
+    L ← x.left，R ← x.right
+    若 L 非空，L.parent ← NIL
+    若 R 非空，R.parent ← NIL
+    x.left ← NIL，x.right ← NIL
+    仅释放 x
+    返回 Merge(L,R)
+</code></pre>
+<p>Splay(p,NIL) 把 p 旋到根并维护父指针，pull(p) 用孩子信息更新子树大小。未存附加信息可略过 pull。若传入的是键值，先查找，未找到则保留原集合。两种操作的时间均摊 <strong>O(log n)</strong>，单次最坏 <strong>O(n)</strong>。不要在每次合并前逐点扫描验证大小关系，题目已给出该前提。</p>
+<p><a href="#design">对照 2021 文本翻转</a>　那道题要保留两端，只把中间一段隔离出来。这道题删一个点，转到根后留下两棵有序的子树即可。</p>
+</div></details>
+<p><a href="#extPast">回看外排序三题</a>　·　<a href="#past1">开始 2021 卷</a></p>
+</div>
+   <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
+  </section><section id="past1" data-kind="练" data-num="7">
+   <div class="tagline"><span class="tag">真题</span><span>07</span><a href="#past1" aria-label="定位本节">#</a></div>
+   <h2>2021 卷 · 选择与填空</h2><div class="ref">2021–22 期末卷 PDF p.2，题面按考点转述</div>
    <div class="lesson"><p>请配合手里的原卷作答。先独立写，再展开对应小题看推导。此处是<strong>自行推导的参考解法</strong>，不代表官方答案，也不把旧卷题量、分值当作今年的安排。原 PDF 第一页为说明，实际习题从第二页起。</p>
 <details class="quiz"><summary>一·1　a 在最前，b、c、d 汇到 e，再从 e 指向 f、g。共有多少种拓扑序？</summary><div class="answer"><p>a 之后 b、c、d 任意排列，有 3!=6 种。全齐以后才能放 e。最后 f、g 可交换，共 6×2=<strong>12</strong> 种。只有这几层之间有完全的先后限制，才能直接乘阶乘。遇到部分依赖就用<a href="#topo">逐层试零入度点</a>。</p>
 </div></details>
@@ -2981,9 +3655,9 @@ expose(l,r):                    # 真实位置从 1 起
 </div></details>
 </div>
    <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
-  </section><section id="past2" data-kind="练" data-num="2">
-   <div class="tagline"><span class="tag">真题</span><span>02</span><a href="#past2" aria-label="定位本节">#</a></div>
-   <h2>二 · 图、Top K、散列与 B 树</h2><div class="ref">2021–22 期末卷 PDF p.3，二·1–4</div>
+  </section><section id="past2" data-kind="练" data-num="8">
+   <div class="tagline"><span class="tag">真题</span><span>08</span><a href="#past2" aria-label="定位本节">#</a></div>
+   <h2>2021 卷 · 图、Top K、散列与 B 树</h2><div class="ref">2021–22 期末卷 PDF p.3，二·1–4</div>
    <div class="lesson"><details class="quiz"><summary>二·1　有向带权图从 0 起做 BFS，求后序区间。区间包含是否足以推出可达？</summary><div class="answer"><p>权只用于给树边加注，BFS 不按权挑点。0 先发现 1、3。出队 1 时发现 2、4。出队 3 时 1、4 已经发现，所以不再画边。出队顺序 0,1,3,2,4。</p>
 <pre><code class="language-text">             0
         3 ↙     ↘ 9
@@ -3108,9 +3782,9 @@ expose(l,r):                    # 真实位置从 1 起
 </div></details>
 </div>
    <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
-  </section><section id="past3" data-kind="练" data-num="3">
-   <div class="tagline"><span class="tag">真题</span><span>03</span><a href="#past3" aria-label="定位本节">#</a></div>
-   <h2>二 · 红黑树、AVL 与循环广义表</h2><div class="ref">2021–22 期末卷 PDF p.3–4，二·5–7</div>
+  </section><section id="past3" data-kind="练" data-num="9">
+   <div class="tagline"><span class="tag">真题</span><span>09</span><a href="#past3" aria-label="定位本节">#</a></div>
+   <h2>2021 卷 · 红黑树、AVL 与广义表</h2><div class="ref">2021–22 期末卷 PDF p.3–4，二·5–7</div>
    <div class="lesson"><details class="quiz"><summary>二·5　依次插入 13、11、3、7、5、2、10、9，逐步画红黑树。</summary><div class="answer"><p>原题用黑圆、红方。下方逐步图用圆形黑点和方形红点，并在文字中保留 B、R 标识，· 是空。每次先画插入位置，再按父和叔判断。</p>
 <div class="demo" data-demo="rbpaper"></div>
 <pre><code class="language-text">13   13B
@@ -3147,9 +3821,9 @@ L₃  →  c  →  d  → @L₂ → NIL
 </div></details>
 </div>
    <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
-  </section><section id="fill" data-kind="练" data-num="4">
-   <div class="tagline"><span class="tag">真题</span><span>04</span><a href="#fill" aria-label="定位本节">#</a></div>
-   <h2>三 · 算法填空的五个空</h2><div class="ref">2021–22 期末卷 PDF p.4，第三题</div>
+  </section><section id="fill" data-kind="练" data-num="10">
+   <div class="tagline"><span class="tag">真题</span><span>10</span><a href="#fill" aria-label="定位本节">#</a></div>
+   <h2>2021 卷 · 算法填空</h2><div class="ref">2021–22 期末卷 PDF p.4，第三题</div>
    <div class="lesson"><p>冒泡最少相邻交换数等于严格逆序对数。翻回原卷先用笔圈两处不同寻常的地方。左半 [left,mid] 正向复制，右半 [mid+1,right] <strong>反向</strong>复制到临时数组，两个最小的未取元素恰好在两端。index1 向右，index2 向左。</p>
 <details class="quiz"><summary>先自己写出比较条件、右边出列、跨段计数、合并函数和总返回值，再核对五空。</summary><div class="answer"><p>下面给一版显式处理耗尽和重复值的填法。两个下标只在所属半段还有元素时才参与比较。</p>
 <pre><code class="language-cpp">(1) index1 &lt;= mid &amp;&amp; (index2 &lt;= mid || temp[index1] &lt;= temp[index2])
@@ -3164,9 +3838,9 @@ L₃  →  c  →  d  → @L₂ → NIL
 </div></details>
 </div>
    <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
-  </section><section id="design" data-kind="练" data-num="5">
-   <div class="tagline"><span class="tag">真题</span><span>05</span><a href="#design" aria-label="定位本节">#</a></div>
-   <h2>四 · 两道设计与证明题</h2><div class="ref">2021–22 期末卷 PDF p.5，第四题</div>
+  </section><section id="design" data-kind="练" data-num="11">
+   <div class="tagline"><span class="tag">真题</span><span>11</span><a href="#design" aria-label="定位本节">#</a></div>
+   <h2>2021 卷 · 两道设计与证明题</h2><div class="ref">2021–22 期末卷 PDF p.5，第四题</div>
    <div class="lesson"><details class="quiz"><summary>四·1　稀疏无向连通图，权值只有 1、2，求 s 到 t 的最短距离。能否做到线性时间？</summary><div class="answer"><p><strong>思想</strong>　把每条权 2 的无向边 u—v 换成 u—x—v，x 是这一条边独占的新点，两条新边均为 1；权 1 保持原样。不能让不同的边共用中间点，否则会出现原图不存在的捷径。</p>
 <div class="demo" data-demo="bfs12"></div>
 <p><strong>接口</strong>　邻接表 add(u,v) 加入一条无向单位边，记录两个方向；neighbors(u) 返回相邻点。队列 push(x) 尾插、pop() 移除并返回队首、empty() 判断是否为空。函数输入原图 G 和 s,t，输出整数距离。</p>
@@ -3356,7 +4030,7 @@ X ← R.left
 </div>
    <div class="mark"><span>这一节学得怎样？</span><button data-state="retry">再练</button><button data-state="done">已掌握</button></div>
   </section>
-  <nav class="ends"><a href="#past1">←　2021–22 逐题复盘</a>
+  <nav class="ends"><a href="#years">←　历年题型与题解</a>
   <a href="#sprint">下一章　合卷速查与计划 →</a></nav></article><article data-ch="recap" data-name="合卷速查与计划">
   <div class="intro "><div class="eyebrow">REVIEW　/　06</div><h1>合卷速查与计划</h1><p>看题眼，回忆第一步。需要重学的地方可以直接跳回讲解。</p></div>
   <section id="sprint" data-kind="读" data-num="1">
@@ -3495,7 +4169,7 @@ X ← R.left
 <tr>
 <td>12/23</td>
 <td>外排序</td>
-<td>写出冻结表、败者树前三次更新，并算出最佳归并的读写数</td>
+<td>做<a href="#extPast">2022 三题</a>，再用<a href="#extOld">历年变式</a>练段数、趟数和最少读写</td>
 </tr>
 <tr>
 <td>12/24</td>
@@ -3916,6 +4590,76 @@ trees('avlpaper','真题二·6 · AVL 连续插 2 再插 11',[
   [b12(p2,[['s','x1',1],['x1','a',1],['s','b',1],['a','t',1],['b','x2',1],['x2','t',1]],['sx1','x1a','bx2','x2t'],{},'每条权 2 边独占一个虚点 x₁、x₂'),'把每条权 2 边拆成两条权 1 边；绝不能让不同边共用虚点！'],
   [b12(p2,[['s','x1',1],['x1','a',1],['s','b',1],['a','t',1],['b','x2',1],['x2','t',1]],['sb','bx2','x2t'],{s:0,x1:1,b:1,a:2,x2:2,t:3},'单位边 BFS 逐层推进：O(n+m) 算出 d[t]=3'),'新图点数 n+q、边数 m+q，直接 BFS 即可 O(n+m) 求得精确最短距。']
  ]}
+}
+// 2022 paper. Preserve the identity of each run while its leading key changes.
+{
+ const input=[10,7,9,4,8,5,6,3,2,1], steps=[], runs=[[]]
+ let live=input.slice(0,3), frozen=[], unread=input.slice(3)
+ function frame(note) {
+   live.sort((a,b)=>a-b)
+   const show=a=>a.length?a.join('  '):'—'
+   const view='<div class="runview">'+
+     [['未读',show(unread)],['可选',show(live)],['冻结',show(frozen)],
+      ...runs.map((r,i)=>['第 '+(i+1)+' 串',show(r)])]
+     .map(([name,value])=>'<span>'+name+'</span><b>'+value+'</b>').join('')+'</div>'
+   steps.push([view,note])
+ }
+ frame('先装前三条，候选栏按从小到大列出。下一次输出谁？')
+ while(live.length||frozen.length){
+   if(!live.length){
+     live=frozen; frozen=[]; runs.push([])
+     frame('本段已经没有可选记录，解除冻结，开始第 '+runs.length+' 串。')
+   }
+   const x=live.shift(), y=unread.shift()
+   runs.at(-1).push(x)
+   if(y!==undefined)(y<x?frozen:live).push(y)
+   frame('输出 '+x+'。'+(y===undefined?(live.length||frozen.length?'没有新的输入，继续排空工作区。':'结束。三串长度分别是 3、4、3。'):
+     '读入 '+y+(y<x?'，比 '+x+' 小，冻结。':'，可以继续参加本段。')))
+ }
+ labs.run22={title:'一·6　冻结与解冻',steps}
+}
+{
+ const steps=[], keys=[0,11,6,20,3,9,4,20,12], L=Array(8).fill(0)
+ const pos=[[232,22],[232,82],[116,143],[348,143],[58,204],[174,204],[290,204],[406,204]]
+ for(let j=0;j<8;j++) pos.push([29+58*j,266])
+ function frame(hot,note){
+   let drawing=''
+   for(let i=1;i<=15;i++){
+     const [x,y]=pos[i], [X,Y]=pos[i>>1]
+     drawing+='<line x1="'+x+'" y1="'+y+'" x2="'+X+'" y2="'+Y+'" stroke="var(--light)" stroke-width="1.4"/>'
+   }
+   pos.forEach(([x,y],i)=>{
+     const selected=hot.includes(i), run=i>=8?i-7:L[i], w=i<8?82:50
+     const color=selected?'var(--red)':i===0?'var(--green)':'var(--ink)'
+     const label=i===0?'冠军':i<8?'L['+i+']':'R'+run
+     const value=!run?'·':i<8?'R'+run+' / '+keys[run]:keys[run]
+     drawing+='<g transform="translate('+x+' '+y+')" text-anchor="middle">'+
+       '<rect x="'+(-w/2)+'" y="-20" rx="8" width="'+w+'" height="40" fill="'+(selected?'var(--tint)':i===0?'var(--mint)':'var(--paper)')+'" stroke="'+(selected?color:'var(--line)')+'" stroke-width="2"/>'+
+       '<text y="-4" fill="'+color+'" font-size="12">'+label+'</text><text y="13" font-size="15" font-weight="bold" fill="'+color+'">'+value+'</text></g>'
+   })
+   steps.push([svg(464,288,'八路败者树。'+note,drawing),note])
+ }
+ function match(p,a,b){
+   const first=keys[a]<=keys[b]
+   L[p]=first?b:a
+   return first?a:b
+ }
+ frame([], '从下往上看。最下方是各路队首，内部每格写输家的路号和关键码。')
+ const a=match(4,1,2), b=match(5,3,4), c=match(6,5,6), d=match(7,7,8)
+ frame([4,5,6,7],'最下面四场留下 R1、R3、R5、R7。往上走的值分别是 6、3、4、12。')
+ const left=match(2,a,b), right=match(3,c,d)
+ frame([2,3],'3 胜 6，4 胜 12。两场输家分别是 R2、R8。')
+ L[0]=match(1,left,right)
+ frame([0,1],'3 胜 4，根留下 R6。冠军 R4 输出关键码 3。')
+ const last=L[0]
+ keys[last]=7; L[0]=0
+ let current=match(5,last,L[5])
+ frame([11,5],'R4 补 7。第一场，7 胜 20，L[5] 仍放 R3。')
+ current=match(2,current,L[2])
+ frame([2],'第二场，7 输给 6。L[2] 改成 R4，R2 带着 6 继续。')
+ L[0]=match(1,current,L[1])
+ frame([1,0],'最后 6 输给 4，R2 留在根。新冠军是 R6，下一次将输出 4。')
+ labs.loser22={title:'二·3　建树与重赛',steps}
 }
 function initDemo(el){
  const {title,steps}=labs[el.dataset.demo]
