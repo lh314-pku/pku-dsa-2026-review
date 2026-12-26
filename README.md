@@ -8,9 +8,9 @@
 
 ## 集合论与图论 · 2026 秋图论部分
 
-[在线阅读](https://lh314-pku.github.io/pku-dsa-2026-review/graph/)　[全书 PDF](graph/review.pdf)　[33 道指定作业](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#hw7)　[回放索引](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#listen)　[合卷自测](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#mock)
+[在线阅读](https://lh314-pku.github.io/pku-dsa-2026-review/graph/)　[往年题与变式](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#past)　[两张综合图](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#pastMix)　[33 道指定作业](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#hw7)　[回放索引](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#listen)　[合卷自测](https://lh314-pku.github.io/pku-dsa-2026-review/graph/#mock)　[旧版 PDF（不含往年题）](graph/review.pdf)
 
-覆盖教学单元 6–14（70 节讲义、97 个折叠自测、25 组交互分步图与核心算法伪代码）和 33 道指定习题，另附课堂回放定位、彼得森图专题与 45 分钟合卷小测。星号是学习建议。讲义、回放和个人作业原件均不随站发布。用 Node.js 22+ 和 marked 17 执行 `node graph/build.cjs` 可重建网页，打印全书可同步生成 A4 PDF。
+覆盖教学单元 6–14，共 81 节、35 组交互分步图和 152 个折叠自测，含 33 道指定习题、50 道往年题分题练习（P01–P50）和 5 道自拟图算法题（S01–S05）。另附课堂回放定位、彼得森图专题与 45 分钟合卷小测。七份往年专题按知识点归类，供练习不同问法。解析为独立推导，星号是学习建议。讲义、往年题、回放和个人作业原件均不随站发布。用 Node.js 22+ 和 marked 17 执行 `node graph/build.cjs` 可重建网页。
 
 ## 北大数算 A · 2026 秋期末笔试（第 7–12 章）
 

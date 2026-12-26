@@ -15,6 +15,7 @@ const chapters=[
  ['13','匹配','支配、覆盖、独立与匹配','每题先说清选谁、管谁，再看局部能否改进和全局是否最优。'],
  ['14','算法','图算法与网络','从一个具体目标选择算法，手算关键状态，解释为什么能停。'],
  ['work','作业','33 道指定习题','按教材题号编排。先读题意和提示，自己写下第一步，再展开推导。'],
+ ['past','往年题','往年题与变式','50 道分题练习，另附 5 道自拟题补齐图算法。先独立作答，再展开看证明。'],
  ['replay','回放','课堂回放与复习路线','从课堂的一个问题出发，沿着证明的关键一步回到讲义。']
 ].map(([id,short,title,desc],i)=>{
  const sections=read('notes/'+id+'.md').split(/^## /m).slice(1).map((part,j)=>{
@@ -25,6 +26,40 @@ const chapters=[
  return {id,short,title,desc,sections,n:i&&i<=9?id:''}
 })
 const sections=chapters.flatMap(c=>c.sections)
+// Link each question to the concept that supplies the first step of its solution.
+const practice={
+ havel:{P01:'简单图化',P02:'允许环与重边'},
+ iso:{P03:'四点图分类',P04:'两弧有向图',P05:'三元集上的函数'},
+ directed:{P06:'划分强分支'},cuts:{P07:'连通度与最小度',P50:'删点与边着色'},
+ degree:{P08:'最小度保证连通'},distance:{P09:'分支与边数',P10:'补图直径'},
+ euler:{P11:'竞赛图反例'},splice:{P12:'二进制圆环',P13:'字母轮盘'},
+ ore:{P14:'向下取整的反例'},grin:{P15:'三连通够吗'},
+ ham:{P16:'最长圈的后继'},prufer:{P17:'从编码读直径',P20:'删边与收缩'},
+ basis:{P18:'圈秩与割集秩',P19:'四个回路、五个割集'},
+ tournament:{P21:'分解完全图'},tree:{P22:'传消息的范围'},
+ minors:{P23:'补回缺行数树'},inc:{P24:'两种矩阵的秩'},powers:{P25:'数有向回路'},
+ face:{P26:'外面次数'},dual:{P27:'极大外平面图',P28:'对偶的度',P29:'嵌入与同构',P31:'自补且自对偶'},
+ obstruction:{P30:'彼得森图的围长'},planar:{P47:'六点图的边数界'},
+ polynomial:{P32:'二部图分情况',P33:'完全图接叶子',P48:'两格方框'},
+ color:{P34:'最小度与色数',P37:'补图色数',P38:'同态与着色'},
+ edgecolor:{P35:'边色数',P36:'双打赛程'},longest:{P39:'有向路径与着色'},
+ cover:{P40:'两条等式'},sets:{P41:'完全二部图的五个数',P49:'从图中找覆盖'},
+ tutte:{P42:'匹配判据',P45:'树的完美匹配'},enumerate:{P43:'极大与极小'},
+ augment:{P44:'极大匹配的大小'},hall:{P46:'偏序与反链'},
+ mst:{S01:'铺路与赶路'},postman:{S02:'走遍边与走遍点'},pert:{S03:'工期与最大流'},
+ assign:{S04:'稳定与收益'},central:{S05:'用两个三角形算指标'}
+}
+const concepts=new Map()
+for(const [key,items] of Object.entries(practice)){
+ const section=sections.find(s=>s.key===key)
+ if(!section)throw Error('missing section '+key)
+ const entries=Object.entries(items)
+ section.raw+='\n\n**'+(entries[0][0][0]==='S'?'自拟练习':'往年题练习')+'**　'+entries.map(([id,label])=>{
+   if(concepts.has(id))throw Error('duplicate practice '+id)
+   concepts.set(id,section)
+   return '['+id+' '+label+'](#'+id+')'
+ }).join('　')
+}
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 let questions=0
 function content(s){
@@ -33,18 +68,36 @@ function content(s){
  const parsed=show(s.replace(/^\?\?\? (.*)\n([\s\S]*?)^!!!$/gm,(_,q,a)=>{
    questions++
    const number=q.match(/^(\d+)[.](\d+)　/)
-   const id=number?' id="q'+number[1]+'_'+number[2]+'"':''
+   const past=q.match(/^([PS]\d\d)　/)
+   if(past){
+     const topic=concepts.get(past[1])
+     if(!topic)throw Error('missing topic '+past[1])
+     a+='\n\n[回到讲义 · '+topic.num+' '+topic.name+'](#'+topic.key+')'
+   }
+   const id=number?' id="q'+number[1]+'_'+number[2]+'"':past?' id="'+past[1]+'"':''
    const k=qu.push(`<details class="quiz"${id}><summary>${esc(q)}</summary><div class="answer">${show(a)}</div></details>`)
    return '\n\n@question'+k+'\n\n'
  }))
  return parsed.replace(/<p>@question(\d+)<\/p>/g,(_,k)=>qu[k-1])
 }
 const badge={'★':'★ 优先','基':'基础','补':'补充','读':'导读','练':'练习'}
+const routes={
+ '06':['past6','可图化与函数图'], '07':['past7','删点与补图直径'],
+ '08':['past8','圆环与最长圈'], '09':['past9','树的编码、割集和传播'],
+ '10':['past10','矩阵数树和回路'], '11':['past11','平面性与对偶'],
+ '12':['past12','双打排程与色多项式'], '13':['past13','五种数与匹配判据'],
+ '14':['past14','五道图算法综合题']
+}
 function page(c,i){
  let intro=i===0?`<div class="titleart">${read('cover.svg')}</div><div class="eyebrow">2026 秋　/　集合论与图论</div>
  <h1>图论入门与复习</h1><p>教学单元 6–14　·　从第一张图到第一份证明</p>
- <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#hw7">33 道作业 ↗</a><a href="#mock">合卷自测 ↗</a><a href="review.pdf" download="图论入门与复习-2026秋.pdf">下载 PDF ↓</a></div>`:
- `<div class="eyebrow">${i<=9?'UNIT　'+c.id:i===10?'PRACTICE　/　33':'LECTURES　/　2026'}</div><h1>${c.title}</h1><p>${c.desc}</p>`
+ <div class="begin"><a class="solid" href="#tools">零基础开始　→</a><a href="#past">往年题 ↗</a><a href="#hw7">33 道作业 ↗</a><a href="#mock">合卷自测 ↗</a><a href="review.pdf" download="图论入门与复习-2026秋.pdf">旧版 PDF ↓</a></div>`:
+ `<div class="eyebrow">${i<=9?'UNIT　'+c.id:c.id==='work'?'PRACTICE　/　33':c.id==='past'?'PRACTICE　/　50 + 5':'LECTURES　/　2026'}</div><h1>${c.title}</h1><p>${c.desc}</p>`
+ if(routes[c.id]){
+   const [id,label]=routes[c.id]
+   intro+=`<div class="begin"><a href="#${id}">${c.id==='14'?'自拟练习':'往年题'}　·　${label} →</a></div>`
+ }
+ if(c.id==='past')intro+='<div class="begin"><button id="pastDraw">随机抽一道往年题</button><a href="#pastMix">两张综合图 →</a><a href="#past14">补练图算法 →</a></div>'
  return `<article data-ch="${c.id}" data-name="${c.title}">
   <div class="intro ${i===0?'hero':''}">${intro}</div>
   ${c.sections.map(s=>`<section id="${s.key}" data-kind="${s.type}" data-num="${s.num}">
@@ -78,10 +131,10 @@ const output=`<!doctype html>
  <main>${chapters.map(page).join('')}</main>
 </div>
 <dialog id="finder"><form method="dialog"><strong id="label">搜索全书</strong><button>关闭</button></form>
- <input id="term" type="search" autocomplete="off" placeholder="试试「割点」「霍尔」或题号 8.7" aria-label="搜索笔记">
+ <input id="term" type="search" autocomplete="off" placeholder="试试「割点」、作业 8.7 或往年题 P19" aria-label="搜索笔记">
  <div id="results"></div></dialog>
 <dialog id="printing"><form method="dialog"><strong>打印或另存 PDF</strong><button>关闭</button></form>
- <p>打印时会自动展开答案。选择打印范围后，在系统对话框中选择打印机或另存为 PDF。也可以<a style="color:var(--red)" href="review.pdf" download="图论入门与复习-2026秋.pdf">下载排好版的全书</a>。</p>
+ <p>打印时会自动展开答案。选择打印范围后，在系统对话框中选择打印机或另存为 PDF。也可以<a style="color:var(--red)" href="review.pdf" download="图论入门与复习-2026秋.pdf">下载不含往年题的旧版 PDF</a>。</p>
  <div class="options"><button id="current">本章</button><button id="entire">全书</button></div></dialog>
 <a id="up" href="#map" aria-label="回到本章开头">↑</a>
 <script>${read('labs.js')}\n${read('book.js')}</script>

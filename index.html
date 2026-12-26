@@ -160,23 +160,25 @@ main{flex:1;padding:30px 0 56px}
         <div class="badge-icon">图</div>
         <div>
           <h2 class="card-title">集合论与图论 · 图论入门与复习</h2>
-          <div class="card-sub">单元 6–14 · 70 节讲义 · 33 道指定作业 · 25 组分步图</div>
+          <div class="card-sub">单元 6–14 · 81 节 · 33 道指定作业 · 35 组分步图</div>
         </div>
       </div>
-      <p class="card-desc">零基础助教精修版：拆解每一步证明与构造逻辑，覆盖基本概念、连通性、欧拉/哈密顿、树、矩阵、平面图、着色、匹配与图算法。</p>
+      <p class="card-desc">从画第一张图开始，逐步学会计数、构造和证明。七份往年题按知识点整理成 50 道练习，图算法另配 5 道自拟题。每个单元都有对应的讲义和练习。</p>
       <div class="prog-box">
         <div class="prog-meta">
-          <span>已掌握 <strong id="graphDone">0 / 70</strong> 节</span>
+          <span>已掌握 <strong id="graphDone">0 / 81</strong> 节</span>
           <span class="retry-pill" id="graphRetry">再练 0</span>
         </div>
         <div class="bar-track"><div class="bar-fill" id="graphBar"></div></div>
       </div>
       <div class="cta-row">
         <a class="btn-main" href="./graph/index.html">进入图论复习笔记 →</a>
-        <a class="btn-pdf" href="./graph/review.pdf" download="图论入门与复习-2026秋.pdf">下载全书 PDF ↓</a>
+        <a class="btn-pdf" href="./graph/review.pdf" download="图论入门与复习-2026秋.pdf">旧版 PDF（不含往年题）↓</a>
       </div>
       <div class="links">
         <a href="./graph/index.html#tools">数学先修与起手式</a>
+        <a href="./graph/index.html#past">往年题与变式</a>
+        <a href="./graph/index.html#pastMix">两张六点综合图</a>
         <a href="./graph/index.html#hw7">33 道指定作业</a>
         <a href="./graph/index.html#petersen">彼得森图专题</a>
         <a href="./graph/index.html#memo">六轮自查与易错点</a>
@@ -254,9 +256,9 @@ function renderStats(){
   document.getElementById('dsaDone').textContent=`${dDone} / 88`;
   document.getElementById('dsaRetry').textContent=`再练 ${dRetry}`;
   document.getElementById('dsaBar').style.width=`${Math.min(100,dDone/88*100)}%`;
-  document.getElementById('graphDone').textContent=`${gDone} / 70`;
+  document.getElementById('graphDone').textContent=`${gDone} / 81`;
   document.getElementById('graphRetry').textContent=`再练 ${gRetry}`;
-  document.getElementById('graphBar').style.width=`${Math.min(100,gDone/70*100)}%`;
+  document.getElementById('graphBar').style.width=`${Math.min(100,gDone/81*100)}%`;
   document.getElementById('totalDone').textContent=`${dDone+gDone} / 122 节`;
   document.getElementById('totalRetry').textContent=`${dRetry+gRetry} 节`;
 }

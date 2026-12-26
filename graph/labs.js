@@ -165,6 +165,82 @@ const pictures=(()=>{
   s('外五圈是最短圈之一。试着找更短的圈，先问要跨几条辐条。','','01 12 23 34 40',{tags}),
   s('沿高亮边走 1、2、3、4、4′、2′、0′、3′、1′、1，恰好只漏掉 0。','1234abcde','12 23 34 4e ce ac da bd 1b',{tags})
  ],[460,354],17)
+ // Diagrams reconstructed from the topic sheets. No source documents are embedded.
+ const pScc={c:[60,38],d:[60,168],e:[220,103],i:[348,35],h:[420,104],f:[190,199],g:[348,199]}
+ add('pastScc','沿箭头找能回来的点',pScc,'cd de ec ei ih he ef eg fg',[
+   s('先找从 e 出发能返回 e 的路线。','','',{arrows:true}),
+   s('两个圈共用 e，五个点可以互相到达。','cdeih','cd de ec ei ih he',{arrows:true}),
+   s('f 能到 g，g 无法回来。它们各是一个单点强连通分支。','cdeih','fg',{arrows:true,blue:'f',gold:'g'})
+ ],[460,235])
+ const kp={A:[85,56],B:[85,180],1:[365,32],2:[365,118],3:[365,204]}
+ add('pastDirac','K₂,₃ 的交替路径',kp,'A1 A2 A3 B1 B2 B3',[
+   s('两侧分别有 2、3 个点。最小度是 2。','AB','',{blue:'123'}),
+   s('交替走 1–A–2–B–3，五个点恰好各经过一次。','AB','A1 A2 B2 B3',{blue:'123'}),
+   s('两端 1 和 3 在同一侧，不能直接相连。任一圈在两侧用点数相等。','13','A1 A2 B2 B3')
+ ],[460,236])
+ const lc={A:[88,57],B:[148,188],C:[310,188],D:[372,57],E:[310,29],F:[148,29],x:[201,92]}
+ const rim='AB BC CD DE EF FA'
+ add('pastLongest','最长圈反证 · 接触点与后继',lc,rim+' Ax xD',[
+   s('把 A、D 看成接触点 u、v。x 代表可以经过的圈外部分。','AD',rim,{blue:'x'}),
+   s('沿 A→B→C→D→E→F→A 读圈，对应后继是 B 和 E。假设它们之间还有一条边。','BE','BE',{edges:rim+' Ax xD BE',dashed:['BE']}),
+   s('走 A–x–D–C–B–E–F–A，原圈的点全在，还多了 x。因而后继之间不能有这条边。','BE','Ax xD CD BC BE EF FA',{edges:rim+' Ax xD BE',blue:'x',remove:['AB','DE']})
+ ],[460,221])
+ const bt={A:[75,78],B:[230,78],C:[385,78],D:[75,214],E:[230,214],F:[385,214]}
+ const refs={curve:{AC:-106},dashed:['AC','DE','EC','CF'],text:[[55,151,'a'],[133,169,'b'],[211,147,'c'],[310,65,'d'],[310,240,'e'],[230,18,'f'],[150,240,'g'],[323,166,'h'],[408,152,'i']]}
+ add('pastBasis','实线为树枝，虚线为弦',bt,'AD AE BE BC EF AC DE EC CF',[
+   s('先找五条树枝 a 到 e。边名在旁边，端点名在圆内。','','',refs),
+   s('加入 f 后，树中从 A 到 C 走 b、c、d。得到基本回路 {b,c,d,f}。','AC','AC AE BE BC',refs),
+   s('先只看树。删掉 c，右上两点 B、C 与其余四点断开。','BC','BC',{...refs,only:['AD','AE','BC','EF'],blue:'ADEF',text:[]}),
+   s('回到原图。高亮边跨越两侧，正好是 {c,f,h,i}。','BC','BE AC EC CF',{...refs,blue:'ADEF'})
+ ],[460,262])
+ add('pastMatrix','五列还原成五条边',{A:[121,36],B:[342,36],C:[342,200],D:[121,200]},'AD AB CD AC BC',[
+   s('圆内是行名，边上是列号。第 1、3 列只看见一个 1，另一端接到缺行 D。','D','AD CD',{weight:{AD:1,AB:2,CD:3,AC:4,BC:5}}),
+   s('选 1、3、4 围成三角形，漏掉 B。','','AD CD AC',{weight:{AD:1,AB:2,CD:3,AC:4,BC:5}}),
+   s('选 2、4、5 围成另一个三角形，漏掉 D。','','AB AC BC',{weight:{AD:1,AB:2,CD:3,AC:4,BC:5}}),
+   s('例如选 1、2、5，就能把四点都连起来。其他合法组选法同理。','','AD AB BC',{weight:{AD:1,AB:2,CD:3,AC:4,BC:5}})
+ ],[460,236])
+ add('pastWalk','回路题 · 外框四点和中心 5',{1:[115,211],2:[345,211],3:[345,31],4:[115,31],5:[230,121]},'14 12 34 32 45 25 51 53',[
+   s('沿箭头行进，长度不超过四，按起点区分闭通路。','','',{arrows:true}),
+   s('三组点依次为 {1,3}、{2,4}、{5}。每一步只能去下一组。','13','',{arrows:true,blue:'24',gold:'5'}),
+   s('从 5 出发，可以走 5→1→4→5。改成从 1 出发，算作另一条回路。','5','51 14 45',{arrows:true})
+ ],[460,242])
+ const sh={0:[46,33],1:[46,303],2:[414,33],3:[300,102],4:[141,176],5:[160,102],6:[319,176],7:[414,303]}
+ add('pastDual','八点见证图 · 一个面对应一个点',sh,'01 02 04 05 14 17 23 26 27 35 36 45 46 67',[
+   s('外边界为 0–2–7–1–0。先数七个内面和一个外面。','','02 27 17 01'),
+   s('高亮三角面 014。与它共边的面分别为外面 0271、左下面 1764、三角面 045。','014','01 14 04'),
+   s('将面 014 对应到点 1。它的三个相邻面恰对应点 0、4、7。','1','01 14 17',{blue:'047'})
+ ],[460,335])
+ const tennis={}, names={A:'AB',B:'CD',C:'AE',D:'BC',E:'DE',a:'CE',b:'BE',c:'BD',d:'AD',e:'AC'}
+ for(let j=0;j<5;j++){
+   const t=-Math.PI/2+2*Math.PI*j/5
+   for(const [labels,r] of [['ABCDE',153],['abcde',72]])
+     tennis[labels[j]]=[230+r*Math.cos(t),184+r*Math.sin(t)]
+ }
+ add('pastTennis','每个顶点是一对搭档',tennis,'AB BC CD DE EA Aa Bb Cc Dd Ee ac ce eb bd da',[
+   s('两对搭档没有共同成员才连边。每个顶点有三个邻点。','','',{tags:names}),
+   s('第一天三场。AB 对 CD、AC 对 BD、AD 对 BC。六个二人组各只出现一次。','','AB ce Dd',{tags:names}),
+   s('第二天四场。看高亮边的八个端点，没有一对搭档重复出场。','','Aa eb BC DE',{tags:names}),
+   s('第三天四场。比赛之间可以复用选手，不可复用同一对搭档。','','EA bd CD ac',{tags:names}),
+   s('第四天四场。四天的高亮边合起来，恰好是全部 15 条边。','','Ee da Cc Bb',{tags:names})
+ ],[460,342],21)
+ const dense={A:[70,70],B:[230,70],C:[390,70],D:[70,203],E:[230,203],F:[390,203]}
+ const arc={AC:-98,DF:98}
+ add('pastDense','图甲 · 交叉处不是顶点',dense,'AB BC DE EF AD BE CF AE DB BF EC AC DF',[
+   s('题图。先数六个点各自的度。上、下弧线各算一条边。','','',{curve:arc}),
+   s('B、E 各自邻接其他所有点。缺的两对是 AF、CD。','BE','AB BC BE DB BF AE DE EF EC',{curve:arc}),
+   s('先给 B、E 着色，再看剩下的四圈 A–C–F–D–A。','B','AC CF DF AD',{curve:arc,blue:'E'}),
+   s('A 和 F 互不相邻。取其余四点能盖住所有边。','BCDE','',{curve:arc,blue:'AF'})
+ ],[460,274])
+ const waist={U:[230,32],V:[230,225],A:[35,128],B:[137,128],C:[323,128],D:[425,128]}
+ add('pastWaist','图乙 · 先找一组点割',waist,'UA UB UC UD VA VB VC VD AB CD',[
+   s('题图。腰部只有 AB 和 CD。先猜需要删掉几个点才能断开。'),
+   s('删 U 以后，V 仍与四个腰点相邻。','V','VA VB VC VD',{drop:'U'}),
+   s('再删 V。AB、CD 各成一块，两个点就足够断开。','AB','AB CD',{drop:'UV',blue:'CD'}),
+   s('恢复原图。第 1 色可给 UA、VB、CD，三条边两两不相接。','','UA VB CD'),
+   s('第 2 色给 UB、VA。','','UB VA'),
+   s('第 3 色给 UC、VD、AB。','','UC VD AB'),
+   s('第 4 色给 UD、VC。所有边都已涂到。','','UD VC')
+ ],[460,260])
  return gallery
 })()
 function drawGraph(g,s){

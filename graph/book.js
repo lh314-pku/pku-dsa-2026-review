@@ -35,6 +35,11 @@ function track(){
  if(anchor!==current){
    anchor=current
    toc.querySelectorAll('a').forEach(a=>a.classList.toggle('active',a.hash==='#'+anchor.id))
+   const active=toc.querySelector('.active')
+   if(active&&side.clientHeight){
+     const r=active.getBoundingClientRect(),box=side.getBoundingClientRect()
+     if(r.top<box.top||r.bottom>box.bottom)side.scrollTop+=r.top-box.top-side.clientHeight/3
+   }
  }
  one('#up').hidden=scrollY<400
  const bar=one('#readbar')
@@ -50,6 +55,21 @@ function syncToggleQuiz(){
  btn.disabled=!qs.length
  const allOpen=qs.length>0&&qs.every(q=>q.open)
  btn.textContent=allOpen?'收起本章解析':'展开本章解析'
+}
+// Some exercises share one figure, matrix or edge list above the questions.
+function positionQuiz(quiz){
+ if(!/^(P19|P23|P25|P4[7-9]|P50|S0[1-3])$/.test(quiz.id)){
+   quiz.scrollIntoView({block:'start'})
+   return
+ }
+ let given=quiz.previousElementSibling
+ while(given?.matches('.quiz'))given=given.previousElementSibling
+ if(!given)return quiz.scrollIntoView({block:'start'})
+ const top=one('header').offsetHeight+14
+ const bottom=quiz.querySelector('summary').getBoundingClientRect().bottom
+ const start=given.getBoundingClientRect().top-top
+ const end=Math.min(bottom-innerHeight+20,quiz.getBoundingClientRect().top-top)
+ window.scrollBy(0,Math.max(start,end))
 }
 function render(){
  const target=document.getElementById(location.hash.slice(1))
@@ -75,7 +95,7 @@ function render(){
  one('#up').href='#'+visible[0].id
  showMarks()
  syncToggleQuiz()
- if(quiz)quiz.scrollIntoView({block:'start'})
+ if(quiz)positionQuiz(quiz)
  else if(s===visible[0]) window.scrollTo(0,0)
  else s.scrollIntoView({block:'start'})
  track()
@@ -106,13 +126,15 @@ let filter=''
 function list(){
  out.replaceChildren()
  const q=norm(term.value)
- const matched=q.match(/^(?:习题)?(\d+)[.．](\d+)(?:$|[^0-9])/)
- const exercise=matched&&document.getElementById('q'+matched[1]+'_'+matched[2])
+ const matched=q.match(/^(?:习题|作业)?(\d+)[.．](\d+)(?:$|[^0-9])/)
+ const pastCode=q.match(/^(?:往年题|自拟题|练习)?([ps])(\d{1,2})$/)
+ const exercise=pastCode?document.getElementById(pastCode[1].toUpperCase()+pastCode[2].padStart(2,'0'))
+   :matched&&document.getElementById('q'+matched[1]+'_'+matched[2])
  if(exercise&&!filter){
     const a=document.createElement('a')
     a.href='#'+exercise.id
     const meta=document.createElement('small')
-    meta.textContent='指定作业　·　直接定位到题目'
+    meta.textContent=(pastCode?(pastCode[1]==='s'?'自拟练习':'往年题'):'指定作业')+'　·　直接定位到题目'
     a.append(meta,exercise.querySelector('summary').textContent)
     out.append(a)
  }
@@ -158,18 +180,20 @@ one('#toggleAllQuiz')?.addEventListener('click',()=>{
  qs.forEach(q=>q.open=open)
  syncToggleQuiz()
 })
-one('#randomQuiz')?.addEventListener('click',()=>{
- const allQ=all('.quiz')
+function drawQuiz(allQ){
  if(!allQ.length)return
  const pool=allQ.filter(q=>state.marks[q.closest('section')?.id]!=='done')
- const list=pool.length?pool:allQ
+ const fresh=pool.length?pool:allQ
+ const list=fresh.length>1?fresh.filter(q=>!q.id||'#'+q.id!==location.hash):fresh
  const picked=list[Math.floor(Math.random()*list.length)]
  picked.open=false
  const targetId=picked.id||picked.closest('section').id
  location.hash=targetId
  render()
- setTimeout(()=>picked.scrollIntoView({block:'center',behavior:'smooth'}),40)
-})
+ if(!picked.id)requestAnimationFrame(()=>picked.scrollIntoView({block:'center'}))
+}
+one('#randomQuiz').onclick=()=>drawQuiz(all('.quiz'))
+one('#pastDraw').onclick=()=>drawQuiz(all('article[data-ch="past"] .quiz[id^="P"]'))
 document.addEventListener('toggle',e=>{if(e.target.matches?.('.quiz'))syncToggleQuiz()},true)
 term.oninput=list
 term.onkeydown=e=>{if(!e.isComposing&&e.key==='Enter')out.querySelector('a')?.click()}
@@ -201,3 +225,4 @@ one('#entire').onclick=()=>printPage(true)
 addEventListener('beforeprint',before)
 addEventListener('afterprint',after)
 render()
+addEventListener('load',()=>{const quiz=document.querySelector('.quiz:target');if(quiz)positionQuiz(quiz)})

@@ -56,6 +56,9 @@ article[hidden]{display:none}
 section,.intro{background:var(--paper);border:1px solid var(--line);border-radius:15px;padding:36px clamp(20px,4.1vw,58px);margin:0 0 18px;box-shadow:var(--shade)}
 .intro{position:relative;overflow:hidden;padding-top:30px;padding-bottom:30px}
 .hero{padding-block:38px}
+.hero .begin{position:relative;max-width:66%}
+#pastDraw{background:#05665e;color:#fff;border-color:transparent;font-weight:600;padding:8px 14px}
+#pastDraw:hover{background:#08554e}
 .titleart{position:absolute;color:var(--red);right:3%;width:34%;max-width:315px;top:50%;transform:translateY(-50%);pointer-events:none}
 .eyebrow{font-size:13px;color:var(--red);font-weight:bold;letter-spacing:1.4px}
 h1{font:700 clamp(30px,3.2vw,44px)/1.4 var(--serif);letter-spacing:.5px;margin:8px 0}
@@ -160,6 +163,7 @@ td,th{max-width:250px;padding:9px 11px}
 .titleart{max-width:210px}
 }
 @media(max-width:540px){
+.hero .begin{max-width:100%}
 .bar,.layout,#tabs{padding-inline:11px}
 .bar button{padding:5px 7px}
 .old{font-size:12px;padding:4px 7px}
@@ -217,7 +221,7 @@ body.all article+article{break-before:page}
 .snapshots{display:none}
 .solid:hover{background:#08554e}
 .step>strong{line-height:1.45}
-@media(max-width:680px){.step{flex-wrap:wrap}.stepbtn{margin-left:auto}.begin{position:relative}.titleart{top:37%;width:23%;right:1%}.plot svg{min-width:0}}
+@media(max-width:680px){.step{flex-wrap:wrap}.stepbtn{margin-left:auto}.begin{position:relative}.titleart{top:68px;width:23%;right:1%}.plot svg{min-width:0}}
 @media print{
 .demo{display:block!important;break-inside:avoid;overflow:visible;margin:10pt 0}
 .demo .step,.demo .plot,.demo .caption{display:none}
