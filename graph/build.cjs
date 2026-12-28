@@ -121,7 +121,7 @@ const output=`<!doctype html>
  <button id="search">搜索 <kbd>/</kbd></button><button id="mode">深色</button><button id="print">打印</button>
  <a class="old hub" href="../index.html">首页</a>
  <a class="old" href="../final/index.html">数算笔试 ↗</a></div>
- <nav id="tabs" aria-label="章节">${nav}</nav><div id="readbar"></div></header>
+ <nav id="tabs" aria-label="章节"><a href="quick.html">公式速查</a>${nav}</nav><div id="readbar"></div></header>
 <div class="layout">
  <aside id="side"><div id="sideHead"><strong>本章目录</strong><button class="mobile" id="closeSide">收起</button></div>
  <nav id="contents" aria-label="本章目录"></nav><div class="record"><span id="progress"></span><progress value="0" max="${sections.length}"></progress>
@@ -144,4 +144,5 @@ if (ids.length!==new Set(ids).size) throw Error('duplicate id')
 for (const [,id] of output.split('<script>')[0].matchAll(/href="#([^"]+)"/g)) if(!ids.includes(id)) throw Error(id)
 if(/@question|\?\?\?|@demo|!!!/.test(output)) throw Error('markdown directive')
 fs.writeFileSync('index.html',output)
+fs.writeFileSync('quick.html',require('./quick.cjs')(read('notes/quick.md'),sections.map(s=>s.key)))
 console.log({sections:sections.length,questions,han:sections.reduce((a,s)=>a+(s.raw.match(/[\u4e00-\u9fff]/g)||[]).length,0),bytes:Buffer.byteLength(output)})
