@@ -1,0 +1,440 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#941923"><title>第 12 章 高级数据结构 · 17 道历年题与解析 | 数算 A</title>
+<style>:root{--ink:#27251f;--muted:#676359;--line:#deded5;--light:#f4f3ed;--bg:#f5f4f0;--paper:#fffefa;--red:#941923;--tint:#f9ecea;--teal:#0d685d;--mint:#e7f3ee;--path:#5d6663;--sans:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",system-ui,sans-serif;--serif:"Songti SC","STSong","SimSun",serif;--mono:Consolas,"SFMono-Regular","Microsoft YaHei",monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.8 var(--sans);overflow-wrap:anywhere}
+a{color:var(--red);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:4px}
+button{font:inherit;line-height:1.5;cursor:pointer;color:var(--ink);background:none;border:1px solid var(--line);border-radius:8px;padding:6px 10px;font-size:14px}
+button:hover{background:var(--light)}button:disabled{cursor:default}
+h1,h2,h3,h4,p,pre,figure{margin:0}
+h2,h1{font:750 31px/1.32 var(--serif);letter-spacing:.02em}
+h2{margin:19px 0 8px}
+h3{font-size:21px;line-height:1.55;letter-spacing:.01em;margin:7px 0 9px}
+h3 a{color:inherit}h3 i{display:inline-block;vertical-align:2px;background:var(--red);color:var(--paper);border-radius:4px;font:700 16px/1.65 var(--mono);font-style:normal;padding:0 6px;margin-right:12px}
+h4{font-size:17px;margin:17px 0 6px;color:var(--teal)}
+p{margin:7px 0}
+article{background:var(--paper);margin:22px 0;padding:32px 42px;border:1px solid var(--line);border-radius:14px;min-width:0}
+header,footer,.origin,.bottom{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px;line-height:1.65}
+header{border-bottom:2px solid var(--red);padding-bottom:10px;font-weight:650;color:var(--red)}
+header a,footer a,.origin a{color:var(--muted)}
+footer{padding-top:12px;border-top:1px solid var(--line);font-size:12px}
+footer b{font:700 14px var(--mono);color:var(--red)}
+section{scroll-margin-top:82px;padding:22px 0}
+section+section{border-top:1px dashed var(--line);margin-top:3px}
+.origin{font-feature-settings:"tnum"}
+.done{font-size:13px;padding:4px 10px}
+.done[aria-pressed=true]{background:var(--mint);color:var(--teal);border-color:var(--teal)}
+details{margin:14px 0 3px}
+summary{color:var(--teal);font-size:15px;font-weight:bold;cursor:pointer;padding:9px 14px;background:var(--mint);border-radius:7px}
+summary:after{content:"展开 ＋";float:right;font-weight:400}
+details[open] summary:after{content:"收起 −"}
+.sol{margin:12px 0 0}.sol b,.math b{color:var(--teal)}
+.row,.trio{display:grid;gap:18px;align-items:center;margin:10px 0;grid-template-columns:var(--ratio,1fr 1fr)}
+.row>div,.trio>figure,main{min-width:0}
+.row>div:has(>pre:only-child){align-self:stretch}
+.row pre:only-child{min-height:100%;margin:0}
+.trio{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start;gap:10px}
+figure{margin:10px 0;text-align:center;break-inside:avoid}
+.row figure,.trio figure{margin:0}
+figcaption{font-size:14px;color:var(--muted);margin-bottom:7px;font-weight:600;line-height:1.55}
+svg.plot{display:block;max-width:100%;margin:0 auto;overflow:visible;height:auto}
+svg text{text-anchor:middle;fill:var(--ink);font:600 15px var(--sans)}
+svg .mono{font:16px var(--mono)}
+svg .white{fill:white}svg .titletext{fill:var(--teal)}
+.edge,.refedge{stroke:var(--path);stroke-width:1.65;fill:none;stroke-linecap:round}
+.refedge{stroke:var(--teal);stroke-dasharray:5 3}
+.inkfill{fill:var(--path)}
+.node,.box,.subbox{stroke:var(--path);stroke-width:1.65;fill:var(--paper)}
+.box{stroke-width:1.1}.subbox{stroke:var(--teal);fill:var(--mint);stroke-width:1.4}
+.hot{fill:#116d62}.blacknode{fill:#242529;stroke:var(--path)}.rednode{fill:#aa2735}
+.cut{fill:var(--paper)}.empty{fill:var(--light)}
+.note{display:flex;align-items:baseline;gap:14px;background:var(--mint);padding:11px 15px;border-left:3px solid var(--teal);margin:13px 0 4px}
+.note strong{color:var(--teal);white-space:nowrap}
+.math,pre{background:var(--light);padding:10px 14px;margin:10px 0;line-height:1.7;border-radius:5px;font-variant-numeric:tabular-nums}
+.math{font-family:var(--sans);text-align:center;font-weight:500}sup{color:var(--teal);font-size:12px}
+code,pre{font:15px/1.55 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere}
+table{border-collapse:collapse;width:100%;margin:12px 0;line-height:1.65;font-size:15px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:7px 10px;border-bottom:1px solid var(--line)}
+th{font-weight:650;background:var(--light);color:var(--muted)}
+tr:last-child td{border-color:var(--path)}
+@media screen{
+.dark{color-scheme:dark;--bg:#171817;--paper:#212220;--ink:#f1efe6;--line:#424641;--muted:#bebdb4;--light:#2b2d29;--red:#ff9c9f;--tint:#492a2d;--teal:#7fdcc1;--mint:#1e3730;--path:#b4c3bc}
+#bar{position:sticky;top:0;background:var(--paper);border-bottom:1px solid var(--line);z-index:3}
+.barrow,.layout{margin:auto;width:min(1140px,94%)}
+.barrow,.barrow div,.brand,.status,.actions{display:flex;align-items:center;justify-content:space-between}
+.barrow{height:64px}.barrow div{gap:10px}
+.brand{font-size:18px;color:var(--ink);font-weight:700}
+.brand b{font:700 20px/34px var(--serif);width:34px;background:var(--red);color:var(--paper);border-radius:9px;text-align:center;margin-right:10px}
+.brand span{color:var(--muted);font-weight:400;font-size:14px}
+.pdf,.actions a{display:inline-block;padding:5px 13px;border-radius:8px;font-weight:bold;font-size:14px}
+.pdf,.actions a:first-child{color:var(--paper);background:var(--red)}
+.layout{display:grid;grid-template-columns:216px minmax(0,1fr);gap:26px;margin-top:26px}
+.panel,.hero{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px}
+.panel{position:sticky;top:83px;max-height:calc(100dvh - 100px);overflow:auto}
+.status{font-size:14px}
+#status,nav small,.back{font-size:12px;color:var(--muted)}
+progress{width:100%;height:6px;accent-color:var(--teal);display:block;margin:12px 0 17px}
+nav a{display:flex;align-items:center;font-size:14px;color:inherit;min-height:33px;border-radius:4px}
+nav small{font-family:var(--mono);min-width:50px}
+nav a:hover{color:var(--red);background:var(--tint);text-decoration:none}
+.buttons{display:grid;gap:8px;margin:15px 0 9px}
+.buttons button{font-size:13px}#next{background:var(--mint);color:var(--teal);border-color:transparent}
+.hero{padding:32px 42px}
+.eyebrow{font-weight:bold;color:var(--red);font-size:13px}
+h1{font-size:39px;margin:13px 0}
+h1 span{display:inline-block;font:600 20px var(--sans);margin-left:23px;color:var(--muted)}
+.small{font-size:14px;color:var(--muted)}
+.actions{justify-content:start;flex-wrap:wrap;gap:6px;margin-top:15px}
+.bottom{margin:25px 0 50px;font-size:15px}
+}
+@media screen and (max-width:930px){
+.layout{display:block;margin-top:13px;width:min(820px,95%)}
+.panel{position:static;max-height:none;margin-bottom:14px;padding:12px 16px}
+nav{display:flex;overflow:auto;gap:16px;white-space:nowrap}nav a{background:var(--light);padding:3px 8px}
+nav small{min-width:0;margin-right:6px}
+progress{margin:6px 0 10px}
+.buttons{display:flex;margin:10px 0 0}.back{display:none}
+article,.hero{padding:23px}
+}
+@media screen and (max-width:640px){
+body{font-size:15.5px}.brand span{display:none}.barrow{height:57px}.barrow div{gap:6px}.barrow a,.barrow button{font-size:13px}
+.barrow .brand{font-size:16px}.brand b{margin-right:6px}
+.layout{width:96%}aside .panel,article,.hero{padding:16px 13px}
+h1{font-size:29px}h1 span{font-size:17px;display:block;margin:4px 0}h2{font-size:24px}h3{font-size:18px}
+.eyebrow,header,footer,.origin{font-size:12px}.origin{gap:2px}
+.done{font-size:12px;padding:3px 6px}
+section{padding:15px 0}.row{display:block}.row>div+div{margin-top:14px}.trio{gap:4px}
+#unit8 .trio,#unit11 .trio{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#unit8 .trio figure:last-child,#unit11 .trio figure:last-child{grid-column:1/-1}
+figcaption{font-size:13px}
+figure:has(.widesvg){overflow-x:auto;padding-bottom:6px}
+figure .widesvg{min-width:480px}
+figure:has(.widesvg) figcaption{position:sticky;left:0}
+figure:has(.widesvg) figcaption:after{content:"（可横滑）";font-size:11px}
+table,td code{font-size:13px}td,th{padding:5px 4px}
+.math,pre{font-size:14px;padding:9px}
+.note{display:block;padding:9px 12px}.note strong{display:block}
+.actions a{font-size:13px;padding:6px 8px}
+}
+@page{size:A4;margin:0}
+@media print{
+:root{--paper:white;--ink:#1e211e;--muted:#57594f}
+*{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+body{font-size:11.6pt;line-height:1.71;background:white}
+.web,summary{display:none!important}
+article{width:210mm;height:296.8mm;margin:0;padding:12mm 16mm 11mm;break-after:page;border:none;border-radius:0;position:relative}
+article:last-of-type{break-after:auto}
+footer{position:absolute;left:16mm;right:16mm;bottom:10mm}
+header,footer{font-size:9.5pt;line-height:1.5}
+h2{font-size:22pt;margin:16px 0 3px}
+h3{font-size:14.6pt;margin:6px 0 6px}
+h4{font-size:12.1pt;margin:13px 0 5px}
+section{padding:13px 0 10px}
+section+section{margin-top:4px}
+details,.sol{margin:0}
+.sol{border-top:1px solid var(--line);padding-top:5px;margin-top:11px}
+.sol>:first-child{margin-top:6px}
+p{margin:6px 0}
+table{font-size:10.9pt;margin:9px 0;line-height:1.55}td,th{padding:5px 9px}
+.row,.trio{margin:11px 0}
+.note{padding:9px 13px;margin:10px 0 3px}
+.math,pre{padding:9px 12px;margin:9px 0}
+code,pre{font-size:10.8pt;line-height:1.48}
+figcaption{font-size:10.4pt}
+}
+
+@media print{
+ article:not(#unit1):not(#unit8){font-size:11pt;line-height:1.6}
+ article:not(#unit1):not(#unit8) h2{margin:12px 0 0}
+ article:not(#unit1):not(#unit8) h3{margin:4px 0 5px}
+ article:not(#unit1):not(#unit8) h4{margin:10px 0 4px}
+ article:not(#unit1):not(#unit8) section{padding:10px 0 5px}
+ article:not(#unit1):not(#unit8) .sol{margin-top:7px;padding-top:3px}
+ article:not(#unit1):not(#unit8) p{margin:5px 0}
+ article:not(#unit1):not(#unit8) .row{margin:8px 0}
+ article:not(#unit1):not(#unit8) .math{padding:7px 10px;margin:6px 0}
+ table{margin:7px 0;font-size:10.4pt;line-height:1.5}
+ td,th{padding:4px 8px}
+ pre,code{font-size:10.5pt;line-height:1.4}
+ #unit3 svg{width:460px}
+ #unit4 svg{width:495px}
+ #unit6 .row svg{width:205px}
+ #unit10 .row svg{width:310px}
+ #unit10 pre{line-height:1.3}
+ #unit10 td,#unit10 th{padding:3px 8px}
+ #unit10 .note{margin-top:6px;padding:7px 12px}
+}
+</style></head>
+<body id="top">
+<div id="bar" class="web"><div class="barrow">
+<a class="brand" href="../index.html#matrix"><b>算</b>数算 A <span>　/　期末笔试</span></a>
+<div><button type="button" id="theme">深色</button><a class="pdf" href="ch12.pdf" download="数算A_第12章往年题与解析.pdf">讲义 PDF ↓</a></div></div></div>
+<div class="layout">
+<aside class="web">
+<div class="panel">
+<div class="status"><b>第 12 章</b><span id="status" aria-live="polite"></span></div>
+<progress id="progress" max="17" value="0"></progress>
+<nav aria-label="分题导航"><a href="#q01"><small>01</small>AVL 插入</a><a href="#q02"><small>02–03</small>建树与 ASL</a><a href="#q04"><small>04–05</small>判断失衡</a><a href="#q06"><small>06–07</small>表头与表尾</a><a href="#q08"><small>08</small>递归广义表</a><a href="#q09"><small>09–11</small>矩阵与地址</a><a href="#q12"><small>12</small>压缩 Trie</a><a href="#q13"><small>13</small>逐次伸展</a><a href="#q14"><small>14–15</small>区间与阈值</a><a href="#q16"><small>16</small>文本编辑器</a><a href="#q17"><small>17</small>合并与删除</a></nav>
+<div class="buttons"><button type="button" id="all">全部展开解析</button><button type="button" id="next">下一道未会题 →</button></div>
+<a class="back" href="../index.html#years">← 返回历年题型</a>
+</div></aside>
+<main>
+<div class="web hero">
+<div class="eyebrow">期末笔试　 /　 第 12 章　 ·　 2014 — 2022 选题</div>
+<h1>高级数据结构<span>历年题与解析</span></h1>
+<p>6 份期末卷，17 道题。先画一遍，再展开解析核对。点日期可以查看原卷，点题号可以定位到单题。已会进度保存在当前浏览器。</p>
+<p class="small">按卷面考试日期标记，题干据原卷重述，图形重绘，解析独立推导。讲义页码对应第 12 章课件。</p>
+<div class="actions"><a href="#q01">从 AVL 开始 →</a><a href="#q08">递归广义表</a><a href="#q16">文本编辑器</a></div>
+</div>
+<article id="unit1">
+<header><span>数算 A　/　第 12 章　 ·　 高级数据结构历年题解</span><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/#avl">AVL 插入 · 讲义 92–124 页 ↗</a></header>
+<h2>AVL 连续插入</h2>
+<section id="q01">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/21%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2021.12.29　二 · 6　·　原卷第 3 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="01">标为已会</button></div>
+<h3><a href="#q01"><i>01</i>依次插入 2 和 11，每次该怎么旋转？</a></h3>
+<div class="ask"><div class="row" style="--ratio:1.1fr 1fr"><div><figure class=""><figcaption>题设　初始 AVL 树</figcaption><svg class="plot " viewBox="0 0 330 153" width="330" role="img" aria-label="4(1(·,3),8(7,10(9,12)))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M18 57L60 96"/><path class="edge" d="M270 96L228 135"/><path class="edge" d="M270 96L312 135"/><path class="edge" d="M186 57L144 96"/><path class="edge" d="M186 57L270 96"/><path class="edge" d="M102 18L18 57"/><path class="edge" d="M102 18L186 57"/><circle class="node" cx="18" cy="57" r="14"/><text x="18" y="62" class="txt">1</text><circle class="node" cx="60" cy="96" r="14"/><text x="60" y="101" class="txt">3</text><circle class="node" cx="102" cy="18" r="14"/><text x="102" y="23" class="txt">4</text><circle class="node" cx="144" cy="96" r="14"/><text x="144" y="101" class="txt">7</text><circle class="node" cx="186" cy="57" r="14"/><text x="186" y="62" class="txt">8</text><circle class="node" cx="228" cy="135" r="14"/><text x="228" y="140" class="txt">9</text><circle class="node" cx="270" cy="96" r="14"/><text x="270" y="101" class="txt">10</text><circle class="node" cx="312" cy="135" r="14"/><text x="312" y="140" class="txt">12</text></svg></figure></div><div><p>从题设树出发，先插入 2，调整到平衡后再插入 11。分别画出两次插入后的 AVL 树，并说明旋转的类型和位置。</p><p><b>本章约定</b>　空树高 0，叶子高 1。平衡因子 bf 取右高减左高。</p></div></div></div><details><summary>分步解析</summary><div class="sol"><h4>第一步　插入 2，先右旋 3，再左旋 1</h4><p>搜索路径是 4 → 1 → 3。把 2 接在 3 的左边。向上检查，3 的 bf 为 −1，1 的 bf 为 +2。离 2 最近的失衡点是 1，从它出发先右后左，属于 <b>RL</b>。</p><div class="trio"><figure class=""><figcaption>刚插入</figcaption><svg class="plot " viewBox="0 0 108 104" width="108" role="img" aria-label="1(·,3(2,·))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M90 52L54 86"/><path class="edge" d="M18 18L90 52"/><circle class="hot" cx="18" cy="18" r="14"/><text x="18" y="23" class="white">1</text><circle class="node" cx="54" cy="86" r="14"/><text x="54" y="91" class="txt">2</text><circle class="node" cx="90" cy="52" r="14"/><text x="90" y="57" class="txt">3</text></svg></figure><figure class=""><figcaption>右旋 3</figcaption><svg class="plot " viewBox="0 0 108 104" width="108" role="img" aria-label="1(·,2(·,3))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M54 52L90 86"/><path class="edge" d="M18 18L54 52"/><circle class="node" cx="18" cy="18" r="14"/><text x="18" y="23" class="txt">1</text><circle class="hot" cx="54" cy="52" r="14"/><text x="54" y="57" class="white">2</text><circle class="node" cx="90" cy="86" r="14"/><text x="90" y="91" class="txt">3</text></svg></figure><figure class=""><figcaption>左旋 1</figcaption><svg class="plot " viewBox="0 0 108 70" width="108" role="img" aria-label="2(1,3)" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M54 18L18 52"/><path class="edge" d="M54 18L90 52"/><circle class="node" cx="18" cy="52" r="14"/><text x="18" y="57" class="txt">1</text><circle class="hot" cx="54" cy="18" r="14"/><text x="54" y="23" class="white">2</text><circle class="node" cx="90" cy="52" r="14"/><text x="90" y="57" class="txt">3</text></svg></figure></div><h4>第二步　插入 11，只需左旋 8</h4><p>11 接在 12 的左边。往上看，12、10、8 的 bf 依次是 −1、+1、+2。<b>从 8 出发的头两步</b>是 8 → 10 → 12，都是向右，所以是 <b>RR</b>。左旋后 10 上升，9 转交给 8 做右孩子。</p><div class="row"><div><figure class=""><figcaption>答案一　插入 2 后</figcaption><svg class="plot " viewBox="0 0 324 153" width="324" role="img" aria-label="4(2(1,3),8(7,10(9,12)))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M54 57L18 96"/><path class="edge" d="M54 57L90 96"/><path class="edge" d="M270 96L234 135"/><path class="edge" d="M270 96L306 135"/><path class="edge" d="M198 57L162 96"/><path class="edge" d="M198 57L270 96"/><path class="edge" d="M126 18L54 57"/><path class="edge" d="M126 18L198 57"/><circle class="node" cx="18" cy="96" r="14"/><text x="18" y="101" class="txt">1</text><circle class="hot" cx="54" cy="57" r="14"/><text x="54" y="62" class="white">2</text><circle class="node" cx="90" cy="96" r="14"/><text x="90" y="101" class="txt">3</text><circle class="node" cx="126" cy="18" r="14"/><text x="126" y="23" class="txt">4</text><circle class="node" cx="162" cy="96" r="14"/><text x="162" y="101" class="txt">7</text><circle class="node" cx="198" cy="57" r="14"/><text x="198" y="62" class="txt">8</text><circle class="node" cx="234" cy="135" r="14"/><text x="234" y="140" class="txt">9</text><circle class="node" cx="270" cy="96" r="14"/><text x="270" y="101" class="txt">10</text><circle class="node" cx="306" cy="135" r="14"/><text x="306" y="140" class="txt">12</text></svg></figure></div><div><figure class=""><figcaption>答案二　再插入 11 后</figcaption><svg class="plot " viewBox="0 0 360 153" width="360" role="img" aria-label="4(2(1,3),10(8(7,9),12(11,·)))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M54 57L18 96"/><path class="edge" d="M54 57L90 96"/><path class="edge" d="M198 96L162 135"/><path class="edge" d="M198 96L234 135"/><path class="edge" d="M342 96L306 135"/><path class="edge" d="M270 57L198 96"/><path class="edge" d="M270 57L342 96"/><path class="edge" d="M126 18L54 57"/><path class="edge" d="M126 18L270 57"/><circle class="node" cx="18" cy="96" r="14"/><text x="18" y="101" class="txt">1</text><circle class="node" cx="54" cy="57" r="14"/><text x="54" y="62" class="txt">2</text><circle class="node" cx="90" cy="96" r="14"/><text x="90" y="101" class="txt">3</text><circle class="node" cx="126" cy="18" r="14"/><text x="126" y="23" class="txt">4</text><circle class="node" cx="162" cy="135" r="14"/><text x="162" y="140" class="txt">7</text><circle class="node" cx="198" cy="96" r="14"/><text x="198" y="101" class="txt">8</text><circle class="node" cx="234" cy="135" r="14"/><text x="234" y="140" class="txt">9</text><circle class="hot" cx="270" cy="57" r="14"/><text x="270" y="62" class="white">10</text><circle class="node" cx="306" cy="135" r="14"/><text x="306" y="140" class="txt">11</text><circle class="node" cx="342" cy="96" r="14"/><text x="342" y="101" class="txt">12</text></svg></figure></div></div><div class="note"><strong>易错点</strong><div>11 最后落在左边也可以是 RR。判断类型只看从最近失衡点走出的两步。再读一遍中序，确认 9 仍在 8 与 10 之间。</div></div></div></details></section>
+<footer><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/ch12/#q01">历年题解　/　AVL 插入　↗</a>
+<span>据卷面重述 · 图形重绘 · 解析独立推导</span><b>01　/　11</b></footer></article>
+<article id="unit2">
+<header><span>数算 A　/　第 12 章　 ·　 高级数据结构历年题解</span><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/#avlWalk">AVL 与红黑树 · 讲义 92–124 页 ↗</a></header>
+<h2>从插入次序到检索长度</h2>
+<section id="q02">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/15%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2016.01.06　二 · 5　·　原卷第 4 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="02">标为已会</button></div>
+<h3><a href="#q02"><i>02</i>同一串递增的键，两棵树的根相同吗？</a></h3>
+<div class="ask"><p>将 1、2、3、4、5、6、7 依次插入初始为空的 AVL 树与红黑树，分别画出最终树形。</p></div><details><summary>分步解析</summary><div class="sol"><div class="row"><div><figure class=""><figcaption>AVL 树　根为 4</figcaption><svg class="plot " viewBox="0 0 252 120" width="252" role="img" aria-label="4(2(1,3),6(5,7))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M54 60L18 102"/><path class="edge" d="M54 60L90 102"/><path class="edge" d="M198 60L162 102"/><path class="edge" d="M198 60L234 102"/><path class="edge" d="M126 18L54 60"/><path class="edge" d="M126 18L198 60"/><circle class="node" cx="18" cy="102" r="14"/><text x="18" y="107" class="txt">1</text><circle class="node" cx="54" cy="60" r="14"/><text x="54" y="65" class="txt">2</text><circle class="node" cx="90" cy="102" r="14"/><text x="90" y="107" class="txt">3</text><circle class="hot" cx="126" cy="18" r="14"/><text x="126" y="23" class="white">4</text><circle class="node" cx="162" cy="102" r="14"/><text x="162" y="107" class="txt">5</text><circle class="node" cx="198" cy="60" r="14"/><text x="198" y="65" class="txt">6</text><circle class="node" cx="234" cy="102" r="14"/><text x="234" y="107" class="txt">7</text></svg></figure></div><div><figure class=""><figcaption>红黑树　黑圆为黑，红方为红</figcaption><svg class="plot " viewBox="0 0 252 162" width="252" role="img" aria-label="2黑(1黑,4红(3黑,6黑(5红,7红)))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M198 102L162 144"/><path class="edge" d="M198 102L234 144"/><path class="edge" d="M126 60L90 102"/><path class="edge" d="M126 60L198 102"/><path class="edge" d="M54 18L18 60"/><path class="edge" d="M54 18L126 60"/><circle class="blacknode" cx="18" cy="60" r="14"/><text x="18" y="65" class="white">1</text><circle class="blacknode" cx="54" cy="18" r="14"/><text x="54" y="23" class="white">2</text><circle class="blacknode" cx="90" cy="102" r="14"/><text x="90" y="107" class="white">3</text><rect class="rednode" x="112" y="46" width="28" height="28" rx="3"/><text x="126" y="65" class="white">4</text><rect class="rednode" x="148" y="130" width="28" height="28" rx="3"/><text x="162" y="149" class="white">5</text><circle class="blacknode" cx="198" cy="102" r="14"/><text x="198" y="107" class="white">6</text><rect class="rednode" x="220" y="130" width="28" height="28" rx="3"/><text x="234" y="149" class="white">7</text></svg></figure></div></div><table><tr><th>插入</th><th>AVL 树的变化</th><th>红黑树的变化</th></tr><tr><td>1、2</td><td>1 为根，2 在右边</td><td>根 1 染黑，2 为红</td></tr><tr><td>3</td><td>左旋 1，2 成根</td><td>左旋 1，2 黑，1 和 3 红</td></tr><tr><td>4</td><td>无需旋转</td><td>父 3、叔 1 染黑，根 2 保持黑色</td></tr><tr><td>5</td><td>左旋 3，4 上升</td><td>左旋 3，4 黑，3 和 5 红</td></tr><tr><td>6</td><td>左旋 2，4 成根</td><td>父 5、叔 3 染黑，祖父 4 染红</td></tr><tr><td>7</td><td>左旋 5，6 上升</td><td>左旋 5，6 黑，5 和 7 红</td></tr></table><p>红黑树按新结点为红、遇双红向上调整的规则插入。检查右边最长的路径 2 → 4 → 6 → 7，黑结点只有 2 和 6，和路径 2 → 1 一样多。</p></div></details></section><section id="q03">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/16%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2017.01.04　一 · 8　·　原卷第 2 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="03">标为已会</button></div>
+<h3><a href="#q03"><i>03</i>等概率查找成功，平均要比较几次？</a></h3>
+<div class="ask"><p>依次把 5、9、4、2、1、3、8 插入空 AVL 树，求查找成功的平均检索长度 ASL。</p></div><details><summary>分步解析</summary><div class="sol"><div class="row" style="--ratio:.8fr 1.25fr"><div><figure class=""><figcaption>插完 7 个键</figcaption><svg class="plot " viewBox="0 0 240 114" width="240" role="img" aria-label="4(2(1,3),8(5,9))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M52 57L18 96"/><path class="edge" d="M52 57L86 96"/><path class="edge" d="M188 57L154 96"/><path class="edge" d="M188 57L222 96"/><path class="edge" d="M120 18L52 57"/><path class="edge" d="M120 18L188 57"/><circle class="node" cx="18" cy="96" r="14"/><text x="18" y="101" class="txt">1</text><circle class="node" cx="52" cy="57" r="14"/><text x="52" y="62" class="txt">2</text><circle class="node" cx="86" cy="96" r="14"/><text x="86" y="101" class="txt">3</text><circle class="node" cx="120" cy="18" r="14"/><text x="120" y="23" class="txt">4</text><circle class="node" cx="154" cy="96" r="14"/><text x="154" y="101" class="txt">5</text><circle class="node" cx="188" cy="57" r="14"/><text x="188" y="62" class="txt">8</text><circle class="node" cx="222" cy="96" r="14"/><text x="222" y="101" class="txt">9</text></svg></figure></div><div><p>插入 1 时，4 处 LL，右旋 4。插入 3 时，5 处 LR，先左旋 2 再右旋 5。插入 8 时，5 处 RL，先右旋 9 再左旋 5。</p><p>查找根也要比较 1 次。三层各有 1、2、4 个结点，比较次数分别是 1、2、3。</p></div></div><div class="math">ASL = (1 × 1 + 2 × 2 + 4 × 3) / 7 = <b>17 / 7 ≈ 2.43 次</b></div></div></details></section>
+<footer><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/ch12/#q02">历年题解　/　建树与 ASL　↗</a>
+<span>据卷面重述 · 图形重绘 · 解析独立推导</span><b>02　/　11</b></footer></article>
+<article id="unit3">
+<header><span>数算 A　/　第 12 章　 ·　 高级数据结构历年题解</span><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/#rotations">平衡条件 · 讲义 92–143 页 ↗</a></header>
+<h2>判断失衡与树高保证</h2>
+<section id="q04">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/17%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2018.01.03　一 · 5　·　原卷第 2 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="04">标为已会</button></div>
+<h3><a href="#q04"><i>04</i>找出图中所有不满足 AVL 平衡条件的结点</a></h3>
+<div class="ask"><p>按 AVL 定义逐个判断下面的二叉搜索树结点。请写出所有失衡结点。</p><figure class=""><svg class="plot " viewBox="0 0 543 236" width="543" role="img" aria-label="K(E(C(B(A,·),D),F(·,J(H(G,I),·))),M(L,N))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M57 138L18 178"/><path class="edge" d="M96 98L57 138"/><path class="edge" d="M96 98L135 138"/><path class="edge" d="M291 178L252 218"/><path class="edge" d="M291 178L330 218"/><path class="edge" d="M369 138L291 178"/><path class="edge" d="M213 98L369 138"/><path class="edge" d="M174 58L96 98"/><path class="edge" d="M174 58L213 98"/><path class="edge" d="M486 58L447 98"/><path class="edge" d="M486 58L525 98"/><path class="edge" d="M408 18L174 58"/><path class="edge" d="M408 18L486 58"/><circle class="node" cx="18" cy="178" r="14"/><text x="18" y="183" class="txt">A</text><circle class="node" cx="57" cy="138" r="14"/><text x="57" y="143" class="txt">B</text><circle class="node" cx="96" cy="98" r="14"/><text x="96" y="103" class="txt">C</text><circle class="node" cx="135" cy="138" r="14"/><text x="135" y="143" class="txt">D</text><circle class="node" cx="174" cy="58" r="14"/><text x="174" y="63" class="txt">E</text><circle class="node" cx="213" cy="98" r="14"/><text x="213" y="103" class="txt">F</text><circle class="node" cx="252" cy="218" r="14"/><text x="252" y="223" class="txt">G</text><circle class="node" cx="291" cy="178" r="14"/><text x="291" y="183" class="txt">H</text><circle class="node" cx="330" cy="218" r="14"/><text x="330" y="223" class="txt">I</text><circle class="node" cx="369" cy="138" r="14"/><text x="369" y="143" class="txt">J</text><circle class="node" cx="408" cy="18" r="14"/><text x="408" y="23" class="txt">K</text><circle class="node" cx="447" cy="98" r="14"/><text x="447" y="103" class="txt">L</text><circle class="node" cx="486" cy="58" r="14"/><text x="486" y="63" class="txt">M</text><circle class="node" cx="525" cy="98" r="14"/><text x="525" y="103" class="txt">N</text></svg></figure></div><details><summary>分步解析</summary><div class="sol"><p>按后序从下往上标高度。空树高 0，叶子高 1。每个结点的高度取两侧较大值再加 1，只有 <b>|右高 − 左高| &gt; 1</b> 才失衡。</p><table><tr><th>结点</th><th>左高</th><th>右高</th><th>自身高度</th><th>bf</th><th>判断</th></tr><tr><td>B、C</td><td>1、2</td><td>0、1</td><td>2、3</td><td>均为 −1</td><td>平衡</td></tr><tr><td>H、M</td><td>1</td><td>1</td><td>2</td><td>0</td><td>平衡</td></tr><tr><td><b>J</b></td><td>2</td><td>0</td><td>3</td><td>−2</td><td>失衡</td></tr><tr><td><b>F</b></td><td>0</td><td>3</td><td>4</td><td>+3</td><td>失衡</td></tr><tr><td>E</td><td>3</td><td>4</td><td>5</td><td>+1</td><td>平衡</td></tr><tr><td><b>K</b></td><td>5</td><td>2</td><td>6</td><td>−3</td><td>失衡</td></tr></table><div class="note"><strong>答案</strong><div><b>J、F、K</b>。E 的右子树里虽然有失衡点，E 自己两边的高度只差 1。这道题只检查原图，不能检查到 J 就动手旋转。</div></div></div></details></section><section id="q05">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/22%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2022.12.21　一 · 7　·　原卷第 2 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="05">标为已会</button></div>
+<h3><a href="#q05"><i>05</i>动态增删时，哪些树可能长成一条链？</a></h3>
+<div class="ask"><p>下列哪些结构不能始终保证树高为 O(log n)？</p><p>A　普通二叉搜索树　　 B　红黑树　　 C　AVL 树　　 D　伸展树</p></div><details><summary>分步解析</summary><div class="sol"><p><b>选 A、D。</b> 普通 BST 依次插入 1 到 n 就得到右链。伸展树每次将新插入的最大值伸展到根，原树挂在它左边，也能形成长链。</p><p>AVL 树限制左右高度差，红黑树限制黑高并禁止连续红结点，二者均能保证对数树高。伸展树保证一系列操作的<b>均摊</b>代价为 O(log n)，单次操作仍可能访问 n 个结点。</p></div></details></section>
+<footer><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/ch12/#q04">历年题解　/　判断失衡　↗</a>
+<span>据卷面重述 · 图形重绘 · 解析独立推导</span><b>03　/　11</b></footer></article>
+<article id="unit4">
+<header><span>数算 A　/　第 12 章　 ·　 高级数据结构历年题解</span><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/#glist">广义表 · 讲义 27–39 页 ↗</a></header>
+<h2>广义表的层次与取值</h2>
+<section id="q06">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/15%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2016.01.06　二 · 4　·　原卷第 4 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="06">标为已会</button></div>
+<h3><a href="#q06"><i>06</i>画存储结构，求长度、深度并取出 e</a></h3>
+<div class="ask"><div class="math">A = (((a)), (b), c, (a), (((d, e))))</div><p>任选一种存储方式画图，写出 A 的长度与深度，只用 Head、Tail 求出 e。</p></div><details><summary>分步解析</summary><div class="sol"><p>最外层有 4 个逗号，分出 5 个直接元素。最深的 e 外面套着 4 层表。故<b>长度为 5，深度为 4</b>。下面每行是一条链，@ 表示指向同名子表，行尾的空指针省略。</p><figure class=""><figcaption>一种链式存储　两个 (a) 分别存放</figcaption><svg class="plot widesvg" viewBox="0 0 548 174" width="548" role="img" aria-label="一种链式存储　两个 (a) 分别存放。A 依次指向 @B @D c @E @F。B 依次指向 @C。C 依次指向 a。D 依次指向 b。E 依次指向 a。F 依次指向 @G。G 依次指向 @I。I 依次指向 d e" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow4" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" class="inkfill"/></marker></defs><text x="16" y="25" class="titletext">A</text><path d="M34 20h24" marker-end="url(#arrow4)" class="edge"/><rect class="subbox" x="60" y="5" width="52" height="30" rx="4"/><text x="86" y="25" class="txt">@B</text><path d="M112 20h38" marker-end="url(#arrow4)" class="edge"/><rect class="subbox" x="152" y="5" width="52" height="30" rx="4"/><text x="178" y="25" class="txt">@D</text><path d="M204 20h38" marker-end="url(#arrow4)" class="edge"/><rect class="box" x="244" y="5" width="52" height="30" rx="4"/><text x="270" y="25" class="txt">c</text><path d="M296 20h38" marker-end="url(#arrow4)" class="edge"/><rect class="subbox" x="336" y="5" width="52" height="30" rx="4"/><text x="362" y="25" class="txt">@E</text><path d="M388 20h38" marker-end="url(#arrow4)" class="edge"/><rect class="subbox" x="428" y="5" width="52" height="30" rx="4"/><text x="454" y="25" class="txt">@F</text><text x="16" y="70" class="titletext">B</text><path d="M34 65h24" marker-end="url(#arrow4)" class="edge"/><rect class="subbox" x="60" y="50" width="52" height="30" rx="4"/><text x="86" y="70" class="txt">@C</text><text x="16" y="114" class="titletext">C</text><path d="M34 109h24" marker-end="url(#arrow4)" class="edge"/><rect class="box" x="60" y="94" width="52" height="30" rx="4"/><text x="86" y="114" class="txt">a</text><text x="177" y="70" class="titletext">D</text><path d="M195 65h24" marker-end="url(#arrow4)" class="edge"/><rect class="box" x="221" y="50" width="52" height="30" rx="4"/><text x="247" y="70" class="txt">b</text><text x="177" y="114" class="titletext">E</text><path d="M195 109h24" marker-end="url(#arrow4)" class="edge"/><rect class="box" x="221" y="94" width="52" height="30" rx="4"/><text x="247" y="114" class="txt">a</text><text x="344" y="70" class="titletext">F</text><path d="M362 65h24" marker-end="url(#arrow4)" class="edge"/><rect class="subbox" x="388" y="50" width="52" height="30" rx="4"/><text x="414" y="70" class="txt">@G</text><text x="344" y="114" class="titletext">G</text><path d="M362 109h24" marker-end="url(#arrow4)" class="edge"/><rect class="subbox" x="388" y="94" width="52" height="30" rx="4"/><text x="414" y="114" class="txt">@I</text><text x="344" y="158" class="titletext">I</text><path d="M362 153h24" marker-end="url(#arrow4)" class="edge"/><rect class="box" x="388" y="138" width="52" height="30" rx="4"/><text x="414" y="158" class="txt">d</text><path d="M440 153h38" marker-end="url(#arrow4)" class="edge"/><rect class="box" x="480" y="138" width="52" height="30" rx="4"/><text x="506" y="158" class="txt">e</text></svg></figure><p>记 H = Head，T = Tail，以下箭头从左往右操作。四次取尾得到只装着最后一个元素的表，还要再取一次头才能拿到该元素。</p><div class="math">A →<sup>4T</sup> ((((d,e)))) →<sup>H</sup> (((d,e))) →<sup>H</sup> ((d,e)) →<sup>H</sup> (d,e) →<sup>T</sup> (e) →<sup>H</sup> <b>e</b></div><p>对应表达式为 <code>H(T(H(H(H(T(T(T(T(A)))))))))</code>。</p></div></details></section><section id="q07">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/17%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2018.01.03　一 · 7　·　原卷第 3 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="07">标为已会</button></div>
+<h3><a href="#q07"><i>07</i>只用 Head、Tail 分别取出 d 和 h</a></h3>
+<div class="ask"><div class="math">S = ((a, (b), c), ((d), e))<br>T = (f, (g, ((h)), i, j))</div></div><details><summary>分步解析</summary><div class="sol"><p>下文用 H 表示 Head，R 表示 Tail，以免和题设的表 T 混淆。第 2 个元素用 H(R(表)) 取得。</p><table><tr><th>目标</th><th>按顺序检查中间结果</th><th>表达式</th></tr><tr><td>d</td><td>S → (((d),e)) → ((d),e) → (d) → d</td><td><code>H(H(H(R(S))))</code></td></tr><tr><td>h</td><td>T → ((g,((h)),i,j)) → (g,((h)),i,j) <br>→ (((h)),i,j) → ((h)) → (h) → h</td><td><code>H(H(H(R(H(R(T))))))</code></td></tr></table><div class="note"><strong>易错点</strong><div>Tail 去掉第一项后，剩下的部分仍是一张表。一个元素的表 (d) 和原子 d 相差一次 Head。</div></div></div></details></section>
+<footer><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/ch12/#q06">历年题解　/　表头与表尾　↗</a>
+<span>据卷面重述 · 图形重绘 · 解析独立推导</span><b>04　/　11</b></footer></article>
+<article id="unit5">
+<header><span>数算 A　/　第 12 章　 ·　 高级数据结构历年题解</span><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/#listWalk">命名子表 · 讲义 27–39 页 ↗</a></header>
+<h2>广义表的共享与循环</h2>
+<section id="q08">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/21%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2021.12.29　二 · 7　·　原卷第 4 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="08">标为已会</button></div>
+<h3><a href="#q08"><i>08</i>一张有环的表，还能取出 d 吗？</a></h3>
+<div class="ask"><p>给定广义表 P，画出图形表示，求深度，再只用 Head 和 Tail 取出 d。</p><div class="math">P = (L₁: (a, b, L₂),　L₂: (L₁, b, c),　L₃: (c, d, L₂))</div></div><details><summary>分步解析</summary><div class="sol"><h4>第一步　每个名字只建一张表</h4><p>P 有三个直接元素，分别指向 L₁、L₂ 和 L₃。下图沿横线读同一张表，@ 表示指向同名表头。虚线标出了互相引用的位置。</p><figure class=""><figcaption>四条链与相互引用</figcaption><svg class="plot widesvg" viewBox="0 0 550 248" width="550" role="img" aria-label="四条链与相互引用。P 依次指向 @L₁ @L₂ @L₃。L₁ 依次指向 a b @L₂。L₂ 依次指向 @L₁ b c。L₃ 依次指向 c d @L₂" xmlns="http://www.w3.org/2000/svg"><defs><marker id="arrow5" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0 0L7 3.5L0 7Z" class="inkfill"/></marker></defs><text x="89" y="31" class="titletext">P</text><path d="M107 26h24" marker-end="url(#arrow5)" class="edge"/><rect class="subbox" x="133" y="11" width="52" height="30" rx="4"/><text x="159" y="31" class="txt">@L₁</text><path d="M185 26h86" marker-end="url(#arrow5)" class="edge"/><rect class="subbox" x="273" y="11" width="52" height="30" rx="4"/><text x="299" y="31" class="txt">@L₂</text><path d="M325 26h86" marker-end="url(#arrow5)" class="edge"/><rect class="subbox" x="413" y="11" width="52" height="30" rx="4"/><text x="439" y="31" class="txt">@L₃</text><text x="89" y="97" class="titletext">L₁</text><path d="M107 92h24" marker-end="url(#arrow5)" class="edge"/><rect class="box" x="133" y="77" width="52" height="30" rx="4"/><text x="159" y="97" class="txt">a</text><path d="M185 92h86" marker-end="url(#arrow5)" class="edge"/><rect class="box" x="273" y="77" width="52" height="30" rx="4"/><text x="299" y="97" class="txt">b</text><path d="M325 92h86" marker-end="url(#arrow5)" class="edge"/><rect class="subbox" x="413" y="77" width="52" height="30" rx="4"/><text x="439" y="97" class="txt">@L₂</text><text x="89" y="163" class="titletext">L₂</text><path d="M107 158h24" marker-end="url(#arrow5)" class="edge"/><rect class="subbox" x="133" y="143" width="52" height="30" rx="4"/><text x="159" y="163" class="txt">@L₁</text><path d="M185 158h86" marker-end="url(#arrow5)" class="edge"/><rect class="box" x="273" y="143" width="52" height="30" rx="4"/><text x="299" y="163" class="txt">b</text><path d="M325 158h86" marker-end="url(#arrow5)" class="edge"/><rect class="box" x="413" y="143" width="52" height="30" rx="4"/><text x="439" y="163" class="txt">c</text><text x="89" y="229" class="titletext">L₃</text><path d="M107 224h24" marker-end="url(#arrow5)" class="edge"/><rect class="box" x="133" y="209" width="52" height="30" rx="4"/><text x="159" y="229" class="txt">c</text><path d="M185 224h86" marker-end="url(#arrow5)" class="edge"/><rect class="box" x="273" y="209" width="52" height="30" rx="4"/><text x="299" y="229" class="txt">d</text><path d="M325 224h86" marker-end="url(#arrow5)" class="edge"/><rect class="subbox" x="413" y="209" width="52" height="30" rx="4"/><text x="439" y="229" class="txt">@L₂</text><path d="M465 92H513V125H89V141" marker-end="url(#arrow5)" class="refedge"/><path d="M159 174V191H40V92H68" marker-end="url(#arrow5)" class="refedge"/></svg></figure><h4>第二步　沿引用检查是否能无限深入</h4><p>从 P 走进 L₁，再沿第三项进入 L₂，随后沿第一项又回到 L₁。每多走一圈就多展开两层，因此 <b>深度为 ∞</b>。如果只有两处共用 L₂，且没有回到祖先的路径，深度仍然有限。</p><h4>第三步　走到 L₃，无须展开循环</h4><table><tr><th>操作</th><th>结果</th><th>为什么这样走</th></tr><tr><td>T(T(P))</td><td>(L₃)</td><td>跳过 P 的前两个直接元素</td></tr><tr><td>H(T(T(P)))</td><td>L₃ = (c,d,L₂)</td><td>进入第三张子表</td></tr><tr><td>T(L₃)</td><td>(d,L₂)</td><td>跳过 c</td></tr><tr><td>H(T(L₃))</td><td>d</td><td>取第一个元素即停</td></tr></table><div class="math"><b>d = Head(Tail(Head(Tail(Tail(P)))))</b></div><p>取值只访问了 P 和 L₃。两次 Tail 跳过 L₁、L₂ 的引用，无须读取它们的内容。</p></div></details></section>
+<footer><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/ch12/#q08">历年题解　/　递归广义表　↗</a>
+<span>据卷面重述 · 图形重绘 · 解析独立推导</span><b>05　/　11</b></footer></article>
+<article id="unit6">
+<header><span>数算 A　/　第 12 章　 ·　 高级数据结构历年题解</span><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/#matrix">多维数组 · 讲义 3–18 页 ↗</a></header>
+<h2>矩阵压缩与字节地址</h2>
+<section id="q09">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/16%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2017.01.04　一 · 7　·　原卷第 2 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="09">标为已会</button></div>
+<h3><a href="#q09"><i>09</i>上三角元素在一维数组的什么位置？</a></h3>
+<div class="ask"><p>对称矩阵 A[N][N] 的下三角含主对角线，按行存入 T。若 0 ≤ i ≤ j &lt; N，求与 A[i][j] 对应的 T[k] 的下标 k。</p></div><details><summary>分步解析</summary><div class="sol"><div class="row" style="--ratio:.85fr 1.25fr"><div><figure class=""><figcaption>5 阶例子　格内为 T 的下标</figcaption><svg class="plot " viewBox="0 0 245 200" width="245" role="img" aria-label="上三角的 (1,3) 映到 (3,1)，一维下标为 7" xmlns="http://www.w3.org/2000/svg"><text x="15" y="57" class="titletext">0</text><text x="56" y="20" class="titletext">0</text><rect class="box" x="38" y="38" width="36" height="28" rx="3"/><text x="56" y="57" class="txt">0</text><rect class="empty" x="78" y="38" width="36" height="28" rx="3"/><rect class="empty" x="118" y="38" width="36" height="28" rx="3"/><rect class="empty" x="158" y="38" width="36" height="28" rx="3"/><rect class="empty" x="198" y="38" width="36" height="28" rx="3"/><text x="15" y="89" class="titletext">1</text><text x="96" y="20" class="titletext">1</text><rect class="box" x="38" y="70" width="36" height="28" rx="3"/><text x="56" y="89" class="txt">1</text><rect class="box" x="78" y="70" width="36" height="28" rx="3"/><text x="96" y="89" class="txt">2</text><rect class="empty" x="118" y="70" width="36" height="28" rx="3"/><rect class="subbox" x="158" y="70" width="36" height="28" rx="3"/><text x="176" y="89" class="txt">↙</text><rect class="empty" x="198" y="70" width="36" height="28" rx="3"/><text x="15" y="121" class="titletext">2</text><text x="136" y="20" class="titletext">2</text><rect class="box" x="38" y="102" width="36" height="28" rx="3"/><text x="56" y="121" class="txt">3</text><rect class="box" x="78" y="102" width="36" height="28" rx="3"/><text x="96" y="121" class="txt">4</text><rect class="box" x="118" y="102" width="36" height="28" rx="3"/><text x="136" y="121" class="txt">5</text><rect class="empty" x="158" y="102" width="36" height="28" rx="3"/><rect class="empty" x="198" y="102" width="36" height="28" rx="3"/><text x="15" y="153" class="titletext">3</text><text x="176" y="20" class="titletext">3</text><rect class="box" x="38" y="134" width="36" height="28" rx="3"/><text x="56" y="153" class="txt">6</text><rect class="hot" x="78" y="134" width="36" height="28" rx="3"/><text x="96" y="153" class="white">7</text><rect class="box" x="118" y="134" width="36" height="28" rx="3"/><text x="136" y="153" class="txt">8</text><rect class="box" x="158" y="134" width="36" height="28" rx="3"/><text x="176" y="153" class="txt">9</text><rect class="empty" x="198" y="134" width="36" height="28" rx="3"/><text x="15" y="185" class="titletext">4</text><text x="216" y="20" class="titletext">4</text><rect class="box" x="38" y="166" width="36" height="28" rx="3"/><text x="56" y="185" class="txt">10</text><rect class="box" x="78" y="166" width="36" height="28" rx="3"/><text x="96" y="185" class="txt">11</text><rect class="box" x="118" y="166" width="36" height="28" rx="3"/><text x="136" y="185" class="txt">12</text><rect class="box" x="158" y="166" width="36" height="28" rx="3"/><text x="176" y="185" class="txt">13</text><rect class="box" x="198" y="166" width="36" height="28" rx="3"/><text x="216" y="185" class="txt">14</text></svg></figure></div><div><p>先利用对称性把 A[i][j] 映射成 <b>A[j][i]</b>。在下三角表中，第 j 行之前的各行依次有 1、2、…、j 项，本行第 i 列前还有 i 项。</p><div class="math"><b>k = j(j + 1) / 2 + i</b></div><p>例如 A[1][3] 对应 A[3][1]，前面有 1 + 2 + 3 项，再过 1 项，落在 T[7]。</p></div></div></div></details></section><section id="q10">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/21%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2021.12.29　一 · 7　·　原卷第 2 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="10">标为已会</button></div>
+<h3><a href="#q10"><i>10</i>64 阶对称矩阵需要多少个槽？</a></h3>
+<div class="ask"><p>A[64][64] 为对称矩阵，下标从 0 起。只存下三角（含对角线），按行紧凑排列。求 T 的长度和 A[21][20] 的下标。</p></div><details><summary>分步解析</summary><div class="sol"><p>第 0 行有 1 项，最后一行有 64 项，总长为 1 + … + 64 = 64 × 65 / 2 = <b>2080</b>。坐标已经在下三角，无须交换。第 21 行之前有 21 × 22 / 2 = 231 项。</p><div class="math">k = 231 + 20 = <b>251</b>　即第 252 个位置。</div><p>原题用了“非零元素”的表述。这里按对称性压缩，给下三角每个位置留槽。若还要跳过任意零值，就必须另给非零分布。</p></div></details></section><section id="q11">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/22%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2022.12.21　一 · 8　·　原卷第 2 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="11">标为已会</button></div>
+<h3><a href="#q11"><i>11</i>从两个地址反推每行长度</a></h3>
+<div class="ask"><p>矩阵 A[m][n] 行优先存储，每项 4 字节。A[0][0] 和 A[2][2] 的地址分别为 644 和 772，求 A[3][3] 的地址。</p></div><details><summary>分步解析</summary><div class="sol"><p>两个地址相差 128 字节，即 32 个元素。从 (0,0) 到 (2,2) 跨两整行再走两列，故 2n + 2 = 32，得到 n = 15。</p><div class="math">地址 = 644 + 4 × (3 × 15 + 3) = <b>836</b></div><p>验算时从 (2,2) 再走一行一列，地址增加 4 × 16 = 64 字节，仍得 836。</p></div></details></section>
+<footer><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/ch12/#q09">历年题解　/　矩阵与地址　↗</a>
+<span>据卷面重述 · 图形重绘 · 解析独立推导</span><b>06　/　11</b></footer></article>
+<article id="unit7">
+<header><span>数算 A　/　第 12 章　 ·　 高级数据结构历年题解</span><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/#trie">Trie 与路径压缩 · 讲义 58–68 页 ↗</a></header>
+<h2>压缩后缀 Trie</h2>
+<section id="q12">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/16%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2017.01.04　二 · 5　·　原卷第 4 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="12">标为已会</button></div>
+<h3><a href="#q12"><i>12</i>把 window 和 indigo 的全部后缀画进一棵树</a></h3>
+<div class="ask"><p>后缀包括原串本身和空串 $。把两个字符串的全部后缀插入同一棵 Trie，压缩单分支路径，并把对应子串写在边上。</p></div><details><summary>分步解析</summary><div class="sol"><h4>先列出后缀，再按共同前缀分组</h4><table><tr><th>原串</th><th>依次去掉首字符得到的全部后缀</th></tr><tr><td>window</td><td>window，indow，ndow，dow，ow，w，$</td></tr><tr><td>indigo</td><td>indigo，ndigo，digo，igo，go，o，$</td></tr></table><p>在每个非空后缀末尾加 $。这样 w 和 window 可以共享 w，再分别走 $ 和 indow$。以 i 开头的三个后缀，先共享 i，再把 indow 和 indigo 共有的 nd 压成一条边。</p><figure class=""><figcaption>压缩后的 Trie　空心圆分叉，实心圆结束</figcaption><svg class="plot widesvg" viewBox="0 0 605 385" width="605" role="img" aria-label="根的边分别是 $、w、i、nd、d、o、go$。i 的子边是 go$ 和 nd。" xmlns="http://www.w3.org/2000/svg"><circle class="hot" cx="220" cy="18" r="5"/><circle class="hot" cx="400" cy="47" r="5"/><circle class="hot" cx="400" cy="76" r="5"/><path class="edge" d="M249 47L249 76"/><path class="edge" d="M220 61.5L249 61.5"/><path class="edge" d="M249 47L394 47"/><rect class="cut" x="321" y="36" width="18" height="21"/><text x="330" y="52" class="mono">$</text><path class="edge" d="M249 76L394 76"/><rect class="cut" x="296" y="65" width="68" height="21"/><text x="330" y="81" class="mono">indow$</text><circle class="node" cx="220" cy="61.5" r="6"/><circle class="hot" cx="400" cy="105" r="5"/><circle class="hot" cx="580" cy="134" r="5"/><circle class="hot" cx="580" cy="163" r="5"/><path class="edge" d="M429 134L429 163"/><path class="edge" d="M400 148.5L429 148.5"/><path class="edge" d="M429 134L574 134"/><rect class="cut" x="491" y="123" width="38" height="21"/><text x="510" y="139" class="mono">ow$</text><path class="edge" d="M429 163L574 163"/><rect class="cut" x="486" y="152" width="48" height="21"/><text x="510" y="168" class="mono">igo$</text><circle class="node" cx="400" cy="148.5" r="6"/><path class="edge" d="M249 105L249 148.5"/><path class="edge" d="M220 126.75L249 126.75"/><path class="edge" d="M249 105L394 105"/><rect class="cut" x="311" y="94" width="38" height="21"/><text x="330" y="110" class="mono">go$</text><path class="edge" d="M249 148.5L394 148.5"/><rect class="cut" x="316" y="137.5" width="28" height="21"/><text x="330" y="153.5" class="mono">nd</text><circle class="node" cx="220" cy="126.75" r="6"/><circle class="hot" cx="400" cy="192" r="5"/><circle class="hot" cx="400" cy="221" r="5"/><path class="edge" d="M249 192L249 221"/><path class="edge" d="M220 206.5L249 206.5"/><path class="edge" d="M249 192L394 192"/><rect class="cut" x="311" y="181" width="38" height="21"/><text x="330" y="197" class="mono">ow$</text><path class="edge" d="M249 221L394 221"/><rect class="cut" x="306" y="210" width="48" height="21"/><text x="330" y="226" class="mono">igo$</text><circle class="node" cx="220" cy="206.5" r="6"/><circle class="hot" cx="400" cy="250" r="5"/><circle class="hot" cx="400" cy="279" r="5"/><path class="edge" d="M249 250L249 279"/><path class="edge" d="M220 264.5L249 264.5"/><path class="edge" d="M249 250L394 250"/><rect class="cut" x="311" y="239" width="38" height="21"/><text x="330" y="255" class="mono">ow$</text><path class="edge" d="M249 279L394 279"/><rect class="cut" x="306" y="268" width="48" height="21"/><text x="330" y="284" class="mono">igo$</text><circle class="node" cx="220" cy="264.5" r="6"/><circle class="hot" cx="400" cy="308" r="5"/><circle class="hot" cx="400" cy="337" r="5"/><path class="edge" d="M249 308L249 337"/><path class="edge" d="M220 322.5L249 322.5"/><path class="edge" d="M249 308L394 308"/><rect class="cut" x="321" y="297" width="18" height="21"/><text x="330" y="313" class="mono">$</text><path class="edge" d="M249 337L394 337"/><rect class="cut" x="316" y="326" width="28" height="21"/><text x="330" y="342" class="mono">w$</text><circle class="node" cx="220" cy="322.5" r="6"/><circle class="hot" cx="220" cy="366" r="5"/><path class="edge" d="M69 18L69 366"/><path class="edge" d="M40 192.0L69 192.0"/><path class="edge" d="M69 18L214 18"/><rect class="cut" x="141" y="7" width="18" height="21"/><text x="150" y="23" class="mono">$</text><path class="edge" d="M69 61.5L214 61.5"/><rect class="cut" x="141" y="50.5" width="18" height="21"/><text x="150" y="66.5" class="mono">w</text><path class="edge" d="M69 126.75L214 126.75"/><rect class="cut" x="141" y="115.75" width="18" height="21"/><text x="150" y="131.75" class="mono">i</text><path class="edge" d="M69 206.5L214 206.5"/><rect class="cut" x="136" y="195.5" width="28" height="21"/><text x="150" y="211.5" class="mono">nd</text><path class="edge" d="M69 264.5L214 264.5"/><rect class="cut" x="141" y="253.5" width="18" height="21"/><text x="150" y="269.5" class="mono">d</text><path class="edge" d="M69 322.5L214 322.5"/><rect class="cut" x="141" y="311.5" width="18" height="21"/><text x="150" y="327.5" class="mono">o</text><path class="edge" d="M69 366L214 366"/><rect class="cut" x="131" y="355" width="38" height="21"/><text x="150" y="371" class="mono">go$</text><circle class="node" cx="40" cy="192.0" r="6"/><text x="16" y="197.0" class="titletext">根</text></svg></figure><h4>沿根到叶的路径验算</h4><p>沿 i → nd → igo$ 得到 indigo$，沿 nd → igo$ 得到 ndigo$。从根直接走 $ 表示空串。两组各有 7 个后缀，只重合空串，所以一共 <b>13 个不同的终点</b>。</p><div class="note"><strong>画图检查</strong><div>看到只有一个孩子的连续路径，就把边标记拼起来。一旦有两个去向就要停，尤其要保留表示结束的 $ 分支。</div></div></div></details></section>
+<footer><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/ch12/#q12">历年题解　/　压缩 Trie　↗</a>
+<span>据卷面重述 · 图形重绘 · 解析独立推导</span><b>07　/　11</b></footer></article>
+<article id="unit8">
+<header><span>数算 A　/　第 12 章　 ·　 高级数据结构历年题解</span><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/#splay">伸展操作 · 讲义 125–143 页 ↗</a></header>
+<h2>伸展树的连续访问</h2>
+<section id="q13">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/17%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2018.01.03　二 · 5　·　原卷第 4 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="13">标为已会</button></div>
+<h3><a href="#q13"><i>13</i>按 2、3、4、5、6、7 的顺序访问</a></h3>
+<div class="ask"><div class="row" style="--ratio:.95fr 1.15fr"><div><figure class=""><figcaption>题设　初始伸展树</figcaption><svg class="plot " viewBox="0 0 246 112" width="246" role="img" aria-label="4(3(2,·),6(5,7))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M60 56L18 94"/><path class="edge" d="M186 56L144 94"/><path class="edge" d="M186 56L228 94"/><path class="edge" d="M102 18L60 56"/><path class="edge" d="M102 18L186 56"/><circle class="node" cx="18" cy="94" r="14"/><text x="18" y="99" class="txt">2</text><circle class="node" cx="60" cy="56" r="14"/><text x="60" y="61" class="txt">3</text><circle class="node" cx="102" cy="18" r="14"/><text x="102" y="23" class="txt">4</text><circle class="node" cx="144" cy="94" r="14"/><text x="144" y="99" class="txt">5</text><circle class="node" cx="186" cy="56" r="14"/><text x="186" y="61" class="txt">6</text><circle class="node" cx="228" cy="94" r="14"/><text x="228" y="99" class="txt">7</text></svg></figure></div><div><p>从给定树出发，每次访问后将该结点伸展到根。画出访问全部结束后的树。</p><p>做题时，每次都从上一步得到的树继续。</p></div></div></div><details><summary>分步解析</summary><div class="sol"><h4>沿着父子关系旋转，每次都核对新根</h4><p>访问 2 时，2 是 3 的左孩子，3 又是 4 的左孩子。先右旋 4，再右旋 3。接下来 3 和 4 先后成为根的右孩子，各左旋一次，树形恰好回到初始状态。</p><div class="trio"><figure class=""><figcaption>访问 2　双右旋</figcaption><svg class="plot " viewBox="0 0 194 166" width="194" role="img" aria-label="2(·,3(·,4(·,6(5,7))))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M145 116L113 149"/><path class="edge" d="M145 116L177 149"/><path class="edge" d="M81 83L145 116"/><path class="edge" d="M49 50L81 83"/><path class="edge" d="M17 17L49 50"/><circle class="hot" cx="17" cy="17" r="13"/><text x="17" y="22" class="white">2</text><circle class="node" cx="49" cy="50" r="13"/><text x="49" y="55" class="txt">3</text><circle class="node" cx="81" cy="83" r="13"/><text x="81" y="88" class="txt">4</text><circle class="node" cx="113" cy="149" r="13"/><text x="113" y="154" class="txt">5</text><circle class="node" cx="145" cy="116" r="13"/><text x="145" y="121" class="txt">6</text><circle class="node" cx="177" cy="149" r="13"/><text x="177" y="154" class="txt">7</text></svg></figure><figure class=""><figcaption>访问 3　左旋 2</figcaption><svg class="plot " viewBox="0 0 194 133" width="194" role="img" aria-label="3(2,4(·,6(5,7)))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M145 83L113 116"/><path class="edge" d="M145 83L177 116"/><path class="edge" d="M81 50L145 83"/><path class="edge" d="M49 17L17 50"/><path class="edge" d="M49 17L81 50"/><circle class="node" cx="17" cy="50" r="13"/><text x="17" y="55" class="txt">2</text><circle class="hot" cx="49" cy="17" r="13"/><text x="49" y="22" class="white">3</text><circle class="node" cx="81" cy="50" r="13"/><text x="81" y="55" class="txt">4</text><circle class="node" cx="113" cy="116" r="13"/><text x="113" y="121" class="txt">5</text><circle class="node" cx="145" cy="83" r="13"/><text x="145" y="88" class="txt">6</text><circle class="node" cx="177" cy="116" r="13"/><text x="177" y="121" class="txt">7</text></svg></figure><figure class=""><figcaption>访问 4　左旋 3</figcaption><svg class="plot " viewBox="0 0 194 100" width="194" role="img" aria-label="4(3(2,·),6(5,7))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M49 50L17 83"/><path class="edge" d="M145 50L113 83"/><path class="edge" d="M145 50L177 83"/><path class="edge" d="M81 17L49 50"/><path class="edge" d="M81 17L145 50"/><circle class="node" cx="17" cy="83" r="13"/><text x="17" y="88" class="txt">2</text><circle class="node" cx="49" cy="50" r="13"/><text x="49" y="55" class="txt">3</text><circle class="hot" cx="81" cy="17" r="13"/><text x="81" y="22" class="white">4</text><circle class="node" cx="113" cy="83" r="13"/><text x="113" y="88" class="txt">5</text><circle class="node" cx="145" cy="50" r="13"/><text x="145" y="55" class="txt">6</text><circle class="node" cx="177" cy="83" r="13"/><text x="177" y="88" class="txt">7</text></svg></figure></div><p>访问 5 时，先右旋 6，把 5 提到 4 的右边，再左旋 4，使 5 成根。6 和 7 各只需向上走一层。</p><div class="trio"><figure class=""><figcaption>访问 5　先右后左</figcaption><svg class="plot " viewBox="0 0 194 133" width="194" role="img" aria-label="5(4(3(2,·),·),6(·,7))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M49 83L17 116"/><path class="edge" d="M81 50L49 83"/><path class="edge" d="M145 50L177 83"/><path class="edge" d="M113 17L81 50"/><path class="edge" d="M113 17L145 50"/><circle class="node" cx="17" cy="116" r="13"/><text x="17" y="121" class="txt">2</text><circle class="node" cx="49" cy="83" r="13"/><text x="49" y="88" class="txt">3</text><circle class="node" cx="81" cy="50" r="13"/><text x="81" y="55" class="txt">4</text><circle class="hot" cx="113" cy="17" r="13"/><text x="113" y="22" class="white">5</text><circle class="node" cx="145" cy="50" r="13"/><text x="145" y="55" class="txt">6</text><circle class="node" cx="177" cy="83" r="13"/><text x="177" y="88" class="txt">7</text></svg></figure><figure class=""><figcaption>访问 6　左旋 5</figcaption><svg class="plot " viewBox="0 0 194 166" width="194" role="img" aria-label="6(5(4(3(2,·),·),·),7)" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M49 116L17 149"/><path class="edge" d="M81 83L49 116"/><path class="edge" d="M113 50L81 83"/><path class="edge" d="M145 17L113 50"/><path class="edge" d="M145 17L177 50"/><circle class="node" cx="17" cy="149" r="13"/><text x="17" y="154" class="txt">2</text><circle class="node" cx="49" cy="116" r="13"/><text x="49" y="121" class="txt">3</text><circle class="node" cx="81" cy="83" r="13"/><text x="81" y="88" class="txt">4</text><circle class="node" cx="113" cy="50" r="13"/><text x="113" y="55" class="txt">5</text><circle class="hot" cx="145" cy="17" r="13"/><text x="145" y="22" class="white">6</text><circle class="node" cx="177" cy="50" r="13"/><text x="177" y="55" class="txt">7</text></svg></figure><figure class=""><figcaption>访问 7　左旋 6</figcaption><svg class="plot " viewBox="0 0 194 199" width="194" role="img" aria-label="7(6(5(4(3(2,·),·),·),·),·)" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M49 149L17 182"/><path class="edge" d="M81 116L49 149"/><path class="edge" d="M113 83L81 116"/><path class="edge" d="M145 50L113 83"/><path class="edge" d="M177 17L145 50"/><circle class="node" cx="17" cy="182" r="13"/><text x="17" y="187" class="txt">2</text><circle class="node" cx="49" cy="149" r="13"/><text x="49" y="154" class="txt">3</text><circle class="node" cx="81" cy="116" r="13"/><text x="81" y="121" class="txt">4</text><circle class="node" cx="113" cy="83" r="13"/><text x="113" y="88" class="txt">5</text><circle class="node" cx="145" cy="50" r="13"/><text x="145" y="55" class="txt">6</text><circle class="hot" cx="177" cy="17" r="13"/><text x="177" y="22" class="white">7</text></svg></figure></div><div class="note"><strong>最终树形</strong><div>最后一棵树的根是 7，沿左孩子依次为 6、5、4、3、2。中序依旧递增。伸展树允许出现这种长链，正好解释了第 05 题为什么选 D。</div></div></div></details></section>
+<footer><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/ch12/#q13">历年题解　/　逐次伸展　↗</a>
+<span>据卷面重述 · 图形重绘 · 解析独立推导</span><b>08　/　11</b></footer></article>
+<article id="unit9">
+<header><span>数算 A　/　第 12 章　 ·　 高级数据结构历年题解</span><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/#range">伸展树的区间操作 · 讲义 144–151 页 ↗</a></header>
+<h2>按键值切出一段</h2>
+<section id="q14">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/13%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2014.01.01　四 · 1　·　原卷第 7–8 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="14">标为已会</button></div>
+<h3><a href="#q14"><i>14</i>删除所有严格满足 u &lt; x &lt; v 的结点</a></h3>
+<div class="ask"><p>已知 u、v 是树中两个结点且 u &lt; v。可调用 Splay(x, f) 把 x 旋到 f 下方，f 为空时旋到根。Delete(x) 回收以 x 为根的整棵子树。设计 DeleteUV。</p></div><details><summary>分步解析</summary><div class="sol"><div class="row" style="--ratio:1.15fr .85fr"><div><svg class="plot " viewBox="0 0 490 171" width="490" role="img" aria-label="根为 u，其右孩子为 v，右孩子的左子树是 u &lt; x &lt; v" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M162 23L75 85"/><path class="edge" d="M162 23L315 85"/><path class="edge" d="M315 85L230 149"/><path class="edge" d="M315 85L413 149"/><ellipse class="node" cx="162" cy="23" rx="39" ry="18"/><text x="162" y="28" class="txt">u</text><ellipse class="node" cx="315" cy="85" rx="39" ry="18"/><text x="315" y="90" class="txt">v</text><rect class="box" x="6" y="68" width="138" height="34" rx="6"/><text x="75" y="90" class="txt">x &lt; u</text><rect class="subbox" x="161" y="132" width="138" height="34" rx="6"/><text x="230" y="154" class="txt">u &lt; x &lt; v</text><rect class="box" x="344" y="132" width="138" height="34" rx="6"/><text x="413" y="154" class="txt">x &gt; v</text></svg></div><div><pre>Splay(u, null)
+Splay(v, u)
+M = v.left
+v.left = null
+if M ≠ null:
+    M.parent = null
+    Delete(M)</pre></div></div><p>第一次伸展后，比 u 大的键全在右边。第二次让 v 成为 u 的右孩子，<b>v.left</b> 恰好夹在两者之间。仅断开这条边就能保留 u 和 v。若维护子树大小，再依次更新 v、u。例如从 1 到 7 中删去开区间 (2,6)，应留下 1、2、6、7。</p></div></details></section><section id="q15">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/16%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2017.01.04　四 · 2　·　原卷第 5–6 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="15">标为已会</button></div>
+<h3><a href="#q15"><i>15</i>工资系统中，阈值 t 恰好不存在怎么办？</a></h3>
+<div class="ask"><p>工资互异。写出插入工资 w 的 insert 和解雇所有工资大于 t 的员工的 fire。find(x, root) 命中时返回该结点，否则返回应插入位置的父结点。</p></div><details><summary>分步解析</summary><div class="sol"><p>先伸展查找返回的结点 p。未命中时 p 是 t 的直接前驱或后继，因为搜索在 p 的空孩子处停止，p 与 t 之间没有其他工资。</p><div class="row"><div><pre>insert(w):
+    x = new Node(w)
+    if root == null:
+        root = x
+        return
+    p = find(w, root)
+    让 x 成为 p 对应方向的孩子
+    x.parent = p
+    Splay(x, null)</pre></div><div><pre>fire(t):
+    if root == null: return
+    p = find(t, root)
+    Splay(p, null)
+    if p.wage ≤ t:
+        M = detach(p.right)
+    else:
+        root = detach(p.left)
+        M = p
+    if M ≠ null: Delete(M)</pre></div></div><p><b>p ≤ t</b> 时保留 p 及其左侧。<b>p &gt; t</b> 时只留下 p 的左子树。例如工资 3、7、12，t = 9，找到 7 或 12 都应留下 3、7。detach 断开传入的孩子链接，清空被摘子树的父指针并返回它。</p><p>两题的伸展与断链均摊 O(log n)。若逐个释放 k 个结点，还要加 O(k)。</p></div></details></section>
+<footer><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/ch12/#q14">历年题解　/　区间与阈值　↗</a>
+<span>据卷面重述 · 图形重绘 · 解析独立推导</span><b>09　/　11</b></footer></article>
+<article id="unit10">
+<header><span>数算 A　/　第 12 章　 ·　 高级数据结构历年题解</span><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/#rangeWalk">隐式伸展树 · 讲义 144–151 页 ↗</a></header>
+<h2>按字符位置删除与翻转</h2>
+<section id="q16">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/21%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2021.12.29　四 · 2　·　原卷第 5 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="16">标为已会</button></div>
+<h3><a href="#q16"><i>16</i>用伸展树实现文本编辑器</a></h3>
+<div class="ask"><p>实现 delete(m,n) 与 rotate(m,n)。前者删除闭区间 [m,n]，后者将这段字符的顺序整个反转。可增加字段并调用 Splay 和删除整棵子树的 Delete。</p></div><details><summary>分步解析</summary><div class="sol"><h4>第一步　用中序位置表示字符下标</h4><p>每个结点存一个字符、父子指针、子树大小 size 和反转标志 rev。左右各放一个哨兵。约定字符从 1 编号，含哨兵的整棵树也从第 1 名起算。字符 i 在树中的名次是 i + 1。</p><table><tr><th>中序名次</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th></tr><tr><td>内容</td><td>左哨兵</td><td>A</td><td><b>B</b></td><td><b>C</b></td><td><b>D</b></td><td>E</td><td>F</td><td>右哨兵</td></tr><tr><td>字符下标</td><td>—</td><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>—</td></tr></table><h4>第二步　把两个区间外的邻居转到位</h4><p>要处理第 m 至 n 个字符，选中前一个和后一个结点。它们在树中的名次为 <b>m 和 n + 2</b>。例如处理 [2,4]，选中 A 和 E。左右哨兵使首尾区间也有邻居。</p><div class="row" style="--ratio:1.2fr .8fr"><div><svg class="plot " viewBox="0 0 490 171" width="490" role="img" aria-label="根为 A，其右孩子为 E，右孩子的左子树是 B C D" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M162 23L75 85"/><path class="edge" d="M162 23L315 85"/><path class="edge" d="M315 85L230 149"/><path class="edge" d="M315 85L413 149"/><ellipse class="node" cx="162" cy="23" rx="39" ry="18"/><text x="162" y="28" class="txt">A</text><ellipse class="node" cx="315" cy="85" rx="39" ry="18"/><text x="315" y="90" class="txt">E</text><rect class="box" x="6" y="68" width="138" height="34" rx="6"/><text x="75" y="90" class="txt">左哨兵</text><rect class="subbox" x="161" y="132" width="138" height="34" rx="6"/><text x="230" y="154" class="txt">B C D</text><rect class="box" x="344" y="132" width="138" height="34" rx="6"/><text x="413" y="154" class="txt">F 与右哨兵</text></svg></div><div><pre>expose(m, n):
+    L = kth(m)
+    Splay(L, null)
+    R = kth(n + 2)
+    Splay(R, L)
+    return L, R, R.left</pre></div></div><p>kth(k) 从根向下找。先下传反转标志，令 s 为左子树大小。k = s + 1 就返回当前结点，k ≤ s 就往左，否则往右并把 k 减去 s + 1。旋转前按从上到下的顺序下传路径标志，旋转后由下往上重算 size。</p><h4>第三步　删除和翻转共用同一棵中间子树</h4><div class="row"><div><pre>delete(m, n):
+    L, R, M = expose(m, n)
+    R.left = null
+    M.parent = null
+    pull(R)
+    pull(L)
+    Delete(M)</pre></div><div><pre>rotate(m, n):
+    L, R, M = expose(m, n)
+    reverse(M)
+
+reverse(x):
+    if x == null: return
+    swap(x.left, x.right)
+    x.rev = not x.rev</pre></div></div><p>下传时，若 x.rev 为真，对两个孩子分别调用 reverse，再清除 x.rev。这样相同区间连续翻转两次会复原。翻转均摊 O(log N)，删除并逐个回收 k 个结点均摊 O(log N + k)，N 为当前字符数。</p><div class="note"><strong>验算</strong><div>从 ABCDEF 分别试做 [2,4]。删除得到 <b>AEF</b>，翻转得到 <b>ADCBEF</b>。题里的 rotate 表示逆序，不能把 B 挪到 D 后面就停。</div></div></div></details></section>
+<footer><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/ch12/#q16">历年题解　/　文本编辑器　↗</a>
+<span>据卷面重述 · 图形重绘 · 解析独立推导</span><b>10　/　11</b></footer></article>
+<article id="unit11">
+<header><span>数算 A　/　第 12 章　 ·　 高级数据结构历年题解</span><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/#splay">伸展与合并 · 讲义 125–151 页 ↗</a></header>
+<h2>合并与删除一个结点</h2>
+<section id="q17">
+<div class="origin"><a href="https://github.com/ICUlizhi/Data-Structure-and-Algorithm-A-of-pku/blob/6937a075b4a58001868a855bae962a2a959cf0dc/%E5%BE%80%E5%B9%B4%E8%B5%84%E6%96%99/%E6%9C%9F%E6%9C%AB/22%E6%95%B0%E7%AE%97%E6%9C%9F%E6%9C%AB.pdf" target="_blank" rel="noopener">2022.12.21　四 · 2　·　原卷第 5 页 ↗</a>
+<button class="done web" type="button" aria-pressed="false" data-id="17">标为已会</button></div>
+<h3><a href="#q17"><i>17</i>先实现 Merge，再用它删除 x</a></h3>
+<div class="ask"><p>两棵伸展树 S、T 的键互异，且 S 的任一键都比 T 的任一键小。设计 Merge(S,T) 并分析时间复杂度，再调用它实现 Delete(H,x)。</p></div><details><summary>分步解析</summary><div class="sol"><h4>第一步　让左边最大的键占住根</h4><p>沿 S 的右孩子找到最大值 a，把它伸展为根。此时 a 不可能还有右孩子，否则那个孩子就比 a 大。将 T 整棵接上去，中序恰好是 S 后面接 T。任一棵为空时直接返回另一棵。</p><div class="trio"><figure class=""><figcaption>原树 S</figcaption><svg class="plot " viewBox="0 0 128 78" width="128" role="img" aria-label="2(1,4)" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M64 18L18 60"/><path class="edge" d="M64 18L110 60"/><circle class="node" cx="18" cy="60" r="14"/><text x="18" y="65" class="txt">1</text><circle class="node" cx="64" cy="18" r="14"/><text x="64" y="23" class="txt">2</text><circle class="hot" cx="110" cy="60" r="14"/><text x="110" y="65" class="white">4</text></svg></figure><figure class=""><figcaption>原树 T</figcaption><svg class="plot " viewBox="0 0 128 78" width="128" role="img" aria-label="7(6,9)" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M64 18L18 60"/><path class="edge" d="M64 18L110 60"/><circle class="node" cx="18" cy="60" r="14"/><text x="18" y="65" class="txt">6</text><circle class="node" cx="64" cy="18" r="14"/><text x="64" y="23" class="txt">7</text><circle class="node" cx="110" cy="60" r="14"/><text x="110" y="65" class="txt">9</text></svg></figure><figure class=""><figcaption>合并后</figcaption><svg class="plot " viewBox="0 0 201 112" width="201" role="img" aria-label="4(2(1,·),7(6,9))" xmlns="http://www.w3.org/2000/svg"><path class="edge" d="M51 56L18 94"/><path class="edge" d="M150 56L117 94"/><path class="edge" d="M150 56L183 94"/><path class="edge" d="M84 18L51 56"/><path class="edge" d="M84 18L150 56"/><circle class="node" cx="18" cy="94" r="14"/><text x="18" y="99" class="txt">1</text><circle class="node" cx="51" cy="56" r="14"/><text x="51" y="61" class="txt">2</text><circle class="hot" cx="84" cy="18" r="14"/><text x="84" y="23" class="white">4</text><circle class="node" cx="117" cy="94" r="14"/><text x="117" y="99" class="txt">6</text><circle class="node" cx="150" cy="56" r="14"/><text x="150" y="61" class="txt">7</text><circle class="node" cx="183" cy="94" r="14"/><text x="183" y="99" class="txt">9</text></svg></figure></div><h4>第二步　删除前先把 x 伸展到根</h4><p>x 的左子树全小于 x，右子树全大于 x。把两棵子树拆下后，正好满足 Merge 的前提。以下假定 x 是结点指针，Splay 操作更新所在树的根。</p><div class="row"><div><pre>Merge(S, T):
+    if S == null: return T
+    if T == null: return S
+    a = S
+    while a.right ≠ null:
+        a = a.right
+    Splay(a, null)
+    a.right = T
+    T.parent = a
+    pull(a)
+    return a</pre></div><div><pre>Delete(H, x):
+    if x == null: return H
+    Splay(x, null)
+    A = x.left
+    B = x.right
+    if A ≠ null: A.parent = null
+    if B ≠ null: B.parent = null
+    x.left = x.right = null
+    free(x)
+    return Merge(A, B)</pre></div></div><p>例如删去上图合并后的 4，两个子树分别以 2 和 7 为根。左树最大值是 2，所以结果以 2 为根，左接 1，右接以 7 为根的整棵树。若题目只给键值，应先查找，未命中则保持集合不变。</p><div class="note"><strong>复杂度</strong><div>令 N 为总规模。沿右链查找和随后的伸展合起来均摊 O(log N)，接边只需 O(1)。删除多做一次伸展，仍为<b>均摊 O(log N)</b>。两者单次最坏均为 O(N)。</div></div><p><b>最后辨析</b>　第 14 题删一段，需要保留两个边界。第 16 题翻转一段，先找区间外的两个邻居。本题只删一个点，把它提到根再合并左右子树。</p></div></details></section>
+<footer><a href="https://lh314-pku.github.io/pku-dsa-2026-review/final/ch12/#q17">历年题解　/　合并与删除　↗</a>
+<span>据卷面重述 · 图形重绘 · 解析独立推导</span><b>11　/　11</b></footer></article>
+<div class="web bottom"><a href="#top">回到开头 ↑</a><a href="../index.html#matrix">回第 12 章笔记 →</a></div>
+</main>
+</div>
+<script>
+const $=q=>document.querySelector(q), list=q=>Array.from(document.querySelectorAll(q))
+const key='dsa-final-2026-ch12-v1'
+let state={done:[],dark:matchMedia('(prefers-color-scheme: dark)').matches}
+try{
+ const from=JSON.parse(localStorage.getItem('dsa-final-2026-v1'))
+ const saved=JSON.parse(localStorage.getItem(key))
+ if(typeof from?.dark==='boolean') state.dark=from.dark
+ if(Array.isArray(saved?.done)) state=saved
+}catch{}
+const notes=list('details'), marks=list('.done')
+function render(){
+ const count=marks.filter(b=>state.done.includes(b.dataset.id)).length
+ $('#status').textContent='已会 '+count+' / 17'
+ $('#progress').value=count
+ $('#next').textContent=count===17?'已全部掌握 ✓':'下一道未会题 →'
+ $('#next').disabled=count===17
+ for(const b of marks){
+  const done=state.done.includes(b.dataset.id)
+  b.setAttribute('aria-pressed',String(done))
+  b.textContent=done?'已会 ✓':'标为已会'
+ }
+ document.documentElement.classList.toggle('dark',!!state.dark)
+ $('#theme').textContent=state.dark?'浅色':'深色'
+}
+function save(){render();try{localStorage.setItem(key,JSON.stringify(state))}catch{}}
+$('#theme').onclick=()=>{state.dark=!state.dark;save()}
+marks.forEach(b=>b.onclick=()=>{
+ const id=b.dataset.id
+ state.done=state.done.includes(id)?state.done.filter(x=>x!==id):state.done.concat(id)
+ save()
+})
+function check(){ $('#all').textContent=notes.every(n=>n.open)?'全部收起解析':'全部展开解析' }
+notes.forEach(n=>n.addEventListener('toggle',check))
+$('#all').onclick=()=>{
+ const show=!notes.every(n=>n.open)
+ const active=list('section').find(e=>e.getBoundingClientRect().bottom>100)
+ const old=active?.getBoundingClientRect().top
+ for(const item of notes)item.open=show
+ if(active&&old<120)scrollBy(0,active.getBoundingClientRect().top-old)
+ check()
+}
+$('#next').onclick=()=>{
+ let i=marks.findLastIndex(b=>b.closest('section').getBoundingClientRect().top<115)
+ const b=marks.slice(i+1).concat(marks.slice(0,i+1)).find(b=>!state.done.includes(b.dataset.id))
+ if(b){const id='q'+b.dataset.id;location.hash=id;document.getElementById(id).scrollIntoView()}
+}
+let before=[]
+addEventListener('beforeprint',()=>{before=notes.map(n=>n.open);notes.forEach(n=>n.open=true)})
+addEventListener('afterprint',()=>notes.forEach((n,i)=>n.open=before[i]))
+render();check()
+</script></body></html>

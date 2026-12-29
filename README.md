@@ -14,6 +14,8 @@
 
 ## 北大数算 A · 2026 秋期末笔试（第 7–12 章）
 
+[第 12 章高级数据结构 · 历年题与解析](https://lh314-pku.github.io/pku-dsa-2026-review/final/ch12/)　[11 页 A4 讲义](final/ch12/ch12.pdf)　选取 2014、2016、2017、2018、2021、2022 年的 17 道题。按卷面日期和题号标注来源，重述题干、重绘图形并独立推导解析。网页可逐题展开并在浏览器记录进度。
+
 [在线阅读](https://lh314-pku.github.io/pku-dsa-2026-review/final/)　[旧版 PDF（58 节）](final/review.pdf)　[历年题型](https://lh314-pku.github.io/pku-dsa-2026-review/final/#years)　[外排序真题](https://lh314-pku.github.io/pku-dsa-2026-review/final/#extPast)　[合卷速查](https://lh314-pku.github.io/pku-dsa-2026-review/final/#sprint)
 
 按 2026 秋考纲整理第 7–12 章，共 88 节讲义、144 道自测和 44 组交互演示，自测含 2021 与 2022 两套卷的 35 题及 5 道外排序变式。[课堂重点与练习](final/#focus)按回放时间索引手算题，复习范围以正式考纲为准。[外排序双面练习纸](final/external.pdf)正面留空，背面有分步解答。正文和构建文件在 `final/`，执行 `node final/build.cjs` 可重新生成自包含页面。

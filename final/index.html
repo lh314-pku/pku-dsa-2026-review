@@ -4124,7 +4124,8 @@ d [80,90]                 d [90]                   d [70,90]
   <section id="matrix" data-kind="基" data-num="12.1">
    <div class="tagline"><span class="tag">基础</span><span>12.1</span><a href="#matrix" aria-label="定位本节">#</a></div>
    <h2>多维数组与特殊矩阵 · 地址就是前面有多少项</h2><div class="ref">第 12 章 p.3–18，旧卷一·7</div>
-   <div class="lesson"><p>下标题先在纸上写三行。<strong>下标从几开始，按行还是按列，是否含对角线。</strong> 然后数「前面完整的行或列」加「本行或本列前面的项」。这个数是从 0 起的偏移。若问第几个元素再加 1，若问字节地址就乘单元字节数再加首地址。</p>
+   <div class="lesson"><p><strong>第 12 章往年题</strong>　<a href="ch12/index.html">17 道分题练习与解析</a>　·　<a href="ch12/ch12.pdf">下载 11 页 A4 讲义</a>　·　<a href="ch12/index.html#q09">直接做矩阵三题</a></p>
+<p>下标题先在纸上写三行。<strong>下标从几开始，按行还是按列，是否含对角线。</strong> 然后数「前面完整的行或列」加「本行或本列前面的项」。这个数是从 0 起的偏移。若问第几个元素再加 1，若问字节地址就乘单元字节数再加首地址。</p>
 <h3>普通数组</h3>
 <p>m 行 n 列，行列下界分别 Lᵣ、L𝚌。先变成 x=i−Lᵣ、y=j−L𝚌。行优先偏移 xn+y，列优先偏移 ym+x。3×4 的数组从 0 开始，A[1,2] 行优先偏移 6，列优先偏移 7。若每项 4 B，首地址 1000，行优先地址 1024。</p>
 <p>三维 A[X][Y][Z] 从 0 起，行优先算 (iY+j)Z+k。理由是跨第一维一步跳 YZ 项，跨第二维一步跳 Z 项，最后一维一步跳 1 项。列优先顺序相反，算 (kY+j)X+i。</p>
@@ -4410,7 +4411,8 @@ d [80,90]                 d [90]                   d [70,90]
   </section><section id="glist" data-kind="★" data-num="12.5">
    <div class="tagline"><span class="tag">★ 重点</span><span>12.5</span><a href="#glist" aria-label="定位本节">#</a></div>
    <h2>广义表 · 读括号、画引用、取表头表尾</h2><div class="ref">第 12 章 p.27–39，旧卷二·7</div>
-   <div class="lesson"><p>普通表里每个位置放一个原子，广义表允许一个位置本身又是一张表。先只看最外层逗号。例如 P=(a,(b,c),(),d) 有 <strong>4 个直接元素</strong>。第二个元素是 (b,c) 这整张子表，第三个元素是空表，依然占一个位置。</p>
+   <div class="lesson"><p><a href="ch12/index.html#q06">练 2016 和 2018 卷的取头取尾</a>　·　<a href="ch12/index.html#q08">画 2021 卷的递归广义表</a></p>
+<p>普通表里每个位置放一个原子，广义表允许一个位置本身又是一张表。先只看最外层逗号。例如 P=(a,(b,c),(),d) 有 <strong>4 个直接元素</strong>。第二个元素是 (b,c) 这整张子表，第三个元素是空表，依然占一个位置。</p>
 <div class="tablebox" tabindex="0"><table>
 <thead>
 <tr>
@@ -4611,7 +4613,8 @@ H_E → NIL
   </section><section id="trie" data-kind="基" data-num="12.8">
    <div class="tagline"><span class="tag">基础</span><span>12.8</span><a href="#trie" aria-label="定位本节">#</a></div>
    <h2>Trie 和 Patricia · 认得路径就够了</h2><div class="ref">第 12 章 p.58–68，作业 12 第 1 题，大纲标明只做了解</div>
-   <div class="lesson"><p>Trie 字符树让共享前缀的词走同一条路。每条边取下一个字符，end 表示恰在此处有词结束，pass 表示经过这里的单词数，包含在这里结束的。以 he、her、hers、his、she、shed 为例，星号表示词尾。</p>
+   <div class="lesson"><p><a href="ch12/index.html#q12">2017 卷二·5　合画 window 和 indigo 的压缩后缀 Trie</a></p>
+<p>Trie 字符树让共享前缀的词走同一条路。每条边取下一个字符，end 表示恰在此处有词结束，pass 表示经过这里的单词数，包含在这里结束的。以 he、her、hers、his、she、shed 为例，星号表示词尾。</p>
 <pre><code class="language-text">根
 ├─ h(4)
 │  ├─ e(3)* ─ r(2)* ─ s(1)*
@@ -4877,7 +4880,8 @@ H_E → NIL
   </section><section id="avl" data-kind="★" data-num="12.12">
    <div class="tagline"><span class="tag">★ 重点</span><span>12.12</span><a href="#avl" aria-label="定位本节">#</a></div>
    <h2>AVL · 从插入点向上找第一个失衡结点</h2><div class="ref">第 12 章 p.92–124，作业 12 第 2 题</div>
-   <div class="lesson"><p>AVL 是每个结点的左右子树高度差都不超过 1 的 BST。沿用本学期作业，<strong>空树高 0，单点高 1，bf=右高−左高</strong>。负数左重，正数右重。讲义 p.93 的最少结点例子按边计高，单点是 0。先把题设高度换成同一单位，再比公式。</p>
+   <div class="lesson"><p><a href="ch12/index.html#q01">2021 卷连续插入 2 和 11</a>　·　<a href="ch12/index.html#q03">2017 卷建树后算 ASL</a>　·　<a href="ch12/index.html#q04">2018 卷找出全部失衡点</a></p>
+<p>AVL 是每个结点的左右子树高度差都不超过 1 的 BST。沿用本学期作业，<strong>空树高 0，单点高 1，bf=右高−左高</strong>。负数左重，正数右重。讲义 p.93 的最少结点例子按边计高，单点是 0。先把题设高度换成同一单位，再比公式。</p>
 <h3>旋转只改变父子关系，不能改变中序</h3>
 <p>右旋 z 时把左孩子 y 提起来。y 原来的右子树 B 比 y 大、比 z 小，恰好接到 z 左边。左旋就是逆动作。若 z 上面还有父亲，要把原先指向 z 的指针改向 y。</p>
 <pre><code class="language-text">          z                 y
@@ -5098,7 +5102,8 @@ AVL_Insert(u, key):
   </section><section id="splay" data-kind="★" data-num="12.14">
    <div class="tagline"><span class="tag">★ 重点</span><span>12.14</span><a href="#splay" aria-label="定位本节">#</a></div>
    <h2>伸展树与半伸展 · 看当前点、父亲和祖父</h2><div class="ref">第 12 章 p.125–143、152–158，作业 12 第 3 题</div>
-   <div class="lesson"><p>伸展树 Splay 仍然遵守 BST 的中序次序。访问或插入 x 后，把 x 逐步旋到根，常被访问的点因此有机会靠近根。没有额外的平衡因子或颜色。<strong>每次访问都可能改树形</strong>，第二问要从上一问的结果接着做。</p>
+   <div class="lesson"><p><a href="ch12/index.html#q13">2018 卷连续访问六次</a>　·　<a href="ch12/index.html#q14">区间删除与工资系统</a>　·　<a href="ch12/index.html#q16">文本编辑器</a>　·　<a href="ch12/index.html#q17">合并与删除</a></p>
+<p>伸展树 Splay 仍然遵守 BST 的中序次序。访问或插入 x 后，把 x 逐步旋到根，常被访问的点因此有机会靠近根。没有额外的平衡因子或颜色。<strong>每次访问都可能改树形</strong>，第二问要从上一问的结果接着做。</p>
 <div class="tablebox" tabindex="0"><table>
 <thead>
 <tr>
@@ -5471,7 +5476,8 @@ InsertAfter(p,T):                 # T 是独立的一棵树，按中序存新段
   <section id="years" data-kind="读" data-num="1">
    <div class="tagline"><span class="tag">导读</span><span>01</span><a href="#years" aria-label="定位本节">#</a></div>
    <h2>往年考过什么 · 先看题型再选练习</h2><div class="ref">北大数算 A 期末笔试，按卷面考试日期整理</div>
-   <div class="lesson"><p><strong>第 9 章要练到能在纸上做完。</strong> 2026 秋考纲把「置换选择排序」「多路归并」都标了 ★，后者还点名败者树、最佳归并树、读盘和写盘次数。2021 年只问两空，2022 年连出三题。不要拿某一年的分值来给整章排座次。</p>
+   <div class="lesson"><p><strong>第 12 章高级数据结构</strong>　<a href="ch12/index.html">六份期末卷选出的 17 道题与分步解析</a>　·　<a href="ch12/ch12.pdf">下载 A4 讲义</a></p>
+<p><strong>第 9 章要练到能在纸上做完。</strong> 2026 秋考纲把「置换选择排序」「多路归并」都标了 ★，后者还点名败者树、最佳归并树、读盘和写盘次数。2021 年只问两空，2022 年连出三题。不要拿某一年的分值来给整章排座次。</p>
 <p><a href="#extPast">先做外排序三题</a>　·　<a href="#extOld">再练五道变式</a>　·　<a href="#a22">2022 卷其余题</a>　·　<a href="#past1">2021 卷逐题解</a></p>
 <h3>外排序在卷子上长什么样</h3>
 <div class="tablebox" tabindex="0"><table>
